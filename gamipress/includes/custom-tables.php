@@ -354,3 +354,154 @@ function gamipress_sanitize_query_args( $query_args, $rules ) {
     return $sanitized_query_args;
 
 }
+
+/**
+ * Sanitizes a list of SQL expressions for GROUP BY / ORDER BY.
+ *
+ * Admite: "user_id", "user_id, points_type", "DAY(l.date), YEAR(l.date)",
+ * and with $allow_direction = true, also "date DESC, user_id ASC".
+ *
+ * @param string $input             Value received from the user.
+ * @param array  $allowed_columns   Allowed columns (with or without aliases, e.g., 'user_id', 'l.date').
+ * @param array  $allowed_functions Allowed functions (e.g., 'DAY', 'YEAR').
+ * @param bool   $allow_direction   Allow ASC/DESC (for ORDER BY).
+ * @return string Safe string, or '' if something is invalid.
+ */
+function gamipress_sanitize_sql_expression_list( $input, $allowed_columns, $allowed_functions = array(), $allow_direction = false ) {
+
+    if ( ! is_string( $input ) ) {
+        return '';
+    }
+
+    $input = trim( $input );
+
+    if ( $input === '' || strlen( $input ) > 255 ) {
+        return '';
+    }
+
+    // Lowercase maps => canonical value
+    $columns = array();
+    foreach ( $allowed_columns as $column ) {
+        $columns[ strtolower( $column ) ] = $column;
+    }
+
+    $functions = array();
+    foreach ( $allowed_functions as $function ) {
+        $functions[ strtolower( $function ) ] = strtoupper( $function );
+    }
+
+    // Divide by first level commas
+    $parts = gamipress_split_top_level_commas( $input );
+
+    if ( $parts === false || empty( $parts ) || count( $parts ) > 10 ) {
+        return '';
+    }
+
+    $safe = array();
+
+    foreach ( $parts as $part ) {
+
+        $part      = trim( $part );
+        $direction = '';
+
+        // Optional direction (ORDER BY only)
+        if ( $allow_direction && preg_match( '/^(.+?)\s+(ASC|DESC)$/i', $part, $m ) ) {
+            $part      = trim( $m[1] );
+            $direction = ' ' . strtoupper( $m[2] );
+        }
+
+        // Validate expression recursively
+        $expression = gamipress_validate_sql_expression( $part, $columns, $functions );
+
+        if ( $expression === false ) {
+            return ''; // A single invalid element invalidates everything.
+        }
+
+        $safe[] = $expression . $direction;
+    }
+
+    return implode( ', ', $safe );
+}
+
+/**
+ * Validates an expression: a column or FUNC( expression ).
+ */
+function gamipress_validate_sql_expression( $expr, $columns, $functions, $depth = 0 ) {
+
+    if ( $depth > 3 ) {
+        return false; // Nesting limit
+    }
+
+    $expr = trim( $expr );
+
+    // Function: NAME( ... )
+    if ( preg_match( '/^([A-Za-z_]+)\s*\((.*)\)$/s', $expr, $m ) ) {
+
+        $function = strtolower( $m[1] );
+
+        if ( ! isset( $functions[ $function ] ) ) {
+            return false;
+        }
+
+        $inner = gamipress_validate_sql_expression( $m[2], $columns, $functions, $depth + 1 );
+
+        if ( $inner === false ) {
+            return false;
+        }
+
+        return $functions[ $function ] . '(' . $inner . ')';
+    }
+
+    // Column (with optional alias): identifier characters only
+    if ( preg_match( '/^[A-Za-z_][A-Za-z0-9_]*(\.[A-Za-z_][A-Za-z0-9_]*)?$/', $expr ) ) {
+
+        $key = strtolower( $expr );
+
+        if ( isset( $columns[ $key ] ) ) {
+            return $columns[ $key ]; // Canonical value of the whitelist
+        }
+    }
+
+    return false;
+}
+
+/**
+ * Split by commas that are not inside parentheses.
+ * Returns false if the parentheses are unbalanced.
+ */
+function gamipress_split_top_level_commas( $string ) {
+
+    $parts = array();
+    $depth = 0;
+    $current = '';
+    $length = strlen( $string );
+
+    for ( $i = 0; $i < $length; $i++ ) {
+        $char = $string[ $i ];
+
+        if ( $char === '(' ) {
+            $depth++;
+        } elseif ( $char === ')' ) {
+            $depth--;
+            if ( $depth < 0 ) {
+                return false;
+            }
+        }
+
+        if ( $char === ',' && $depth === 0 ) {
+            $parts[] = $current;
+            $current = '';
+            continue;
+        }
+
+        $current .= $char;
+    }
+
+    if ( $depth !== 0 ) {
+        return false;
+    }
+
+    $parts[] = $current;
+
+    return $parts;
+}

@@ -3001,8 +3001,9 @@ body.toplevel_page_gamipress {
 }
 
 #download-system-info .handlediv,
+#download-system-info .postbox-header,
 #download-system-info .ui-sortable-handle {
-	display: none;
+	display: none !important;
 }
 
 #download-system-info .inside,
@@ -3012,8 +3013,7 @@ body.toplevel_page_gamipress {
 }
 
 #download-system-info .cmb-td {
-	text-align: right;
-	padding-right: 19px;
+	padding-left: 20px;
 }
 
 #download-system-info .cmb-row {
@@ -3026,6 +3026,13 @@ body.toplevel_page_gamipress {
 
 .cmb2-id-import-settings {
 	border-top: 0 !important;
+}
+
+@media screen and (min-width: 782px) {
+	#download-system-info {
+		left: 160px;
+		width: calc(100% - 160px);
+	}
 }
 
 /* -------------------------------------------

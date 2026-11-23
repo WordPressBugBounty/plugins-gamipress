@@ -71,7 +71,7 @@ add_action( 'admin_init', 'gamipress_process_upgrades' );
  */
 function gamipress_get_last_required_upgrade() {
 
-    $version = '1.1.0';
+    $version = '1.0.0';
 
     /**
      * Get the last required upgrade (useful to meet if version stored and current required is the same)

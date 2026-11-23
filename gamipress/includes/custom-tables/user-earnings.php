@@ -296,14 +296,27 @@ function gamipress_user_earnings_query_group_by( $groupby, $ct_query ) {
     // Shorthand
     $qv = $ct_query->query_vars;
 
-    // Check if 'groupby' has been passed to the query
-    if( isset( $qv['groupby'] ) && ! empty( $qv['groupby'] ) ) {
+    if ( isset( $qv['groupby'] ) && ! empty( $qv['groupby'] ) ) {
 
-        $groupby = $qv['groupby'];
+        $safe = gamipress_sanitize_sql_expression_list(
+            $qv['groupby'],
+            array(
+                'user_earning_id', 'user_id', 'post_id', 'post_type',
+                'points', 'points_type', 'date',
+                // with an alias, if the query uses one (check the actual alias in the query):
+                'l.user_earning_id', 'l.user_id', 'l.post_id', 'l.post_type',
+                'l.points', 'l.points_type', 'l.date',
+            ),
+            array( 'DAY', 'MONTH', 'YEAR', 'WEEK', 'DATE', 'HOUR' )
+        );
 
+        if ( $safe !== '' ) {
+            $groupby = $safe;
+        }
+        // If it does not validate, the default $groupby is retained.
     }
 
-    return $groupby;
+return $groupby;
 
 }
 add_filter( 'ct_query_groupby', 'gamipress_user_earnings_query_group_by', 10, 2 );

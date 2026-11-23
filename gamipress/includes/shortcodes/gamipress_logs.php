@@ -192,8 +192,11 @@ function gamipress_logs_shortcode( $atts = array(), $content = '' ) {
     }
 
     // Change the atribute to display only public logs if current user is different
-    if( in_array( $atts['access'], array( 'private', 'both' ) ) ) {
-        if ( get_current_user_id() !== absint( $atts['user_id'] ) )
+    $current_user_id = get_current_user_id();
+    $requested_user_id = absint( $atts['user_id'] );
+
+    if ( in_array( $atts['access'], array( 'any', 'private', 'both' ), true )
+        && ( $current_user_id === 0 || $requested_user_id === 0 || $current_user_id !== $requested_user_id ) ) {
             $atts['access'] = 'public';
     }
 
