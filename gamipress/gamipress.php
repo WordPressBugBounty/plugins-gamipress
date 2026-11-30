@@ -3,7 +3,7 @@
  * Plugin Name:     	GamiPress
  * Plugin URI:      	https://gamipress.com
  * Description:     	The most flexible and powerful gamification system for WordPress.
- * Version:         	8.1.8
+ * Version:         	8.2.0
  * Author:          	GamiPress
  * Author URI:      	https://gamipress.com/
  * Text Domain:     	gamipress
@@ -122,7 +122,7 @@ final class GamiPress {
 	private function constants() {
 
 		// Plugin version
-		define( 'GAMIPRESS_VER', '8.1.8' );
+		define( 'GAMIPRESS_VER', '8.2.0' );
 
 		// Plugin file
 		define( 'GAMIPRESS_FILE', __FILE__ );
@@ -222,6 +222,7 @@ final class GamiPress {
 		require_once GAMIPRESS_DIR . 'includes/functions.php';
 		require_once GAMIPRESS_DIR . 'includes/listeners.php';
 		require_once GAMIPRESS_DIR . 'includes/network.php';
+		require_once GAMIPRESS_DIR . 'includes/open-badges.php';
 		require_once GAMIPRESS_DIR . 'includes/scripts.php';
 		require_once GAMIPRESS_DIR . 'includes/shortcodes.php';
 		require_once GAMIPRESS_DIR . 'includes/filters.php';

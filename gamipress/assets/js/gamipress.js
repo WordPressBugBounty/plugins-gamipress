@@ -674,4 +674,31 @@
 
 	});
 
+	// Display Open Badge 2.0 JSON
+	$body.on('click', '.gamipress-openbadge-toggle', function(e) {
+		e.preventDefault();
+		$(this).nextAll('.gamipress-openbadge-json').first().slideToggle('fast');
+	});
+
+	// Download Open Badge 2.0 JSON
+	$(document).on('click', '.gamipress-openbadge-download', function(e) {
+		e.preventDefault();
+
+		const json = $(this).attr('data-json');
+		const filename = $(this).attr('data-filename');
+
+		const blob = new Blob([json], { type: 'application/json' });
+		const url = URL.createObjectURL(blob);
+
+		const link = document.createElement('a');
+		link.href = url;
+		link.download = filename;
+
+		document.body.appendChild(link);
+		link.click();
+		document.body.removeChild(link);
+
+		URL.revokeObjectURL(url);
+	});
+
 } )( jQuery );

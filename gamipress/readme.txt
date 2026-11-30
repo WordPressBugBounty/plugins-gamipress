@@ -3,7 +3,7 @@ Contributors: gamipress, rubengc, eneribs, dioni00, tinocalvo, pacogon, flaberna
 Tags: gamification, points, achievements, ranks, badges
 Requires at least: 4.4
 Tested up to: 7.1
-Stable tag: 8.1.8
+Stable tag: 8.2.0
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -39,27 +39,27 @@ GamiPress combines three of the most powerful award systems you could add to you
 
 = 🔥 Features =
 
-* **Unlimited Types:** Create unlimited points types (Credits, Gems), achievement types (Badges, Quests) and rank types (Grades, Levels).
-* **Automatic points awards and deductions:** Easily configure automatic ways to award or deduct points to your users.
-* **Custom requirements:** Define conditional requirements that users must meet to unlock any achievement or rank.
-* **Time limit requirements:** Set time-based limits that define how often users can complete a requirement (minutely, hourly, daily, weekly, monthly or yearly).
-* **Drag and drop controls:** Powerful controls to set up your gamification environment in minutes.
-* **Badge Builder:** Create fully customizable badge images quickly and effortlessly with our built-in Badge Builder. No design skills required!
-* **Social sharing:** Users can share the achievements and ranks they have earned on any social network of their choice.
-* **Unlock using points:** Let users to optionally unlock any achievement or rank by expending an amount of points without meet the requirements.
-* **Emails:** Your users will get notified automatically about new awards.
-* **AI Assistant included:** Our AI assistant is ready to help you design, create and manage your gamification strategy in seconds!
-* **Open Badges:** Connect your site achievements with [Badgr](https://gamipress.com/add-ons/gamipress-badgr/) or [Credly](https://gamipress.com/add-ons/gamipress-credly/) to issue open badges as an official recognition of the skills of your users.
-* **Blocks, Shortcodes & Widgets:** WordPress-friendly blocks, shortcodes and widgets to show the user points wallet, earned achievements, latest earnings, and more.
-* **GDPR Support:** Support for WordPress personal data export and deletion tools.
+* 💎 **Unlimited Types:** Create unlimited points types (Credits, Gems), achievement types (Badges, Quests) and rank types (Grades, Levels).
+* ⭐ **Automatic points rules:** Setup automatic ways to award or deduct points to your users.
+* ✅ **Custom requirements:** Define requirements that users must meet to unlock anything.
+* ⏳ **Time limit requirements:** Set time-based limits that define how often users can complete a requirement (minutely, hourly, daily, weekly, monthly or yearly).
+* 🏆 **Leaderboards:** Boost engagement with points leaderboards ([pro version](https://gamipress.com/add-ons/gamipress-leaderboards/) for advanced setups).
+* 🎨 **Badge Builder:** Create custom badge images effortlessly with the built-in Badge Builder.
+* 📢 **Social sharing:** Users can share their earnings on the social network of their choice.
+* 🔓 **Unlock using points:** Let users to optionally unlock any achievement or rank by expending an amount of points without meet the requirements.
+* ✉️ **Emails:** Your users will get notified automatically about new awards.
+* ✨ **AI Assistant:** An assistant made to help you design, create and manage your site gamification!
+* 🏅 **Open Badges:** Built-in support to Open Badges 2.0 (pro version for [Open Badges 3.0](https://gamipress.com/add-ons/gamipress-openbadges3/)).
+* 🧩 **Blocks & Widgets:** Show points wallets, earned achievements or leaderboards anywhere.
+* 🛡️ **GDPR Support:** Support for WordPress personal data export and deletion tools.
 
 = 🛠️ Advanced Features =
 
-* **Theme Agnostic:** GamiPress works with just about any standard WordPress theme.
-* **Templates System:** Overwritable templates to customize everything you want from GamiPress.
-* **Data centralization on Multisite:** Centralize all the GamiPress data on multisite.
-* **Rest API:** Full support to WP Rest API to connect GamiPress with external applications.
-* **Developer-friendly:** Extremely flexible with plenty of hooks to add custom functionalities.
+* 🖌️ **Theme Agnostic:** GamiPress works with just about any standard WordPress theme.
+* 📄 **Templates System:** Overwritable templates to customize everything you want from GamiPress.
+* 🌐 **Data centralization on Multisite:** Centralize all the GamiPress data on multisite.
+* 🛜 **Rest API:** Full support to WP Rest API to connect GamiPress with external applications.
+* 🛠️ **Developer-friendly:** Extremely flexible with plenty of hooks to add custom functionalities.
 
 = ✨ AI Assistant included! =
 
@@ -111,12 +111,10 @@ Revoke "Badge A" to Irene Berna
 WordPress.org is home to some amazing extensions for GamiPress, including:
 
 * [Button](https://wordpress.org/plugins/gamipress-button/) & [Link](https://wordpress.org/plugins/gamipress-link/)
-* [LearnDash Group Leaderboard](https://wordpress.org/plugins/gamipress-learndash-group-leaderboard/)
-* [BuddyPress Group Leaderboard](https://wordpress.org/plugins/gamipress-buddypress-group-leaderboard/)
-* [Block Users](https://wordpress.org/plugins/gamipress-block-users/)
-* [Notifications By Type](https://wordpress.org/plugins/gamipress-notifications-by-type/)
-* [Multimedia Content](https://wordpress.org/plugins/gamipress-multimedia-content/)
-* [Activity by Category](https://wordpress.org/plugins/gamipress-activity-by-category/)
+* Group Leaderboards for LearnDash, LifterLMS, BuddyPress, PeepSO, among others.
+* Points Per Quiz Score for LearnDash, LifterLMS, Tutor LMS, LearnPress, among others.
+* Points Per Purchase Total for WooCommerce & Easy Digital Downloads
+* [Block Users](https://wordpress.org/plugins/gamipress-block-users/), [Notifications By Type](https://wordpress.org/plugins/gamipress-notifications-by-type/), [Multimedia Content](https://wordpress.org/plugins/gamipress-multimedia-content/) & [Activity by Category](https://wordpress.org/plugins/gamipress-activity-by-category/)
 
 [View all plugins on wordpress.org](https://profiles.wordpress.org/gamipress/#content-plugins)
 
@@ -128,12 +126,10 @@ If you’re looking for something endorsed and maintained by the developers who 
 * [Progress Map](https://gamipress.com/add-ons/gamipress-progress-map/)
 * [Restrict Content](https://gamipress.com/add-ons/gamipress-restrict-content/)
 * [Reports](https://gamipress.com/add-ons/gamipress-reports/) & [Frontend Reports](https://gamipress.com/add-ons/gamipress-frontend-reports/)
-* [Daily Login Rewards](https://gamipress.com/add-ons/gamipress-daily-login-rewards/)
-* [Time-based Rewards](https://gamipress.com/add-ons/gamipress-time-based-rewards/)
+* [Daily Login Rewards](https://gamipress.com/add-ons/gamipress-daily-login-rewards/), [Time-based Rewards](https://gamipress.com/add-ons/gamipress-time-based-rewards/) & [Limited-Time Rewards](https://gamipress.com/add-ons/limited-time-rewards/)
 * [Referrals](https://gamipress.com/add-ons/gamipress-referrals/)
 * [Transfers](https://gamipress.com/add-ons/gamipress-transfers/)
 * [Zapier](https://gamipress.com/add-ons/gamipress-zapier/)
-* [Limited-Time Rewards](https://gamipress.com/add-ons/limited-time-rewards/)
 * [Monster Collecting Game](https://gamipress.com/add-ons/gamipress-monster-collecting-game/)
 
 [View all add-ons](https://gamipress.com/add-ons/)
@@ -170,7 +166,6 @@ Increase participation by rewarding your community members interactions.
 * [SureMembers](https://gamipress.com/add-ons/suremembers-integration/)
 * Including [ARMember](https://gamipress.com/add-ons/armember-integration/), [DigiMember](https://gamipress.com/add-ons/digimember-integration/), [wpDiscuz](https://gamipress.com/add-ons/wpdiscuz-integration/), [Simple:Press](https://gamipress.com/add-ons/simplepress-integration/), [WishList Member](https://gamipress.com/add-ons/wishlist-member-integration/), [wpForo](https://gamipress.com/add-ons/wpforo-integration/) and [Asgaros Forum](https://gamipress.com/add-ons/asgaros-forum-integration/)
 
-
 = 🛒 eCommerce & membership integrations =
 
 Turn shopping into an interactive experience that drives customer loyalty & bring exclusive rewards to improve your members engagement and retention..
@@ -178,12 +173,11 @@ Turn shopping into an interactive experience that drives customer loyalty & brin
 * [WooCommerce](https://gamipress.com/add-ons/woocommerce-integration/)
 * [Easy Digital Downloads](https://gamipress.com/add-ons/easy-digital-downloads-integration/)
 * [FluentCart](https://gamipress.com/add-ons/fluentcart-integration/)
-* [Studiocart](https://gamipress.com/add-ons/studiocart-integration/)
 * [Give](https://gamipress.com/add-ons/give-integration/)
 * [Restrict Content Pro](https://gamipress.com/add-ons/restrict-content-pro-integration/)
 * [SureCart](https://gamipress.com/add-ons/surecart-integration/)
-* Including [Download Manager](https://gamipress.com/add-ons/download-manager-integration/), [Paid Membership Subscriptions](https://gamipress.com/add-ons/paid-membership-subscriptions-integration/), [Upsell Plugin](https://gamipress.com/add-ons/upsell-plugin-integration/), [WP Simple Pay](https://gamipress.com/add-ons/wp-simple-pay-integration/) and [WooCommerce Shipstation](https://gamipress.com/add-ons/woocommerce-shipstation-integration/)
-
+* [PublishPress Cart](https://gamipress.com/add-ons/publishpress-cart-integration/)
+* Including [Studiocart](https://gamipress.com/add-ons/studiocart-integration/), [Download Manager](https://gamipress.com/add-ons/download-manager-integration/), [Paid Membership Subscriptions](https://gamipress.com/add-ons/paid-membership-subscriptions-integration/), [Upsell Plugin](https://gamipress.com/add-ons/upsell-plugin-integration/), [WP Simple Pay](https://gamipress.com/add-ons/wp-simple-pay-integration/) and [WooCommerce Shipstation](https://gamipress.com/add-ons/woocommerce-shipstation-integration/)
 
 = 📋 Forms integrations =
 
@@ -208,6 +202,7 @@ Gamify your CRM, Affiliate Program, Event Booking, Job Boards even your Support 
 
 * [AutomatorWP](https://gamipress.com/add-ons/automatorwp-integration/)
 * [ShortLinks Pro](https://gamipress.com/add-ons/shortlinkspro-integration/)
+* [WhatAvatar](https://gamipress.com/add-ons/whatavatar-integration/)
 * [AffiliateWP](https://gamipress.com/add-ons/affiliatewp-integration/)
 * [Youtube](https://gamipress.com/add-ons/youtube-integration/) & [Vimeo](https://gamipress.com/add-ons/vimeo-integration/)
 * [The Events Calendar](https://gamipress.com/add-ons/the-events-calendar-integration/)
@@ -250,9 +245,7 @@ Gamify your CRM, Affiliate Program, Event Booking, Job Boards even your Support 
 * [BookingPress](https://gamipress.com/add-ons/bookingpress-integration/)
 * [Mail Mint](https://gamipress.com/add-ons/mail-mint-integration/)
 * [MailerPress](https://gamipress.com/add-ons/mailerpress-integration/)
-* [WhatAvatar](https://gamipress.com/add-ons/whatavatar-integration/)
 * [User Registration & Membership](https://gamipress.com/add-ons/user-registration-membership-integration/)
-* [PublishPress Cart](https://gamipress.com/add-ons/publishpress-cart-integration/)
 
 [View all integrations](https://gamipress.com/integrations/)
 
@@ -360,6 +353,7 @@ GamiPress comes with the following shortcodes:
 * [[gamipress_points_types]](https://gamipress.com/docs/shortcodes/gamipress_points_types/) to display a list of points types with their points awards and deducts.
 * [[gamipress_user_points]](https://gamipress.com/docs/shortcodes/gamipress_user_points/) to display current or specific user points balance.
 * [[gamipress_site_points]](https://gamipress.com/docs/shortcodes/gamipress_site_points/) to display current or specific site points balance.
+* [[gamipress_points_leaderboard]](https://gamipress.com/docs/shortcodes/gamipress_points_leaderboard/) to display a leaderboard of users ranked by points.
 * [[gamipress_points]](https://gamipress.com/docs/shortcodes/gamipress_points/) to display current or specific user or site points balance.
 * [[gamipress_rank]](https://gamipress.com/docs/shortcodes/gamipress_rank/) to display a desired rank.
 * [[gamipress_ranks]](https://gamipress.com/docs/shortcodes/gamipress_ranks/) to display a list of ranks.
@@ -383,6 +377,7 @@ GamiPress comes with the following blocks and widgets:
 * Logs: to display a list of logs.
 * Points Types: to display a list of points types with their points awards and deducts.
 * User Points: to display current or specific user points balance.
+* Points Leaderboard: to display a leaderboard of users ranked by points.
 * Rank: to display a desired rank.
 * Ranks: to display a list of ranks.
 * User Rank: to display previous, current and/or next rank of a user.
@@ -398,7 +393,26 @@ No, We're unable to provide custom development services, as our focus is develop
 
 Also, you can check [our customize section](https://gamipress.com/customize/) where you can find a huge number of code snippets to help you customize GamiPress!
 
+= Can I migrate existing data from other gamification plugins? =
+
+Absolutely! GamiPress can import data from MyCred, WPAchievements, BadgeOS and LearnDash.
+
+We are open to new requests, so feel free to [contact us](https://gamipress.com/contact-us/) in case your plugin is not listed!
+
 == Changelog ==
+
+= 8.2.0 =
+
+* **New Features**
+* New block, shortcode & widget: Leaderboard.
+* Open Badges 2.0.
+* **Bug Fixes**
+Fixed vulnerability.
+
+= 8.1.9 =
+
+* **Bug Fixes**
+Fixed vulnerability.
 
 = 8.1.8 =
 
@@ -413,7 +427,7 @@ Fixed vulnerability.
 = 8.1.6 =
 
 * **Improvements**
-* MemberPress: Improved subscriptions selector.
+* MemberPress: Improved subscription selector.
 
 = 8.1.5 =
 

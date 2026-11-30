@@ -843,6 +843,7 @@ function gamipress_dashboard_blocks_box() {
         'user_points' => __( 'User Points', 'gamipress' ),
         'site_points' => __( 'Site Points', 'gamipress' ),
         'points_types' => __( 'Points Types', 'gamipress' ),
+        'points_leaderboard' => __( 'Points Leaderboard', 'gamipress' ),
         'rank' => __( 'Single Rank', 'gamipress' ),
         'ranks' => __( 'Ranks', 'gamipress' ),
         'user_rank' => __( 'User Rank', 'gamipress' ),

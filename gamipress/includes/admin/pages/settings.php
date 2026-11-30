@@ -13,6 +13,7 @@ require_once GAMIPRESS_DIR . 'includes/admin/settings/general.php';
 require_once GAMIPRESS_DIR . 'includes/admin/settings/social.php';
 require_once GAMIPRESS_DIR . 'includes/admin/settings/email.php';
 require_once GAMIPRESS_DIR . 'includes/admin/settings/network.php';
+require_once GAMIPRESS_DIR . 'includes/admin/settings/open-badges.php';
 
 /**
  * Register GamiPress Settings with Settings API.
@@ -183,6 +184,10 @@ function gamipress_get_settings_sections() {
         'email' => array(
             'title' => __( 'Emails', 'gamipress' ),
             'icon' => 'dashicons-email-alt',
+        ),
+        'openbadges' => array(
+            'title' => __( 'Open Badges', 'gamipress' ),
+            'icon' => 'dashicons-awards',
         ),
         'addons' => array(
             'title' => __( 'Add-ons', 'gamipress' ),

@@ -594,6 +594,17 @@ img.gamipress-points-thumbnail-inline {
 }
 
 /* --------------------------------------
+	Credentials
+   -------------------------------------- */
+.gamipress-credential-text .avatar {
+	display: inline-block;
+	border-radius: 100%;
+	width: 32px;
+	vertical-align: middle;
+	margin-right: 6px;
+}
+
+/* --------------------------------------
 	User Earnings
    -------------------------------------- */
 
@@ -813,3 +824,25 @@ and (max-device-width: 1024px) {
         float: left;
     }
 }
+
+/* --------------------------------------
+	Messages
+   -------------------------------------- */
+
+.gamipress-message-success,
+.gamipress-message-error {
+	padding: 0.5em 1em;
+	margin-bottom: 1em;
+	border-radius: 6px;
+}
+
+.gamipress-message-success {
+	color: #0a0;
+	background-color: #dfd;
+}
+
+.gamipress-message-error {
+	color: #a00;
+	background-color: #fdd;
+}
+

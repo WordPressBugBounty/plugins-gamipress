@@ -550,13 +550,37 @@ function gamipress_insert_log( $type = '', $user_id = 0, $access = 'public', $tr
         $metas = array();
 
         foreach ( (array) $log_meta as $key => $value ) {
+            $original_meta_key = $key; 
+            $original_meta_value = $value;
+
             // Sanitize vars
             $meta_key = '_gamipress_' . sanitize_key( $key );
             $meta_key = wp_unslash( $meta_key );
+
+            // Sanitize meta value
+            $meta_value = gamipress_sanitize_log_meta_value( $meta_value, $meta_key, $original_meta_value, $original_meta_key, $log_data, $log_meta );
+
             $meta_value = wp_unslash( $value );
             $meta_value = esc_sql( $meta_value );
             $meta_value = sanitize_meta( $meta_key, $meta_value, $ct_table->name );
             $meta_value = maybe_serialize( $meta_value );
+
+            /**
+             * Filter to override the meta value
+             *
+             * @since 1.0.0
+             * 
+             * @param string    $meta_value             The parsed meta value
+             * @param string    $meta_key               The parsed meta key
+             * @param string    $original_meta_value    The original meta value
+             * @param string    $original_meta_key      The original meta key
+             * @param array     $log_data               The log data (includes the log_id key)
+             * @param array     $log_meta               The original log meta data
+             *
+             * @return mixed
+             */
+            $meta_value = apply_filters( 'gamipress_insert_log_meta_value', $meta_value, $meta_key, $original_meta_value, $original_meta_key, $log_data, $log_meta );
+
 
             // Setup the insert value
             $metas[] = $wpdb->prepare( '%d, %s, %s', array( $log_id, $meta_key, $meta_value ) );
@@ -577,6 +601,31 @@ function gamipress_insert_log( $type = '', $user_id = 0, $access = 'public', $tr
 
     return $log_id;
 
+}
+
+/**
+ * Sanitize the meta value
+ *
+ * @since 1.0.0
+ * 
+ * @param string    $meta_value             The parsed meta value
+ * @param string    $meta_key               The parsed meta key
+ * @param string    $original_meta_value    The original meta value
+ * @param string    $original_meta_key      The original meta key
+ * @param array     $log_data               The log data (includes the log_id key)
+ * @param array     $log_meta               The original log meta data
+ *
+ * @return mixed
+ */
+function gamipress_sanitize_log_meta_value( $meta_value, $meta_key, $original_meta_value, $original_meta_key, $log_data, $log_meta ) {
+
+    if( is_string( $meta_value ) ) {
+        $meta_value = wp_kses_post( $meta_value );
+    }
+
+    $meta_value = apply_filters( 'gamipress_sanitize_log_meta_value', $meta_value, $meta_key, $original_meta_value, $original_meta_key, $log_data, $log_meta );
+
+    return $meta_value;
 }
 
 /**

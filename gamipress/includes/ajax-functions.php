@@ -87,6 +87,14 @@ add_action( 'wp_ajax_nopriv_gamipress_get_logs', 'gamipress_ajax_get_logs' );
 function gamipress_ajax_get_user_earnings() {
     // Security check, forces to die if not security passed
     check_ajax_referer( 'gamipress', 'nonce' );
+
+    // Get current user ID
+    $current_user_id = get_current_user_id();
+
+    // Only logged in users can access earnings through AJAX
+    if( $current_user_id === 0 ) {
+        wp_send_json_error( __( 'You are not allowed to view user earnings.', 'gamipress' ), 403 );
+    }
 	
 	// Set current page var
 	if( isset( $_REQUEST['page'] ) && absint( $_REQUEST['page'] ) > 1 ) {
@@ -106,6 +114,15 @@ function gamipress_ajax_get_user_earnings() {
     }
 
     $atts = shortcode_atts( gamipress_earnings_shortcode_defaults(), $atts, 'gamipress_earnings' );
+
+    // Check if current user can manage GamiPress
+    if( ! current_user_can( gamipress_get_manager_capability() ) ) {
+
+        // Force current user to prevent access to other users' earnings
+        $atts['current_user'] = 'yes';
+        $atts['user_id'] = $current_user_id;
+
+    }
 
 	// Send back our successful response
 	wp_send_json_success( gamipress_do_shortcode( 'gamipress_earnings', $atts ) );

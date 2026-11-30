@@ -87,14 +87,6 @@ function gamipress_register_achievement_shortcode() {
 				'classes'   => 'gamipress-switch',
 				'default'   => 'yes'
 			),
-            'points_awarded_thumbnail' => array(
-                'name'      => __( 'Show Points Awarded Thumbnail', 'gamipress' ),
-                'tooltip'   => __( 'Display the thumbnail of the points awarded.', 'gamipress' ),
-                'label_cb'  => 'cmb_tooltip_label_cb',
-                'type'      => 'checkbox',
-                'classes'   => 'gamipress-switch',
-                'default'   => 'yes'
-            ),
 			'excerpt' => array(
 				'name'      => __( 'Show Excerpt', 'gamipress' ),
                 'tooltip'   => __( 'Display the achievement short description.', 'gamipress' ),
@@ -313,7 +305,6 @@ function gamipress_achievement_shortcode_defaults() {
 		'thumbnail' 		        => 'yes',
 		'thumbnail_size' 		    => '',
 		'points_awarded' 	        => 'yes',
-		'points_awarded_thumbnail' 	=> 'yes',
 		'excerpt'	  		        => 'yes',
         'times_earned' 	            => 'yes',
         'global_times_earned' 	    => 'no',

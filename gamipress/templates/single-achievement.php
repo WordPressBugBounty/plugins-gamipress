@@ -41,6 +41,18 @@ $classes = array(
 $classes = apply_filters( 'gamipress_single_achievement_classes', $classes, get_the_ID(), $a ); ?>
 
 <?php if( $credential ) : ?>
+    <?php $openbadge_header = gamipress_get_openbadges_header_text( $credential );
+    
+        /**
+         * Filter the Open Badges footer text.
+         *
+         * @since 2.x.x
+         *
+         * @param string $openbadge Open Badges footer text.
+         * @param array  $credential  Credential data.
+         */
+        echo apply_filters( 'gamipress_openbadges_header_text', $openbadge_header, $credential );
+    ?>
     <?php echo gamipress_get_credential_text( $credential ); ?>
 <?php else : ?>
     <?php echo gamipress_render_earned_achievement_text( get_the_ID(), get_current_user_id() ); ?>
@@ -207,6 +219,21 @@ $classes = apply_filters( 'gamipress_single_achievement_classes', $classes, get_
     do_action( 'gamipress_after_single_achievement', get_the_ID(), $a ); ?>
 
 </div><!-- .achievement-wrap -->
+<?php if( $credential ) : ?>
+    <?php 
+        $openbadge = gamipress_get_openbadges_footer_text( $credential );
+        
+        /**
+         * Filter the Open Badges footer text.
+         *
+         * @since 2.x.x
+         *
+         * @param string $openbadge Open Badges footer text.
+         * @param array  $credential  Credential data.
+         */
+        echo apply_filters( 'gamipress_openbadges_footer_text', $openbadge, $credential );
+    ?>
+<?php endif; ?>
 
 <?php // Credentials links
 echo gamipress_get_credentials_links_html( get_the_ID(), $a ); ?>

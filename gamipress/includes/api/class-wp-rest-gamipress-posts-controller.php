@@ -35,7 +35,74 @@ class WP_REST_GamiPress_Posts_Controller extends WP_REST_Controller {
      * @return bool
      */
     public function get_items_permissions_check( $request ) {
+
+       // Only require edit capabilities for edit context.
+        if ( 'edit' !== $request['context'] ) {
+            return true;
+        }
+
+        // Get requested post types.
+        $post_types = $this->get_requested_post_types( $request );
+
+        foreach ( $post_types as $post_type ) {
+
+            $post_type_obj = get_post_type_object( $post_type );
+
+            // Ensure the post type exists.
+            if ( ! $post_type_obj ) {
+                return new WP_Error(
+                    'rest_invalid_type',
+                    __( 'Invalid post type.', 'gamipress' ),
+                    array( 'status' => 400 )
+                );
+            }
+
+            // Check whether the user can edit this post type.
+            if ( empty( $post_type_obj->cap->edit_posts ) || ! current_user_can( $post_type_obj->cap->edit_posts ) ) {
+                return new WP_Error(
+                    'rest_forbidden_context',
+                    __( 'Sorry, you are not allowed to edit posts of this type.', 'gamipress' ),
+                    array( 'status' => rest_authorization_required_code() )
+                );
+            }
+
+        }
+
         return true;
+    }
+
+    /**
+     * Get requested post types.
+     *
+     * @param WP_REST_Request $request Full data about the request.
+     *
+     * @return array
+     */
+    protected function get_requested_post_types( $request ) {
+
+        $post_types = $request['type'];
+
+        // Use GamiPress post types
+        if ( empty( $post_types ) ) {
+
+            $post_types = array_merge(
+                gamipress_get_points_types_slugs(),
+                gamipress_get_achievement_types_slugs(),
+                gamipress_get_rank_types_slugs()
+            );
+
+        } elseif ( ! is_array( $post_types ) ) {
+
+            $post_types = explode( ',', $post_types );
+
+        }
+
+        // Sanitize and normalize post types.
+        $post_types = array_filter( $post_types, 'is_scalar' );
+        $post_types = array_map( 'sanitize_key', $post_types );
+
+        return array_values( array_unique( $post_types ) );
+
     }
 
     /**

@@ -23,6 +23,7 @@ require_once GAMIPRESS_DIR . 'includes/shortcodes/gamipress_user_points.php';
 require_once GAMIPRESS_DIR . 'includes/shortcodes/gamipress_site_points.php';
 require_once GAMIPRESS_DIR . 'includes/shortcodes/gamipress_points.php';
 require_once GAMIPRESS_DIR . 'includes/shortcodes/gamipress_points_types.php';
+require_once GAMIPRESS_DIR . 'includes/shortcodes/gamipress_points_leaderboard.php';
 require_once GAMIPRESS_DIR . 'includes/shortcodes/gamipress_rank.php';
 require_once GAMIPRESS_DIR . 'includes/shortcodes/gamipress_ranks.php';
 require_once GAMIPRESS_DIR . 'includes/shortcodes/gamipress_user_rank.php';

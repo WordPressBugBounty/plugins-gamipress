@@ -893,19 +893,11 @@ function gamipress_achievement_points_markup( $achievement_id = 0, $template_arg
 	$points = absint( gamipress_get_post_meta( $achievement_id, '_gamipress_points' ) );
 
 	// Return if no points configured
-	if( $points === 0 ) {
-		return '';
-	}
+	if( $points === 0 ) return '';
 
     $points_type = gamipress_get_post_meta( $achievement_id, '_gamipress_points_type' );
 
-	// Set the default value for the points awarded thumbnail
-	if( ! isset( $template_args['points_awarded_thumbnail'] ) ) {
-        $template_args['points_awarded_thumbnail'] = 'yes';
-    }
-
 	$output = '<div class="gamipress-achievement-points gamipress-achievement-points-type-' . $points_type . '">'
-            . ( $template_args['points_awarded_thumbnail'] === 'yes' ? gamipress_get_points_type_thumbnail( $points_type ) . ' ' : '' )
             . gamipress_format_points( $points, $points_type  )
         . '</div>';
 
