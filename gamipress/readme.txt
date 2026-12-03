@@ -3,7 +3,7 @@ Contributors: gamipress, rubengc, eneribs, dioni00, tinocalvo, pacogon, flaberna
 Tags: gamification, points, achievements, ranks, badges
 Requires at least: 4.4
 Tested up to: 7.1
-Stable tag: 8.2.0
+Stable tag: 8.2.2
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -401,23 +401,33 @@ We are open to new requests, so feel free to [contact us](https://gamipress.com/
 
 == Changelog ==
 
+= 8.2.2 =
+
+* **Improvements**
+* Improved CT functions.
+
+= 8.2.1 =
+
+* **Bug Fixes**
+* Fixed warnings related to meta values in logs.
+
 = 8.2.0 =
 
 * **New Features**
 * New block, shortcode & widget: Leaderboard.
 * Open Badges 2.0.
 * **Bug Fixes**
-Fixed vulnerability.
+* Fixed vulnerability.
 
 = 8.1.9 =
 
 * **Bug Fixes**
-Fixed vulnerability.
+* Fixed vulnerability.
 
 = 8.1.8 =
 
 * **Bug Fixes**
-Fixed vulnerability.
+* Fixed vulnerability.
 
 = 8.1.7 =
 

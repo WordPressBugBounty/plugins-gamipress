@@ -129,9 +129,9 @@ function gamipress_insert_user_earning( $user_id = 0, $data = array(), $meta = a
             $meta_key = wp_unslash( $meta_key );
 
             // Sanitize meta value
-            $meta_value = gamipress_sanitize_user_earning_meta_value( $meta_value, $meta_key, $original_meta_value, $original_meta_key, $data, $meta );
+            $meta_value = gamipress_sanitize_user_earning_meta_value( $value, $meta_key, $original_meta_value, $original_meta_key, $data, $meta );
 
-            $meta_value = wp_unslash( $value );
+            $meta_value = wp_unslash( $meta_value );
             $meta_value = esc_sql( $meta_value );
             $meta_value = sanitize_meta( $meta_key, $meta_value, $ct_table->name );
             $meta_value = maybe_serialize( $meta_value );

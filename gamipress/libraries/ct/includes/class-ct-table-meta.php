@@ -73,13 +73,13 @@ if ( ! class_exists( 'CT_Table_Meta' ) ) :
                         'type' => 'varchar',
                         'length' => 255,
                         'nullable' => true,
-                        'default' => null,
+                        'default' => '',
                         'key' => true
                     ),
                     'meta_value' => array(
                         'type' => 'longtext',
                         'nullable' => true,
-                        'default' => null
+                        'default' => ''
                     ),
                 )
             ) );

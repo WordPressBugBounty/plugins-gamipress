@@ -917,6 +917,8 @@ if ( ! class_exists( 'CT_Query' ) ) :
          * @return array Terms that are not stopwords.
          */
         protected function parse_search_terms( $terms ) {
+            global $ct_table;
+
             $strtolower = function_exists( 'mb_strtolower' ) ? 'mb_strtolower' : 'strtolower';
             $checked = array();
 
@@ -950,17 +952,12 @@ if ( ! class_exists( 'CT_Query' ) ) :
          * @return array Stopwords.
          */
         protected function get_search_stopwords() {
+            global $ct_table;
+
             if ( isset( $this->stopwords ) )
                 return $this->stopwords;
 
-            /* translators: This is a comma-separated list of very common words that should be excluded from a search,
-             * like a, an, and the. These are usually called "stopwords". You should not simply translate these individual
-             * words into your language. Instead, look for and provide commonly accepted stopwords in your language.
-             */
-            $words = explode( ',', _x(
-                'about,an,are,as,at,be,by,com,for,from,how,in,is,it,of,on,or,that,the,this,to,was,what,when,where,who,will,with,www',
-                'Comma-separated list of search stopwords in your language'
-            ) );
+            $words = explode( ',', ct_get_table_label( $ct_table->name, 'stopwords' ) );
 
             $stopwords = array();
             foreach ( $words as $word ) {

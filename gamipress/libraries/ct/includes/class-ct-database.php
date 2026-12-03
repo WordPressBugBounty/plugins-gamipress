@@ -306,14 +306,16 @@ if ( ! class_exists( 'CT_DataBase' ) ) :
             // Set the table name locally
             $this->table_name = $this->db->{$this->name};
 
-            // Charset
-            if ( ! empty( $this->db->charset ) ) {
-                $this->charset_collation = "DEFAULT CHARACTER SET {$this->db->charset}";
-            }
+            $this->charset_collation = $this->db->get_charset_collate();
 
-            // Collation
-            if ( ! empty( $this->db->collate ) ) {
-                $this->charset_collation .= " COLLATE {$this->db->collate}";
+            // Charset
+            if ( empty( $this->charset_collation ) ) {
+                if ( ! empty( $this->db->charset ) )
+                    $this->charset_collation = "DEFAULT CHARACTER SET {$this->db->charset}";
+
+                // Collation
+                if ( ! empty( $this->db->collate ) )
+                    $this->charset_collation .= " COLLATE {$this->db->collate}";
             }
         }
 
@@ -371,17 +373,23 @@ if ( ! class_exists( 'CT_DataBase' ) ) :
         private function create() {
 
             // Run CREATE TABLE query
-            $created = dbDelta( "CREATE TABLE `{$this->table_name}` ( {$this->schema} ) ENGINE={$this->engine} {$this->charset_collation};" );
+            dbDelta( "CREATE TABLE {$this->table_name} (\n"
+                    . "{$this->schema}\n"
+                   . ") ENGINE={$this->engine} {$this->charset_collation};" );
 
             // Was anything created?
-            $this->exists = ! empty( $created );
+            $table_exist =  $this->db->get_var( $this->db->prepare(
+                'SHOW TABLES LIKE %s',
+                $this->db->esc_like( $this->table_name )
+            ) );
+
+            $this->exists = ( $table_exist === $this->table_name );
 
             // Add the table to the group when created
-            if( $this->exists && $this->group !== '' ) {
+            if( $this->exists && $this->group !== '' )
                 ct_add_table_to_group( $this->group, $this->table_name );
-            }
 
-            return ! empty( $created );
+            return $this->exists;
         }
 
         /**

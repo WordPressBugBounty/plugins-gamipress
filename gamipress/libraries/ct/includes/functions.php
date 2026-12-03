@@ -125,94 +125,152 @@ function ct_get_table_labels( $ct_table ) {
         'singular_name' => '%1$s',
         // translators: %2$s: Plural
         'plural_name' => '%2$s',
-        'add_new' => __('Add New', 'ct'),
+        'add_new' => 'Add New',
         // translators: %1$s: Singular
-        'add_new_item' => __('Add New %1$s', 'ct'),
+        'add_new_item' => 'Add New %1$s',
         // translators: %1$s: Singular
-        'edit_item' => __('Edit %1$s', 'ct'),
+        'edit_item' => 'Edit %1$s',
         // translators: %1$s: Singular
-        'new_item' => __('New %1$s', 'ct'),
+        'new_item' => 'New %1$s',
         // translators: %1$s: Singular
-        'view_item' => __('View %1$s', 'ct'),
+        'view_item' => 'View %1$s',
         // translators: %2$s: Plural
-        'view_items' => __('View %2$s', 'ct'),
+        'view_items' => 'View %2$s',
         // translators: %2$s: Plural
-        'search_items' => __( 'Search %2$s', 'ct' ),
+        'search_items' => 'Search %2$s',
         // translators: %2$s: Plural
-        'not_found' => __( 'No %2$s found.', 'ct' ),
+        'not_found' => 'No %2$s found.',
         // translators: %2$s: Plural
-        'not_found_in_trash' => __( 'No %2$s found in Trash.', 'ct' ),
+        'not_found_in_trash' => 'No %2$s found in Trash.',
         // translators: %1$s: Singular
-        'parent_item_colon' => __( 'Parent %1$s:', 'ct' ),
+        'parent_item_colon' => 'Parent %1$s:',
         // translators: %2$s: Plural
-        'all_items' => __( 'All %2$s', 'ct' ),
+        'all_items' => 'All %2$s',
         // translators: %1$s: Singular
-        'archives' => __( '%1$s Archives', 'ct' ),
+        'archives' => '%1$s Archives',
         // translators: %1$s: Singular
-        'attributes' => __( '%1$s Attributes', 'ct' ),
+        'attributes' => '%1$s Attributes',
         // translators: %1$s: Singular
-        'insert_into_item' => __( 'Insert into %1$s', 'ct' ),
+        'insert_into_item' => 'Insert into %1$s',
         // translators: %1$s: Singular
-        'uploaded_to_this_item' => __( 'Uploaded to this %1$s', 'ct' ),
-        'featured_image' => __( 'Featured Image', 'ct' ),
-        'set_featured_image' => __( 'Set featured image', 'ct' ),
-        'remove_featured_image' => __( 'Remove featured image', 'ct' ),
-        'use_featured_image' => __( 'Use as featured image', 'ct' ),
+        'uploaded_to_this_item' => 'Uploaded to this %1$s',
+        'featured_image' => 'Featured Image',
+        'set_featured_image' => 'Set featured image',
+        'remove_featured_image' => 'Remove featured image',
+        'use_featured_image' => 'Use as featured image',
         // translators: %2$s: Plural
-        'filter_items_list' => __( 'Filter %2$s list', 'ct' ),
+        'filter_items_list' => 'Filter %2$s list',
         // translators: %2$s: Plural
-        'items_list_navigation' => __( '%2$s list navigation', 'ct' ),
+        'items_list_navigation' => '%2$s list navigation',
         // translators: %2$s: Plural
-        'items_list' => __( '%2$s list', 'ct' ),
+        'items_list' => '%2$s list',
+
+        // -- COMMON --
+
+        'add' => 'Add',
+        'edit' => 'Edit',
+        'update' => 'Update',
+        'save' => 'Save',
+        'save_changes' => 'Save Changes',
+        'delete_permanently' => 'Delete Permanently',
+        'undo' => 'Undo',
+        'all' => 'All',
+        /* translators: This is a comma-separated list of very common words that should be excluded from a search,
+         * like a, an, and the. These are usually called "stopwords". You should not simply translate these individual
+         * words into your language. Instead, look for and provide commonly accepted stopwords in your language.
+         */
+        'stopwords' => 'about,an,are,as,at,be,by,com,for,from,how,in,is,it,of,on,or,that,the,this,to,was,what,when,where,who,will,with,www',
+        'meta_name' => 'Name',
+        'meta_value' => 'Value',
+        'add_meta' => 'Add Custom Field',
+        'add_meta_title' => 'Add New Custom Field:',
+        'add_meta_select' => '&mdash; Select &mdash;',
+        'add_meta_enter_new' => 'Enter New',
+        'add_meta_cancel' => 'Cancel',
 
         // -- VIEWS --
 
         // translators: %2$s: Plural
         'list_page_title' => '%2$s',
         // translators: %2$s: Plural
-        'list_menu_title' => __( 'All %2$s', 'ct' ),
-        'add_page_title' => __('Add New', 'ct'),
-        'add_menu_title' => __('Add New', 'ct'),
+        'list_menu_title' => 'All %2$s',
+        'list_columns' => 'Columns',
+        'list_items_per_page' => 'Number of items per page:',
+        'list_pagination' => 'Pagination',
+        'list_show_more_details' => 'Show more details',
+        'add_page_title' => 'Add New',
+        'add_menu_title' => 'Add New',
         // translators: %1$s: Singular
-        'edit_page_title' => __('Edit %1$s', 'ct'),
+        'edit_page_title' => 'Edit %1$s',
         // translators: %1$s: Singular
-        'edit_menu_title' => __('Edit %1$s', 'ct'),
+        'edit_menu_title' => 'Edit %1$s',
+        'edit_screen_elements' => 'Screen elements',
+        'edit_screen_elements_1' => 'Some screen elements can be shown or hidden by using the checkboxes.',
+        'edit_screen_elements_2' => 'Expand or collapse the elements by clicking on their headings, and arrange them by dragging their headings or by clicking on the up and down arrows.',
+        'edit_layout' => 'Layout',
+
 
         // -- MESSAGES --
 
+        'action_not_allowed' => 'Sorry, you are not allowed to perform this action.',
+        'invalid_object_type' => 'Invalid object type.',
+        'invalid_object_id' => 'Invalid object ID.',
+        'invalid_ct_table' => 'Invalid CT Table object.',
+        'could_not_update_object' => 'Could not update object in the database.',
+        'could_not_create_draft' => 'Unable to create the draft item.',
         // translators: %2$s: Plural
-        'add_item_not_allowed' => __( 'Sorry, you are not allowed to add new %2$s.', 'ct' ),
+        'add_item_not_allowed' => 'Sorry, you are not allowed to add new %2$s.',
         // translators: %1$s: Singular
-        'edit_item_not_allowed' => __( 'Sorry, you are not allowed to edit this %1$s.', 'ct' ),
+        'edit_item_not_allowed' => 'Sorry, you are not allowed to edit this %1$s.',
         // translators: %2$s: Plural
-        'edit_items_not_allowed' => __( 'Sorry, you are not allowed to edit %2$s.', 'ct' ),
+        'edit_items_not_allowed' => 'Sorry, you are not allowed to edit %2$s.',
         // translators: %1$s: Singular
-        'edit_item_deleted' => __( 'You attempted to edit a %1$s that doesn&#8217;t exist. Perhaps it was deleted?', 'ct' ),
+        'edit_item_deleted' => 'You attempted to edit a %1$s that doesn&#8217;t exist. Perhaps it was deleted?',
         // translators: %1$s: Singular
-        'delete_item_not_allowed' => __( 'Sorry, you are not allowed to delete this %1$s.', 'ct' ),
+        'delete_item_not_allowed' => 'Sorry, you are not allowed to delete this %1$s.',
         // translators: %2$s: Plural
-        'delete_items_not_allowed' => __( 'Sorry, you are not allowed to delete %2$s.', 'ct' ),
+        'delete_items_not_allowed' => 'Sorry, you are not allowed to delete %2$s.',
         // translators: %s: Singular
-        'delete_item_confirm' => __( "Are you sure you want to delete this %s?\\n\\nClick \\'Cancel\\' to go back, \\'OK\\' to confirm the delete.", 'ct' ),
+        'delete_item_confirm' => "Are you sure you want to delete this %s?\\n\\nClick \\'Cancel\\' to go back, \\'OK\\' to confirm the delete.",
 
         // -- TEXTS --
 
         // translators: %s: Singular %d: ID
-        'select_item' => __( 'Select %s #%d', 'ct' ),
+        'select_item' => 'Select %1$s #%2$d',
         // translators: %s: Singular %d: ID
-        'item_locked' => __( '&#8220;%s #%d&#8221; is locked', 'ct' ),
+        'item_locked' => '&#8220;%1$s #%2$d&#8221; is locked',
 
         // -- ERROR --
 
         // translators: %1$s: Singular
-        'insert_error' => __( 'Could not insert %1$s into the database', 'ct' ),
+        'insert_error' => 'Could not insert %1$s into the database',
         // translators: %s: Singular
-        'update_error' => __( '%s could not be updated.', 'ct' ),
+        'update_error' => '%s could not be updated.',
         // translators: %s: Singular
-        'update_success' => __( '%s updated successfully.', 'ct' ),
+        'update_success' => '%s updated successfully.',
         // translators: %1$s: Singular
-        'delete_error' => __( 'The %1$s cannot be deleted.', 'ct' ),
+        'delete_error' => 'The %1$s cannot be deleted.',
 
+        // -- REST API --
+
+        'rest_id_desc' => 'Unique identifier for the object.',
+        'rest_offset_desc' => 'Offset the result set by a specific number of items.',
+        'rest_order_desc' => 'Order sort attribute ascending or descending.',
+        'rest_orderby_desc' => 'Sort collection by object attribute.',
+        'rest_force_desc' => 'Whether to bypass trash and force deletion.',
+
+        'rest_meta_database_error' => 'Could not update meta value in database.',
+        'rest_no_search_term_defined' => 'You need to define a search term to order by relevance.',
+        'rest_orderby_include_missing_include' => 'You need to define an include parameter to order by include.',
+        'rest_item_invalid_page_number' => 'The page number requested is larger than the number of pages available.',
+        'rest_item_invalid_id' => 'Invalid item ID.',
+        'rest_forbidden_context' => 'Sorry, you are not allowed to edit this item.',
+        'rest_item_exists' => 'Cannot create existing item.',
+        'rest_cannot_create' => 'Sorry, you are not allowed to create items as this user.',
+        'rest_cannot_edit' => 'Sorry, you are not allowed to edit this item.',
+        'rest_cannot_delete' => 'Sorry, you are not allowed to delete this item.',
+        'rest_user_cannot_delete' => 'Sorry, you are not allowed to delete this item.',
+        'rest_already_trashed' => 'The item has already been deleted.',
 
     );
 
@@ -222,6 +280,52 @@ function ct_get_table_labels( $ct_table ) {
     foreach( $default_labels as $label => $pattern ) {
         $default_labels[$label] = sprintf( $pattern, $ct_table->singular, $ct_table->plural );
     }
+
+    // Labels with replacements
+    $parametrized_labels = array(
+        // translators: %s: count
+        'edit_columns_singular' => '%s column',
+        // translators: %s: count
+        'edit_columns_plural' => '%s columns',
+
+        // translators: %s: field name
+        'list_edit_field' => 'Edit &#8220;%s&#8221;',
+
+        /* translators: %s: custom field key */
+        'rest_cannot_update_meta' => 'Sorry, you are not allowed to edit the %s custom field.',
+        /* translators: %s: force=true */
+        'rest_trash_not_supported' => "The item does not support trashing. Set '%s' to delete.",
+
+        // translators: %s: count
+        'bulk_added_singular' => '%s item added.',
+        // translators: %s: count
+        'bulk_added_plural' => '%s items added.',
+        // translators: %s: count
+        'bulk_updated_singular' => '%s item updated.',
+        // translators: %s: count
+        'bulk_updated_plural' => '%s items updated.',
+        // translators: %s: count
+        'bulk_locked_singular' => '%s item not updated, somebody is editing it.',
+        // translators: %s: count
+        'bulk_locked_plural' => '%s items not updated, somebody is editing them.',
+        // translators: %s: count
+        'bulk_deleted_singular' => '%s item permanently deleted.',
+        // translators: %s: count
+        'bulk_deleted_plural' => '%s items permanently deleted.',
+        // translators: %s: count
+        'bulk_trashed_singular' => '%s item moved to the Trash.',
+        // translators: %s: count
+        'bulk_trashed_plural' => '%s items moved to the Trash.',
+        // translators: %s: count
+        'bulk_untrashed_singular' => '%s item restored from the Trash.',
+        // translators: %s: count
+        'bulk_untrashed_plural' => '%s items restored from the Trash.',
+    );
+
+    // Use this hook to override parametrized labels in your plugin with the plugin text domain
+    $parametrized_labels = apply_filters( 'ct_parametrized_table_labels', $parametrized_labels );
+
+    $default_labels = array_merge( $default_labels, $parametrized_labels );
 
     return (object) $default_labels;
 
@@ -574,7 +678,7 @@ function ct_update_object( $object_data = array(), $wp_error = false ) {
 
     if ( is_null( $object ) ) {
         if ( $wp_error )
-            return new WP_Error( 'invalid_object', __( 'Invalid item ID.' ) );
+            return new WP_Error( 'invalid_object', ct_get_table_label( $ct_table->name, 'invalid_object_id' ) );
         return 0;
     }
 
@@ -606,7 +710,7 @@ function ct_insert_object( $object_data, $wp_error = false ) {
     global $wpdb, $ct_table;
 
     if( ! is_a( $ct_table, 'CT_Table' ) ) {
-        return new WP_Error( 'invalid_ct_table', __( 'Invalid CT Table object.', 'ct' ) );
+        return new WP_Error( 'invalid_ct_table', ct_get_table_label( $ct_table->name, 'invalid_ct_table' ) );
     }
 
     /**
@@ -639,7 +743,7 @@ function ct_insert_object( $object_data, $wp_error = false ) {
         if ( is_null( $original_object_data ) ) {
 
             if ( $wp_error ) {
-                return new WP_Error( 'invalid_object', __( 'Invalid item ID.' ) );
+                return new WP_Error( 'invalid_object', ct_get_table_label( $ct_table->name, 'invalid_object_id' ) );
             }
 
             return 0;
@@ -671,12 +775,10 @@ function ct_insert_object( $object_data, $wp_error = false ) {
          * @param array $data       Array of unslashed object data.
          */
         do_action( 'ct_pre_object_update', $object_id, $object_data );
-        // Backward Compatibility
-        do_action( 'pre_object_update', $object_id, $object_data );
 
         if ( false === $ct_table->db->update( $object_data, $where ) ) {
             if ( $wp_error ) {
-                return new WP_Error('db_update_error', __( 'Could not update object in the database', 'ct' ), $wpdb->last_error);
+                return new WP_Error('db_update_error', ct_get_table_label( $ct_table->name, 'could_not_update_object' ), $wpdb->last_error);
             } else {
                 return 0;
             }
@@ -807,7 +909,7 @@ function ct_delete_object( $object_id = 0, $force_delete = false ) {
     global $wpdb, $ct_table;
 
     if( ! is_a( $ct_table, 'CT_Table' ) ) {
-        return new WP_Error( 'invalid_ct_table', __( 'Invalid CT Table object.', 'ct' ) );
+        return new WP_Error( 'invalid_ct_table', ct_get_table_label( $ct_table->name, 'invalid_ct_table' ) );
     }
 
     $ct_object = $wpdb->get_row( $wpdb->prepare( "SELECT * FROM {$ct_table->db->table_name} WHERE {$ct_table->db->primary_key} = %d", $object_id ) );
@@ -833,8 +935,6 @@ function ct_delete_object( $object_id = 0, $force_delete = false ) {
      * @param bool    $force_delete Whether to bypass the trash.
      */
     $check = apply_filters( 'ct_pre_delete_object', null, $ct_object, $force_delete );
-    // Backward Compatibility
-    $check = apply_filters( 'pre_delete_object', $check, $ct_object, $force_delete );
     if ( null !== $check ) {
         return $check;
     }
@@ -849,7 +949,6 @@ function ct_delete_object( $object_id = 0, $force_delete = false ) {
      * @param int $object_id Object ID.
      */
     do_action( 'ct_before_delete_object', $object_id );
-    do_action( 'before_delete_object', $object_id );
 
     if( $ct_table->meta ) {
         ct_delete_object_meta( $object_id, '_wp_trash_meta_status' );
@@ -870,7 +969,6 @@ function ct_delete_object( $object_id = 0, $force_delete = false ) {
      * @param int $object_id Object ID.
      */
     do_action( 'ct_delete_object', $object_id );
-    do_action( 'delete_object', $object_id );
 
     $result = $ct_table->db->delete( $object_id );
 
@@ -886,7 +984,6 @@ function ct_delete_object( $object_id = 0, $force_delete = false ) {
      * @param int $object_id Object ID.
      */
     do_action( 'ct_deleted_object', $object_id );
-    do_action( 'deleted_object', $object_id );
 
     ct_clean_object_cache( $ct_object );
 
@@ -900,7 +997,6 @@ function ct_delete_object( $object_id = 0, $force_delete = false ) {
      * @param int $object_id Object ID.
      */
     do_action( 'ct_after_delete_object', $object_id );
-    do_action( 'after_delete_object', $object_id );
 
     return $ct_object;
 }
@@ -1653,12 +1749,12 @@ function ct_meta_form( $object = null ) {
         $meta_key_input_id = 'metakeyinput';
     }
     ?>
-    <p><strong><?php esc_html_e( 'Add New Custom Field:' ) ?></strong></p>
+    <p><strong><?php echo esc_html( ct_get_table_label( $ct_table->name, 'add_meta_title' ) ); ?></strong></p>
     <table id="newmeta">
         <thead>
         <tr>
-            <th class="left"><label for="<?php echo esc_attr( $meta_key_input_id ); ?>"><?php echo esc_html( _x( 'Name', 'meta name' ) ); ?></label></th>
-            <th><label for="metavalue"><?php esc_html_e( 'Value' ) ?></label></th>
+            <th class="left"><label for="<?php echo esc_attr( $meta_key_input_id ); ?>"><?php echo esc_html( ct_get_table_label( $ct_table->name, 'meta_name' ) ); ?></label></th>
+            <th><label for="metavalue"><?php echo esc_html( ct_get_table_label( $ct_table->name, 'meta_value' ) ); ?></label></th>
         </tr>
         </thead>
 
@@ -1667,7 +1763,7 @@ function ct_meta_form( $object = null ) {
             <td id="newmetaleft" class="left">
                 <?php if ( $keys ) { ?>
                     <select id="metakeyselect" name="metakeyselect">
-                        <option value="#NONE#"><?php esc_html_e( '&mdash; Select &mdash;' ); ?></option>
+                        <option value="#NONE#"><?php echo esc_html( ct_get_table_label( $ct_table->name, 'add_meta_select' ) ); ?></option>
                         <?php
 
                         foreach ( $keys as $key ) {
@@ -1679,8 +1775,8 @@ function ct_meta_form( $object = null ) {
                     </select>
                     <input class="hide-if-js" type="text" id="metakeyinput" name="metakeyinput" value="" />
                     <a href="#postcustomstuff" class="hide-if-no-js" onclick="jQuery('#metakeyinput, #metakeyselect, #enternew, #cancelnew').toggle();return false;">
-                        <span id="enternew"><?php esc_html_e('Enter new'); ?></span>
-                        <span id="cancelnew" class="hidden"><?php esc_html_e('Cancel'); ?></span></a>
+                        <span id="enternew"><?php echo esc_html( ct_get_table_label( $ct_table->name, 'add_meta_enter_new' ) ); ?></span>
+                        <span id="cancelnew" class="hidden"><?php echo esc_html( ct_get_table_label( $ct_table->name, 'add_meta_cancel' ) ); ?></span></a>
                 <?php } else { ?>
                     <input type="text" id="metakeyinput" name="metakeyinput" value="" />
                 <?php } ?>
@@ -1690,7 +1786,7 @@ function ct_meta_form( $object = null ) {
 
         <tr><td colspan="2">
                 <div class="submit">
-                    <?php submit_button( __( 'Add Custom Field' ), '', 'addmeta', false, array( 'id' => 'newmeta-submit', 'data-wp-lists' => 'add:the-list:newmeta' ) ); ?>
+                    <?php submit_button( ct_get_table_label( $ct_table->name, 'add_meta' ), '', 'addmeta', false, array( 'id' => 'newmeta-submit', 'data-wp-lists' => 'add:the-list:newmeta' ) ); ?>
                 </div>
                 <?php wp_nonce_field( 'add-meta', '_ajax_nonce-add-meta', false ); ?>
             </td></tr>
@@ -1867,4 +1963,23 @@ function ct_reset_tables_in_group( $group ) {
         unset( $ct_tables_groups[$group] );
     }
 
+}
+
+/**
+ * Forces to install all CT tables
+ *
+ * @since 1.1.5
+ */
+function ct_install_tables() {
+
+    global $ct_registered_tables;
+
+    if ( is_array( $ct_registered_tables ) ) {
+        foreach ( $ct_registered_tables as $ct_table ) {
+            $ct_table->db->maybe_upgrade();
+
+            if ( $ct_table->meta )
+                $ct_table->meta->db->maybe_upgrade();
+        }
+    }
 }

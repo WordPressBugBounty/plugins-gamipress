@@ -72,6 +72,8 @@ class CT_REST_Controller extends WP_REST_Controller {
      */
     public function register_routes() {
 
+        $ct_table = $this->table;
+
         register_rest_route( $this->namespace, '/' . $this->rest_base, array(
             array(
                 'methods'             => WP_REST_Server::READABLE,
@@ -91,7 +93,7 @@ class CT_REST_Controller extends WP_REST_Controller {
         register_rest_route( $this->namespace, '/' . $this->rest_base . '/(?P<id>[\d]+)', array(
             'args' => array(
                 'id' => array(
-                    'description' => __( 'Unique identifier for the object.' ),
+                    'description' => ct_get_table_label( $ct_table->name, 'rest_id_desc' ),
                     'type'        => 'integer',
                 ),
             ),
@@ -118,7 +120,7 @@ class CT_REST_Controller extends WP_REST_Controller {
                     /*'force' => array(
                         'type'        => 'boolean',
                         'default'     => false,
-                        'description' => __( 'Whether to bypass trash and force deletion.' ),
+                        'description' => ct_get_table_label( $ct_table->name, 'rest_force_desc' ),
                     ),*/
                 ),
             ),
@@ -153,14 +155,16 @@ class CT_REST_Controller extends WP_REST_Controller {
      */
     public function get_items( $request ) {
 
+        $ct_table = $this->table;
+
         // Ensure a search string is set in case the orderby is set to 'relevance'.
         if ( ! empty( $request['orderby'] ) && 'relevance' === $request['orderby'] && empty( $request['search'] ) ) {
-            return new WP_Error( 'rest_no_search_term_defined', __( 'You need to define a search term to order by relevance.' ), array( 'status' => 400 ) );
+            return new WP_Error( 'rest_no_search_term_defined', ct_get_table_label( $ct_table->name, 'rest_no_search_term_defined' ), array( 'status' => 400 ) );
         }
 
         // Ensure an include parameter is set in case the orderby is set to 'include'.
         if ( ! empty( $request['orderby'] ) && 'include' === $request['orderby'] && empty( $request['include'] ) ) {
-            return new WP_Error( 'rest_orderby_include_missing_include', __( 'You need to define an include parameter to order by include.' ), array( 'status' => 400 ) );
+            return new WP_Error( 'rest_orderby_include_missing_include', ct_get_table_label( $ct_table->name, 'rest_orderby_include_missing_include' ), array( 'status' => 400 ) );
         }
 
         // Retrieve the list of registered collection query parameters.
@@ -259,7 +263,7 @@ class CT_REST_Controller extends WP_REST_Controller {
         if ( $page > $max_pages && $total_items > 0 ) {
             ct_reset_setup_table();
 
-            return new WP_Error( 'rest_item_invalid_page_number', __( 'The page number requested is larger than the number of pages available.' ), array( 'status' => 400 ) );
+            return new WP_Error( 'rest_item_invalid_page_number', ct_get_table_label( $ct_table->name, 'rest_item_invalid_page_number' ), array( 'status' => 400 ) );
         }
 
         $response = rest_ensure_response( $items );
@@ -301,10 +305,10 @@ class CT_REST_Controller extends WP_REST_Controller {
      * @return WP_Post|WP_Error Post object if ID is valid, WP_Error otherwise.
      */
     protected function get_object( $id ) {
-        $error = new WP_Error( 'rest_item_invalid_id', __( 'Invalid item ID.' ), array( 'status' => 404 ) );
-        if ( (int) $id <= 0 ) {
-            return $error;
-        }
+        $ct_table = $this->table;
+
+        $error = new WP_Error( 'rest_item_invalid_id', ct_get_table_label( $ct_table->name, 'rest_item_invalid_id' ), array( 'status' => 404 ) );
+        if ( (int) $id <= 0 ) return $error;
 
         ct_setup_table( $this->name );
 
@@ -313,9 +317,8 @@ class CT_REST_Controller extends WP_REST_Controller {
 
         ct_reset_setup_table();
 
-        if ( empty( $object ) || empty( $object->$primary_key ) ) {
+        if ( empty( $object ) || empty( $object->$primary_key ) )
             return $error;
-        }
 
         return $object;
     }
@@ -330,17 +333,15 @@ class CT_REST_Controller extends WP_REST_Controller {
      */
     public function get_item_permissions_check( $request ) {
         $object = $this->get_object( $request['id'] );
-        if ( is_wp_error( $object ) ) {
-            return $object;
-        }
+        if ( is_wp_error( $object ) ) return $object;
 
-        if ( 'edit' === $request['context'] && $object && ! $this->check_update_permission( $object ) ) {
-            return new WP_Error( 'rest_forbidden_context', __( 'Sorry, you are not allowed to edit this item.' ), array( 'status' => rest_authorization_required_code() ) );
-        }
+        $ct_table = $this->table;
 
-        if ( $object ) {
+        if ( 'edit' === $request['context'] && $object && ! $this->check_update_permission( $object ) )
+            return new WP_Error( 'rest_forbidden_context', ct_get_table_label( $ct_table->name, 'rest_forbidden_context' ), array( 'status' => rest_authorization_required_code() ) );
+
+        if ( $object )
             return $this->check_read_permission( $object );
-        }
 
         return true;
     }
@@ -374,13 +375,13 @@ class CT_REST_Controller extends WP_REST_Controller {
      * @return true|WP_Error True if the request has access to create items, WP_Error object otherwise.
      */
     public function create_item_permissions_check( $request ) {
-        if ( ! empty( $request['id'] ) ) {
-            return new WP_Error( 'rest_item_exists', __( 'Cannot create existing item.', 'ct' ), array( 'status' => 400 ) );
-        }
+        global $ct_table;
 
-        if ( ! current_user_can( $this->table->cap->create_items ) ) {
-            return new WP_Error( 'rest_cannot_create', __( 'Sorry, you are not allowed to create items as this user.', 'ct' ), array( 'status' => rest_authorization_required_code() ) );
-        }
+        if ( ! empty( $request['id'] ) )
+            return new WP_Error( 'rest_item_exists', ct_get_table_label( $ct_table->name, 'rest_item_exists' ), array( 'status' => 400 ) );
+
+        if ( ! current_user_can( $this->table->cap->create_items ) )
+            return new WP_Error( 'rest_cannot_create', ct_get_table_label( $ct_table->name, 'rest_cannot_create' ), array( 'status' => rest_authorization_required_code() ) );
 
         return true;
     }
@@ -394,27 +395,24 @@ class CT_REST_Controller extends WP_REST_Controller {
      * @return WP_REST_Response|WP_Error Response object on success, or WP_Error object on failure.
      */
     public function create_item( $request ) {
-        if ( ! empty( $request['id'] ) ) {
-            return new WP_Error( 'rest_item_exists', __( 'Cannot create existing item.', 'ct' ), array( 'status' => 400 ) );
-        }
+        global $ct_table;
+
+        if ( ! empty( $request['id'] ) )
+            return new WP_Error( 'rest_item_exists', ct_get_table_label( $ct_table->name, 'rest_item_exists' ), array( 'status' => 400 ) );
 
         ct_setup_table( $this->name );
 
         $prepared_object = $this->prepare_item_for_database( $request );
-
-        if ( is_wp_error( $prepared_object ) ) {
-            return $prepared_object;
-        }
+        if ( is_wp_error( $prepared_object ) ) return $prepared_object;
 
         $object_id = ct_insert_object( wp_slash( (array) $prepared_object ), true );
 
         if ( is_wp_error( $object_id ) ) {
 
-            if ( 'db_insert_error' === $object_id->get_error_code() ) {
+            if ( 'db_insert_error' === $object_id->get_error_code() )
                 $object_id->add_data( array( 'status' => 500 ) );
-            } else {
+            else
                 $object_id->add_data( array( 'status' => 400 ) );
-            }
 
             return $object_id;
         }
@@ -439,19 +437,14 @@ class CT_REST_Controller extends WP_REST_Controller {
         if ( in_array( 'meta', $this->table->supports ) && ! empty( $schema['properties']['meta'] ) && isset( $request['meta'] ) ) {
 
             $meta_update = $this->meta->update_value( $request['meta'], $object_id );
-
-            if ( is_wp_error( $meta_update ) ) {
-                return $meta_update;
-            }
+            if ( is_wp_error( $meta_update ) ) return $meta_update;
 
         }
 
         $object = ct_get_object( $object_id );
         $fields_update = $this->update_additional_fields_for_object( $object, $request );
 
-        if ( is_wp_error( $fields_update ) ) {
-            return $fields_update;
-        }
+        if ( is_wp_error( $fields_update ) ) return $fields_update;
 
         $request->set_param( 'context', 'edit' );
 
@@ -489,13 +482,12 @@ class CT_REST_Controller extends WP_REST_Controller {
      */
     public function update_item_permissions_check( $request ) {
         $object = $this->get_object( $request['id'] );
-        if ( is_wp_error( $object ) ) {
-            return $object;
-        }
+        if ( is_wp_error( $object ) ) return $object;
 
-        if ( $object && ! $this->check_update_permission( $object ) ) {
-            return new WP_Error( 'rest_cannot_edit', __( 'Sorry, you are not allowed to edit this item.' ), array( 'status' => rest_authorization_required_code() ) );
-        }
+        $ct_table = $this->table;
+
+        if ( $object && ! $this->check_update_permission( $object ) )
+            return new WP_Error( 'rest_cannot_edit', ct_get_table_label( $ct_table->name, 'rest_cannot_edit' ), array( 'status' => rest_authorization_required_code() ) );
 
         return true;
     }
@@ -600,13 +592,12 @@ class CT_REST_Controller extends WP_REST_Controller {
      */
     public function delete_item_permissions_check( $request ) {
         $object = $this->get_object( $request['id'] );
-        if ( is_wp_error( $object ) ) {
-            return $object;
-        }
+        if ( is_wp_error( $object ) ) return $object;
 
-        if ( $object && ! $this->check_delete_permission( $object ) ) {
-            return new WP_Error( 'rest_cannot_delete', __( 'Sorry, you are not allowed to delete this item.' ), array( 'status' => rest_authorization_required_code() ) );
-        }
+        $ct_table = $this->table;
+
+        if ( $object && ! $this->check_delete_permission( $object ) )
+            return new WP_Error( 'rest_cannot_delete', ct_get_table_label( $ct_table->name, 'rest_cannot_delete' ), array( 'status' => rest_authorization_required_code() ) );
 
         return true;
     }
@@ -621,9 +612,7 @@ class CT_REST_Controller extends WP_REST_Controller {
      */
     public function delete_item( $request ) {
         $object = $this->get_object( $request['id'] );
-        if ( is_wp_error( $object ) ) {
-            return $object;
-        }
+        if ( is_wp_error( $object ) ) return $object;
 
         $id    = $request['id'];
         $force = (bool) $request['force'];
@@ -644,9 +633,10 @@ class CT_REST_Controller extends WP_REST_Controller {
          */
         $supports_trash = apply_filters( "ct_rest_{$this->name}_trashable", $supports_trash, $object );
 
-        if ( ! $this->check_delete_permission( $object ) ) {
-            return new WP_Error( 'rest_user_cannot_delete_post', __( 'Sorry, you are not allowed to delete this post.' ), array( 'status' => rest_authorization_required_code() ) );
-        }
+        $ct_table = $this->table;
+
+        if ( ! $this->check_delete_permission( $object ) )
+            return new WP_Error( 'rest_user_cannot_delete', ct_get_table_label( $ct_table->name, 'rest_user_cannot_delete' ), array( 'status' => rest_authorization_required_code() ) );
 
         $request->set_param( 'context', 'edit' );
 
@@ -662,13 +652,12 @@ class CT_REST_Controller extends WP_REST_Controller {
         } else {
             // If we don't support trashing for this type, error out.
             if ( ! $supports_trash ) {
-                /* translators: %s: force=true */
-                return new WP_Error( 'rest_trash_not_supported', sprintf( __( "The post does not support trashing. Set '%s' to delete." ), 'force=true' ), array( 'status' => 501 ) );
+                return new WP_Error( 'rest_trash_not_supported', sprintf( ct_get_table_label( $ct_table->name, 'rest_trash_not_supported' ), 'force=true' ), array( 'status' => 501 ) );
             }
 
             // Otherwise, only trash if we haven't already.
             //if ( 'trash' === $post->post_status ) {
-                //return new WP_Error( 'rest_already_trashed', __( 'The post has already been deleted.' ), array( 'status' => 410 ) );
+                //return new WP_Error( 'rest_already_trashed', ct_get_table_label( $ct_table->name, 'rest_already_trashed' ), array( 'status' => 410 ) );
             //}
 
             // (Note that internally this falls through to `wp_delete_post` if the trash is disabled.)
@@ -678,7 +667,7 @@ class CT_REST_Controller extends WP_REST_Controller {
         }
 
         if ( ! $result ) {
-            return new WP_Error( 'rest_cannot_delete', __( 'The item cannot be deleted.', 'ct' ), array( 'status' => 500 ) );
+            return new WP_Error( 'rest_cannot_delete', ct_get_table_label( $ct_table->name, 'rest_cannot_delete' ), array( 'status' => 500 ) );
         }
 
         /**
@@ -995,6 +984,8 @@ class CT_REST_Controller extends WP_REST_Controller {
      */
     public function get_item_schema() {
 
+        $ct_table = $this->table;
+
         $schema = array(
             '$schema'    => 'http://json-schema.org/draft-04/schema#',
             'title'      => $this->name,
@@ -1003,7 +994,7 @@ class CT_REST_Controller extends WP_REST_Controller {
             'properties' => array(
                 // id is common to all registered tables
                 'id' => array(
-                    'description' => __( 'Unique identifier for the object.' ),
+                    'description' => ct_get_table_label( $ct_table->name, 'rest_id_desc' ),
                     'type'        => 'integer',
                     'context'     => array( 'view', 'edit', 'embed' ),
                 ),
@@ -1038,6 +1029,8 @@ class CT_REST_Controller extends WP_REST_Controller {
      */
     public function get_collection_params() {
 
+        $ct_table = $this->table;
+
         $query_params = parent::get_collection_params();
 
         $query_params['context']['default'] = 'view';
@@ -1046,13 +1039,13 @@ class CT_REST_Controller extends WP_REST_Controller {
 
         // Offset
         $query_params['offset'] = array(
-            'description'        => __( 'Offset the result set by a specific number of items.' ),
+            'description'        => ct_get_table_label( $ct_table->name, 'rest_offset_desc' ),
             'type'               => 'integer',
         );
 
         // Order
         $query_params['order'] = array(
-            'description'        => __( 'Order sort attribute ascending or descending.' ),
+            'description'        => ct_get_table_label( $ct_table->name, 'rest_order_desc' ),
             'type'               => 'string',
             'default'            => 'desc',
             'enum'               => array( 'asc', 'desc' ),
@@ -1060,7 +1053,7 @@ class CT_REST_Controller extends WP_REST_Controller {
 
         // Order By
         $query_params['orderby'] = array(
-            'description'        => __( 'Sort collection by object attribute.' ),
+            'description'        => ct_get_table_label( $ct_table->name, 'rest_orderby_desc' ),
             'type'               => 'string',
             'default'            => $ct_table->db->primary_key,
             'enum'               => array_merge(

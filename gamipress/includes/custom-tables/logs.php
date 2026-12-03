@@ -54,22 +54,22 @@ function gamipress_logs_query_where( $where, $ct_query ) {
     $qv = $ct_query->query_vars;
 
     // Type
-    $where .= gamipress_custom_table_where( $qv, 'type', 'type', 'string' );
+    $where .= ct_build_where( $qv, 'type', 'type', 'string' );
 
     // Trigger Type
-    $where .= gamipress_custom_table_where( $qv, 'trigger_type', 'trigger_type', 'string' );
+    $where .= ct_build_where( $qv, 'trigger_type', 'trigger_type', 'string' );
 
     // Access
-    $where .= gamipress_custom_table_where( $qv, 'access', 'access', 'string' );
+    $where .= ct_build_where( $qv, 'access', 'access', 'string' );
 
     // User ID
-    $where .= gamipress_custom_table_where( $qv, 'user_id', 'user_id', 'integer' );
+    $where .= ct_build_where( $qv, 'user_id', 'user_id', 'integer' );
 
     // Include
-    $where .= gamipress_custom_table_where( $qv, 'log__in', 'log_id', 'integer' );
+    $where .= ct_build_where( $qv, 'log__in', 'log_id', 'integer' );
 
     // Exclude
-    $where .= gamipress_custom_table_where( $qv, 'log__not_in', 'log_id', 'integer', '!=', 'NOT IN' );
+    $where .= ct_build_where( $qv, 'log__not_in', 'log_id', 'integer', '!=', 'NOT IN' );
 
     // Before
     if( isset( $qv['before'] ) ) {

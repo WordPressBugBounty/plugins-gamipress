@@ -32,7 +32,7 @@ if ( ! class_exists( 'CT_Edit_View' ) ) :
             global $ct_registered_tables, $ct_table;
 
             if( ! isset( $ct_registered_tables[$this->name] ) ) {
-                wp_die( esc_html__( 'Sorry, you are not allowed to perform this action.' ) );
+                wp_die( esc_html( ct_get_table_label( $ct_table->name, 'action_not_allowed' ) ) );
             }
 
             // Setup global $ct_table
@@ -40,7 +40,7 @@ if ( ! class_exists( 'CT_Edit_View' ) ) :
 
             // If not CT object, die
             if ( ! $ct_table )
-                wp_die( esc_html__( 'Sorry, you are not allowed to perform this action.' ) );
+                wp_die( esc_html( ct_get_table_label( $ct_table->name, 'action_not_allowed' ) ) );
 
             // If not CT object allow ui, die
             if ( ! $ct_table->show_ui ) {
@@ -90,7 +90,7 @@ if ( ! class_exists( 'CT_Edit_View' ) ) :
 
                 // If not object, die
                 if ( ! $this->object )
-                    wp_die( esc_html__( 'Unable to create the draft item.', 'ct' ) );
+                    wp_die( esc_html( ct_get_table_label( $ct_table->name, 'could_not_create_draft' ) ) );
 
                 // If not current user can create, die
                 if ( ! current_user_can( $ct_table->cap->create_items, $this->object_id )
@@ -149,10 +149,10 @@ if ( ! class_exists( 'CT_Edit_View' ) ) :
             ?>
 
             <fieldset class="metabox-prefs">
-                <legend><?php esc_html_e( 'Screen elements' ); ?></legend>
+                <legend><?php echo esc_html( ct_get_table_label( $ct_table->name, 'edit_screen_elements' ) ); ?></legend>
                 <p>
-                    <?php esc_html_e( 'Some screen elements can be shown or hidden by using the checkboxes.' ); ?>
-                    <?php esc_html_e( 'Expand or collapse the elements by clicking on their headings, and arrange them by dragging their headings or by clicking on the up and down arrows.' ); ?>
+                    <?php echo esc_html( ct_get_table_label( $ct_table->name, 'edit_screen_elements_1' ) ); ?>
+                    <?php echo esc_html( ct_get_table_label( $ct_table->name, 'edit_screen_elements_2' ) ); ?>
                 </p>
                 <?php meta_box_prefs( $ct_table->name ); ?>
             </fieldset>
@@ -167,21 +167,19 @@ if ( ! class_exists( 'CT_Edit_View' ) ) :
          */
         public function render_screen_layout() {
 
-            if ( $this->columns <= 1 ) {
-                return;
-            }
+            global $ct_table;
+
+            if ( $this->columns <= 1 ) return;
 
             $screen_layout_columns = get_current_screen()->get_columns();
 
-            if( ! $screen_layout_columns ) {
-                $screen_layout_columns = $this->columns;
-            }
+            if( ! $screen_layout_columns ) $screen_layout_columns = $this->columns;
 
             $num = $this->columns;
 
             ?>
             <fieldset class='columns-prefs'>
-                <legend class="screen-layout"><?php esc_html_e( 'Layout' ); ?></legend><?php
+                <legend class="screen-layout"><?php echo esc_html( ct_get_table_label( $ct_table->name, 'edit_layout' ) ); ?></legend><?php
                 for ( $i = 1; $i <= $num; ++$i ):
                     ?>
                     <label class="columns-prefs-<?php echo esc_attr ( $i ); ?>">
@@ -189,7 +187,7 @@ if ( ! class_exists( 'CT_Edit_View' ) ) :
                             <?php checked( $screen_layout_columns, $i ); ?> />
                         <?php
                             // translators: %s: Column name
-                            echo esc_html( sprintf( _n( '%s column', '%s columns', $i ), number_format_i18n( $i ) ) );
+                            echo esc_html( sprintf( ct_get_table_label( $ct_table->name, ( 1 == $i ) ? 'edit_columns_singular' : 'edit_columns_plural' ), number_format_i18n( $i ) ) );
                         ?>
                     </label>
                     <?php
@@ -214,10 +212,10 @@ if ( ! class_exists( 'CT_Edit_View' ) ) :
              */
             do_action( "ct_{$ct_table->name}_edit_screen_submit_meta_box_top", $object, $ct_table, $this->editing, $this );
 
-            $submit_label = __( 'Add' );
+            $submit_label =  esc_html( ct_get_table_label( $ct_table->name, 'add' ) );
 
             if( $this->editing ) {
-                $submit_label = __( 'Update' );
+                $submit_label = esc_html( ct_get_table_label( $ct_table->name, 'update' ) );
             }
 
             /**
@@ -308,8 +306,8 @@ if ( ! class_exists( 'CT_Edit_View' ) ) :
                             "return confirm('" .
                             esc_attr( ct_get_table_label( $ct_table->name, 'delete_item_confirm' ) ) .
                             "');",
-                            esc_attr( __( 'Delete permanently' ) ),
-                            esc_html__( 'Delete Permanently' )
+                            esc_attr( ct_get_table_label( $ct_table->name, 'delete_permanently' ) ),
+                            esc_html( ct_get_table_label( $ct_table->name, 'delete_permanently' ) )
                         );
 
                     } ?>
@@ -361,7 +359,7 @@ if ( ! class_exists( 'CT_Edit_View' ) ) :
 
             // If not CT object, die
             if ( ! $ct_table )
-                wp_die( esc_html__( 'Invalid object type.' ) );
+                wp_die( esc_html( ct_get_table_label( $ct_table->name, 'invalid_object_type' ) ) );
 
             // If not CT object allow ui, die
             if ( ! $ct_table->show_ui ) {
@@ -371,13 +369,13 @@ if ( ! class_exists( 'CT_Edit_View' ) ) :
             $primary_key = $ct_table->db->primary_key;
 
             if( ! isset( $_POST[$primary_key] ) ) {
-                wp_die( esc_html__( 'Invalid object type.' ) );
+                wp_die( esc_html( ct_get_table_label( $ct_table->name, 'invalid_object_type' ) ) );
             }
 
-            $object_id = $_POST[$primary_key];
+            $object_id = sanitize_text_field( $_POST[$primary_key] );
 
             // Nonce check
-            if ( ! isset( $_REQUEST['_wpnonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash ( $_REQUEST['_wpnonce'] ) ), 'ct_edit_' . $object_id ) ) {
+            if ( ! isset( $_REQUEST['_wpnonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_REQUEST['_wpnonce'] ) ), 'ct_edit_' . $object_id ) ) {
                 wp_die( esc_html( ct_get_table_label( $ct_table->name, 'edit_item_not_allowed' ) ) );
             }
 
@@ -434,7 +432,7 @@ if ( ! class_exists( 'CT_Edit_View' ) ) :
             }
 
             // Register submitdiv metabox
-            add_meta_box( 'submitdiv', __( 'Save Changes' ), array( $this, 'submit_meta_box' ), $ct_table->name, 'side', 'core' );
+            add_meta_box( 'submitdiv', ct_get_table_label( $ct_table->name, 'save_changes' ), array( $this, 'submit_meta_box' ), $ct_table->name, 'side', 'core' );
 
             /**
              * Fires after all built-in meta boxes have been added.
@@ -496,16 +494,16 @@ if ( ! class_exists( 'CT_Edit_View' ) ) :
 
             <div class="wrap">
 
-                <h1 class="wp-heading-inline"><?php echo $title ; ?></h1>
+                <h1 class="wp-heading-inline"><?php echo wp_kses_post( $title ); ?></h1>
 
                 <?php if ( isset( $new_url ) && $new_url && current_user_can( $ct_table->cap->create_items ) ) :
-                    echo ' <a href="' . esc_url( $new_url ) . '" class="page-title-action">' . $ct_table->labels->add_new_item . '</a>';
+                    echo ' <a href="' . esc_url( $new_url ) . '" class="page-title-action">' . wp_kses_post( $ct_table->labels->add_new_item ) . '</a>';
                 endif; ?>
 
                 <hr class="wp-header-end">
 
                 <?php if ( $this->message ) : ?>
-                    <div id="message" class="updated notice notice-success is-dismissible"><p><?php echo $this->message; ?></p></div>
+                    <div id="message" class="updated notice notice-success is-dismissible"><p><?php echo wp_kses_post( $this->message ); ?></p></div>
                 <?php endif; ?>
 
                 <form name="ct_edit_form" action="" method="post" id="ct_edit_form">

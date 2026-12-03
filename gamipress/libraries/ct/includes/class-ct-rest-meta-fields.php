@@ -133,12 +133,14 @@ class CT_REST_Meta_Fields extends WP_REST_Meta_Fields {
      * @return bool|WP_Error True if the meta field was updated, WP_Error otherwise.
      */
     protected function update_meta_value( $object_id, $meta_key, $name, $value ) {
+
+        $ct_table = $this->table;
+
         $meta_type = $this->get_meta_type();
         if ( ! current_user_can( $this->table->cap->edit_post_meta, $object_id, $meta_key ) ) {
             return new WP_Error(
-                'rest_cannot_update',
-                /* translators: %s: custom field key */
-                sprintf( __( 'Sorry, you are not allowed to edit the %s custom field.', 'ct' ), $name ),
+                'rest_cannot_update_meta',
+                sprintf( ct_get_table_label( $ct_table->name, 'rest_cannot_update_meta' ), $name ),
                 array( 'key' => $name, 'status' => rest_authorization_required_code() )
             );
         }
@@ -156,7 +158,7 @@ class CT_REST_Meta_Fields extends WP_REST_Meta_Fields {
         if ( ! ct_update_object_meta( $object_id, wp_slash( $meta_key ), wp_slash( $value ) ) ) {
             return new WP_Error(
                 'rest_meta_database_error',
-                __( 'Could not update meta value in database.', 'ct' ),
+                ct_get_table_label( $ct_table->name, 'rest_meta_database_error' ),
                 array( 'key' => $name, 'status' => WP_Http::INTERNAL_SERVER_ERROR )
             );
         }

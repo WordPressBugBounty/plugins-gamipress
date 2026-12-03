@@ -104,6 +104,7 @@ if ( ! class_exists( 'CT' ) ) :
             require_once CT_DIR . 'includes/hooks.php';
             require_once CT_DIR . 'includes/scripts.php';
             require_once CT_DIR . 'includes/taxonomy.php';
+            require_once CT_DIR . 'includes/utils.php';
 
         }
 
@@ -131,7 +132,6 @@ if ( ! class_exists( 'CT' ) ) :
 
             add_action( 'plugins_loaded', array( $this, 'init' ), 11 );
             add_action( 'after_setup_theme', array( $this, 'init' ), 11 );
-            add_action( 'init', array( $this, 'load_textdomain' ), 10 );
 
         }
 
@@ -154,38 +154,6 @@ if ( ! class_exists( 'CT' ) ) :
 
             }
 
-        }
-
-        /**
-         * Internationalization
-         *
-         * @access      public
-         * @since       1.0.0
-         * @return      void
-         */
-        public function load_textdomain() {
-            // Set filter for language directory
-            $lang_dir = CT_DIR . '/languages/';
-            $lang_dir = apply_filters( 'ct_languages_directory', $lang_dir );
-
-            // Traditional WordPress plugin locale filter
-            $locale = apply_filters( 'plugin_locale', get_locale(), 'ct' );
-            $mofile = sprintf( '%1$s-%2$s.mo', 'ct', $locale );
-
-            // Setup paths to current locale file
-            $mofile_local   = $lang_dir . $mofile;
-            $mofile_global  = WP_LANG_DIR . '/ct/' . $mofile;
-
-            if( file_exists( $mofile_global ) ) {
-                // Look in global /wp-content/languages/ct/ folder
-                load_textdomain( 'ct', $mofile_global );
-            } elseif( file_exists( $mofile_local ) ) {
-                // Look in local /wp-content/plugins/ct/languages/ folder
-                load_textdomain( 'ct', $mofile_local );
-            } else {
-                // Load the default language files
-                load_plugin_textdomain( 'ct', false, $lang_dir );
-            }
         }
 
     }

@@ -155,80 +155,223 @@ function gamipress_register_custom_tables() {
 add_action( 'ct_init', 'gamipress_register_custom_tables' );
 
 /**
- * Helper function to generate a where from a CT Query
+ * CT labels
  *
  * @since 1.0.0
  *
- * @param array     $query_vars         The query vars
- * @param string    $field_id           The field id
- * @param string    $table_field        The table field key
- * @param string    $field_type         The field type (string|integer)
- * @param string    $single_operator    The single operator (=|!=)
- * @param string    $array_operator     The array operator (IN|NOT IN)
+ * @param array $labels
  *
- * @return string
+ * @return array
  */
-function gamipress_custom_table_where( $query_vars, $field_id, $table_field, $field_type, $single_operator = '=', $array_operator = 'IN' ) {
+function gamipress_custom_table_labels( $labels ) {
+    return array_merge( $labels, array(
+        // translators: %1$s: Singular
+        'name' => '%1$s',
+        // translators: %1$s: Singular
+        'singular_name' => '%1$s',
+        // translators: %2$s: Plural
+        'plural_name' => '%2$s',
+        'add_new' => __('Add New', 'gamipress'),
+        // translators: %1$s: Singular
+        'add_new_item' => __('Add New %1$s', 'gamipress'),
+        // translators: %1$s: Singular
+        'edit_item' => __('Edit %1$s', 'gamipress'),
+        // translators: %1$s: Singular
+        'new_item' => __('New %1$s', 'gamipress'),
+        // translators: %1$s: Singular
+        'view_item' => __('View %1$s', 'gamipress'),
+        // translators: %2$s: Plural
+        'view_items' => __('View %2$s', 'gamipress'),
+        // translators: %2$s: Plural
+        'search_items' => __( 'Search %2$s', 'gamipress' ),
+        // translators: %2$s: Plural
+        'not_found' => __( 'No %2$s found.', 'gamipress' ),
+        // translators: %2$s: Plural
+        'not_found_in_trash' => __( 'No %2$s found in Trash.', 'gamipress' ),
+        // translators: %1$s: Singular
+        'parent_item_colon' => __( 'Parent %1$s:', 'gamipress' ),
+        // translators: %2$s: Plural
+        'all_items' => __( 'All %2$s', 'gamipress' ),
+        // translators: %1$s: Singular
+        'archives' => __( '%1$s Archives', 'gamipress' ),
+        // translators: %1$s: Singular
+        'attributes' => __( '%1$s Attributes', 'gamipress' ),
+        // translators: %1$s: Singular
+        'insert_into_item' => __( 'Insert into %1$s', 'gamipress' ),
+        // translators: %1$s: Singular
+        'uploaded_to_this_item' => __( 'Uploaded to this %1$s', 'gamipress' ),
+        'featured_image' => __( 'Featured Image', 'gamipress' ),
+        'set_featured_image' => __( 'Set featured image', 'gamipress' ),
+        'remove_featured_image' => __( 'Remove featured image', 'gamipress' ),
+        'use_featured_image' => __( 'Use as featured image', 'gamipress' ),
+        // translators: %2$s: Plural
+        'filter_items_list' => __( 'Filter %2$s list', 'gamipress' ),
+        // translators: %2$s: Plural
+        'items_list_navigation' => __( '%2$s list navigation', 'gamipress' ),
+        // translators: %2$s: Plural
+        'items_list' => __( '%2$s list', 'gamipress' ),
 
-    global $ct_table;
+        // -- COMMON --
 
-    $table_name = $ct_table->db->table_name;
+        'add' => __('Add', 'gamipress'),
+        'edit' => __('Edit', 'gamipress'),
+        'update' => __('Update', 'gamipress'),
+        'save' => __('Save', 'gamipress'),
+        'save_changes' => __('Save Changes', 'gamipress'),
+        'delete_permanently' => __('Delete Permanently', 'gamipress'),
+        'undo' => __('Undo', 'gamipress'),
+        'all' => __('All', 'gamipress'),
+        /* translators: This is a comma-separated list of very common words that should be excluded from a search,
+         * like a, an, and the. These are usually called "stopwords". You should not simply translate these individual
+         * words into your language. Instead, look for and provide commonly accepted stopwords in your language.
+         */
+        'stopwords' => _x( 'about,an,are,as,at,be,by,com,for,from,how,in,is,it,of,on,or,that,the,this,to,was,what,when,where,who,will,with,www', 'Comma-separated list of search stopwords in your language', 'gamipress' ),
+        'meta_name' => _x( 'Name', 'meta name', 'gamipress' ),
+        'meta_value' => _x( 'Value', 'meta value', 'gamipress' ),
+        'add_meta' => __( 'Add Custom Field', 'gamipress' ),
+        'add_meta_title' => __( 'Add New Custom Field:', 'gamipress' ),
+        'add_meta_select' => __( '&mdash; Select &mdash;', 'gamipress' ),
+        'add_meta_enter_new' => __( 'Enter New', 'gamipress' ),
+        'add_meta_cancel' => __( 'Cancel', 'gamipress' ),
 
-    $where = '';
+        // -- VIEWS --
 
-    // Shorthand
-    $qv = $query_vars;
+        // translators: %2$s: Plural
+        'list_page_title' => '%2$s',
+        // translators: %2$s: Plural
+        'list_menu_title' => __( 'All %2$s', 'gamipress' ),
+        'list_columns' => __( 'Columns', 'gamipress' ),
+        'list_items_per_page' => __( 'Number of items per page:', 'gamipress' ),
+        'list_pagination' => __( 'Pagination', 'gamipress' ),
+        'list_show_more_details' => __( 'Show more details', 'gamipress' ),
+        'add_page_title' => __( 'Add New', 'gamipress' ),
+        'add_menu_title' => __( 'Add New', 'gamipress' ),
+        // translators: %1$s: Singular
+        'edit_page_title' => __( 'Edit %1$s', 'gamipress' ),
+        // translators: %1$s: Singular
+        'edit_menu_title' => __( 'Edit %1$s', 'gamipress' ),
+        'edit_screen_elements' => __( 'Screen elements', 'gamipress' ),
+        'edit_screen_elements_1' => __( 'Some screen elements can be shown or hidden by using the checkboxes.', 'gamipress' ),
+        'edit_screen_elements_2' => __( 'Expand or collapse the elements by clicking on their headings, and arrange them by dragging their headings or by clicking on the up and down arrows.', 'gamipress' ),
+        'edit_layout' => __( 'Layout', 'gamipress' ),
 
-    // Type
-    if( isset( $qv[$field_id] ) && ! empty( $qv[$field_id] ) ) {
 
-        if( is_array( $qv[$field_id] ) ) {
-            // Array values
+        // -- MESSAGES --
 
-            if( $field_type === 'string' || $field_type === 'text' ) {
+        'action_not_allowed' => __( 'Sorry, you are not allowed to perform this action.', 'gamipress'  ),
+        'invalid_object_type' => __( 'Invalid object type.', 'gamipress' ),
+        'invalid_object_id' => __( 'Invalid object ID.', 'gamipress' ),
+        'invalid_ct_table' => __( 'Invalid CT Table object.', 'gamipress' ),
+        'could_not_update_object' => __( 'Could not update object in the database.', 'gamipress' ),
+        'could_not_create_draft' => __( 'Unable to create the draft item.', 'gamipress' ),
+        // translators: %2$s: Plural
+        'add_item_not_allowed' => __( 'Sorry, you are not allowed to add new %2$s.', 'gamipress' ),
+        // translators: %1$s: Singular
+        'edit_item_not_allowed' => __( 'Sorry, you are not allowed to edit this %1$s.', 'gamipress' ),
+        // translators: %2$s: Plural
+        'edit_items_not_allowed' => __( 'Sorry, you are not allowed to edit %2$s.', 'gamipress' ),
+        // translators: %1$s: Singular
+        'edit_item_deleted' => __( 'You attempted to edit a %1$s that doesn&#8217;t exist. Perhaps it was deleted?', 'gamipress' ),
+        // translators: %1$s: Singular
+        'delete_item_not_allowed' => __( 'Sorry, you are not allowed to delete this %1$s.', 'gamipress' ),
+        // translators: %2$s: Plural
+        'delete_items_not_allowed' => __( 'Sorry, you are not allowed to delete %2$s.', 'gamipress' ),
+        // translators: %s: Singular
+        'delete_item_confirm' => __( "Are you sure you want to delete this %s?\\n\\nClick \\'Cancel\\' to go back, \\'OK\\' to confirm the delete.", 'gamipress' ),
 
-                // Sanitize
-                $value = array_map( 'esc_sql', $qv[$field_id] );
-                
-                // Join values by a comma-separated list of strings
-                $value = "'" . implode( "', '", $value ) . "'";
+        // -- TEXTS --
 
-                $where .= " AND {$table_name}.{$table_field} {$array_operator} ( {$value} )";
+        // translators: %s: Singular %d: ID
+        'select_item' => __( 'Select %1$s #%2$d', 'gamipress' ),
+        // translators: %s: Singular %d: ID
+        'item_locked' => __( '&#8220;%1$s #%2$d&#8221; is locked', 'gamipress' ),
 
-            } else if( $field_type === 'integer' || $field_type === 'int' ) {
+        // -- ERROR --
 
-                // Sanitize
-                $value = array_map( 'absint', $qv[$field_id] );
+        // translators: %1$s: Singular
+        'insert_error' => __( 'Could not insert %1$s into the database', 'gamipress' ),
+        // translators: %s: Singular
+        'update_error' => __( '%s could not be updated.', 'gamipress' ),
+        // translators: %s: Singular
+        'update_success' => __( '%s updated successfully.', 'gamipress' ),
+        // translators: %1$s: Singular
+        'delete_error' => __( 'The %1$s cannot be deleted.', 'gamipress' ),
 
-                // Join values by a comma-separated list of integers
-                $value =  implode( ", ", $value );
+        // -- REST API --
 
-                $where .= " AND {$table_name}.{$table_field} {$array_operator} ( {$value} )";
+        'rest_id_desc' => __( 'Unique identifier for the object.', 'gamipress' ),
+        'rest_offset_desc' => __( 'Offset the result set by a specific number of items.', 'gamipress' ),
+        'rest_order_desc' => __( 'Order sort attribute ascending or descending.', 'gamipress' ),
+        'rest_orderby_desc' => __( 'Sort collection by object attribute.', 'gamipress' ),
+        'rest_force_desc' => __( 'Whether to bypass trash and force deletion.', 'gamipress' ),
 
-            }
-        } else {
-            // Single value
-
-            if( $field_type === 'string' || $field_type === 'text' ) {
-
-                $value = esc_sql( $qv[$field_id] );
-
-                $where .= " AND {$table_name}.{$table_field} {$single_operator} '{$value}'";
-
-            } else if( $field_type === 'integer' || $field_type === 'int' ) {
-
-                $value = absint( $qv[$field_id] );
-
-                $where .= " AND {$table_name}.{$table_field} {$single_operator} {$value}";
-
-            }
-        }
-
-    }
-
-    return $where;
-
+        'rest_meta_database_error' => __( 'Could not update meta value in database.', 'gamipress' ),
+        'rest_no_search_term_defined' => __( 'You need to define a search term to order by relevance.', 'gamipress' ),
+        'rest_orderby_include_missing_include' => __( 'You need to define an include parameter to order by include.', 'gamipress' ),
+        'rest_item_invalid_page_number' => __( 'The page number requested is larger than the number of pages available.', 'gamipress' ),
+        'rest_item_invalid_id' => __( 'Invalid item ID.', 'gamipress' ),
+        'rest_forbidden_context' => __( 'Sorry, you are not allowed to edit this item.', 'gamipress' ),
+        'rest_item_exists' => __( 'Cannot create existing item.', 'gamipress' ),
+        'rest_cannot_create' => __( 'Sorry, you are not allowed to create items as this user.', 'gamipress' ),
+        'rest_cannot_edit' => __( 'Sorry, you are not allowed to edit this item.', 'gamipress' ),
+        'rest_cannot_delete' => __( 'Sorry, you are not allowed to delete this item.', 'gamipress' ),
+        'rest_user_cannot_delete' => __( 'Sorry, you are not allowed to delete this item.', 'gamipress' ),
+        'rest_already_trashed' => __( 'The item has already been deleted.', 'gamipress' ),
+    ) );
 }
+add_filter( 'ct_default_table_labels', 'gamipress_custom_table_labels' );
+
+/**
+ * CT parametrized labels
+ *
+ * @since 1.0.0
+ *
+ * @param array $labels
+ *
+ * @return array
+ */
+function gamipress_custom_table_parametrized_labels( $labels ) {
+    return array_merge( $labels, array(
+        // translators: %s: count
+        'edit_columns_singular' => __( '%s column', 'gamipress' ),
+        // translators: %s: count
+        'edit_columns_plural' => __( '%s columns', 'gamipress' ),
+
+        // translators: %s: field name
+        'list_edit_field' => __( 'Edit &#8220;%s&#8221;', 'gamipress' ),
+
+        /* translators: %s: custom field key */
+        'rest_cannot_update_meta' => __( 'Sorry, you are not allowed to edit the %s custom field.', 'gamipress' ),
+        /* translators: %s: force=true */
+        'rest_trash_not_supported' => __( "The item does not support trashing. Set '%s' to delete.", 'gamipress' ),
+
+        // translators: %s: count
+        'bulk_added_singular' => __( '%s item added.', 'gamipress' ),
+        // translators: %s: count
+        'bulk_added_plural' => __( '%s items added.', 'gamipress' ),
+        // translators: %s: count
+        'bulk_updated_singular' => __( '%s item updated.', 'gamipress' ),
+        // translators: %s: count
+        'bulk_updated_plural' => __( '%s items updated.', 'gamipress' ),
+        // translators: %s: count
+        'bulk_locked_singular' => __( '%s item not updated, somebody is editing it.', 'gamipress' ),
+        // translators: %s: count
+        'bulk_locked_plural' => __( '%s items not updated, somebody is editing them.', 'gamipress' ),
+        // translators: %s: count
+        'bulk_deleted_singular' => __( '%s item permanently deleted.', 'gamipress' ),
+        // translators: %s: count
+        'bulk_deleted_plural' => __( '%s items permanently deleted.', 'gamipress' ),
+        // translators: %s: count
+        'bulk_trashed_singular' => __( '%s item moved to the Trash.', 'gamipress' ),
+        // translators: %s: count
+        'bulk_trashed_plural' => __( '%s items moved to the Trash.', 'gamipress' ),
+        // translators: %s: count
+        'bulk_untrashed_singular' => __( '%s item restored from the Trash.', 'gamipress' ),
+        // translators: %s: count
+        'bulk_untrashed_plural' => __( '%s items restored from the Trash.', 'gamipress' ),
+    ) );
+}
+add_filter( 'ct_parametrized_table_labels', 'gamipress_custom_table_parametrized_labels' );
 
 /**
  * Helper function to sanitize a query args array
@@ -358,44 +501,37 @@ function gamipress_sanitize_query_args( $query_args, $rules ) {
 /**
  * Sanitizes a list of SQL expressions for GROUP BY / ORDER BY.
  *
- * Admite: "user_id", "user_id, points_type", "DAY(l.date), YEAR(l.date)",
+ * Allows: "user_id", "user_id, points_type", "DAY(l.date), YEAR(l.date)",
  * and with $allow_direction = true, also "date DESC, user_id ASC".
  *
  * @param string $input             Value received from the user.
  * @param array  $allowed_columns   Allowed columns (with or without aliases, e.g., 'user_id', 'l.date').
  * @param array  $allowed_functions Allowed functions (e.g., 'DAY', 'YEAR').
  * @param bool   $allow_direction   Allow ASC/DESC (for ORDER BY).
+ *
  * @return string Safe string, or '' if something is invalid.
  */
 function gamipress_sanitize_sql_expression_list( $input, $allowed_columns, $allowed_functions = array(), $allow_direction = false ) {
 
-    if ( ! is_string( $input ) ) {
-        return '';
-    }
+    if ( ! is_string( $input ) ) return '';
 
     $input = trim( $input );
-
-    if ( $input === '' || strlen( $input ) > 255 ) {
-        return '';
-    }
+    if ( $input === '' || strlen( $input ) > 255 ) return '';
 
     // Lowercase maps => canonical value
     $columns = array();
-    foreach ( $allowed_columns as $column ) {
+    foreach ( $allowed_columns as $column )
         $columns[ strtolower( $column ) ] = $column;
-    }
 
     $functions = array();
-    foreach ( $allowed_functions as $function ) {
+    foreach ( $allowed_functions as $function )
         $functions[ strtolower( $function ) ] = strtoupper( $function );
-    }
 
     // Divide by first level commas
     $parts = gamipress_split_top_level_commas( $input );
 
-    if ( $parts === false || empty( $parts ) || count( $parts ) > 10 ) {
+    if ( $parts === false || empty( $parts ) || count( $parts ) > 10 )
         return '';
-    }
 
     $safe = array();
 
@@ -413,9 +549,8 @@ function gamipress_sanitize_sql_expression_list( $input, $allowed_columns, $allo
         // Validate expression recursively
         $expression = gamipress_validate_sql_expression( $part, $columns, $functions );
 
-        if ( $expression === false ) {
-            return ''; // A single invalid element invalidates everything.
-        }
+        // A single invalid element invalidates everything!
+        if ( $expression === false ) return '';
 
         $safe[] = $expression . $direction;
     }
@@ -428,9 +563,8 @@ function gamipress_sanitize_sql_expression_list( $input, $allowed_columns, $allo
  */
 function gamipress_validate_sql_expression( $expr, $columns, $functions, $depth = 0 ) {
 
-    if ( $depth > 3 ) {
-        return false; // Nesting limit
-    }
+    // Nesting limit
+    if ( $depth > 3 ) return false;
 
     $expr = trim( $expr );
 
@@ -438,16 +572,10 @@ function gamipress_validate_sql_expression( $expr, $columns, $functions, $depth 
     if ( preg_match( '/^([A-Za-z_]+)\s*\((.*)\)$/s', $expr, $m ) ) {
 
         $function = strtolower( $m[1] );
-
-        if ( ! isset( $functions[ $function ] ) ) {
-            return false;
-        }
+        if ( ! isset( $functions[ $function ] ) ) return false;
 
         $inner = gamipress_validate_sql_expression( $m[2], $columns, $functions, $depth + 1 );
-
-        if ( $inner === false ) {
-            return false;
-        }
+        if ( $inner === false ) return false;
 
         return $functions[ $function ] . '(' . $inner . ')';
     }
@@ -457,9 +585,8 @@ function gamipress_validate_sql_expression( $expr, $columns, $functions, $depth 
 
         $key = strtolower( $expr );
 
-        if ( isset( $columns[ $key ] ) ) {
-            return $columns[ $key ]; // Canonical value of the whitelist
-        }
+        // Canonical value of the whitelist
+        if ( isset( $columns[ $key ] ) ) return $columns[ $key ];
     }
 
     return false;
@@ -483,9 +610,7 @@ function gamipress_split_top_level_commas( $string ) {
             $depth++;
         } elseif ( $char === ')' ) {
             $depth--;
-            if ( $depth < 0 ) {
-                return false;
-            }
+            if ( $depth < 0 ) return false;
         }
 
         if ( $char === ',' && $depth === 0 ) {
@@ -497,9 +622,7 @@ function gamipress_split_top_level_commas( $string ) {
         $current .= $char;
     }
 
-    if ( $depth !== 0 ) {
-        return false;
-    }
+    if ( $depth !== 0 ) return false;
 
     $parts[] = $current;
 

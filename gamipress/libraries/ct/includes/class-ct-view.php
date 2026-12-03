@@ -214,7 +214,7 @@ if ( ! class_exists( 'CT_View' ) ) :
 
                 $url = remove_query_arg( array( 'pagenum', 'apage', 'paged' ), wp_get_referer() );
                 if ( isset( $_POST['mode'] ) ) {
-                    $url = add_query_arg( array( 'mode' => $_POST['mode'] ), $url );
+                    $url = add_query_arg( array( 'mode' => sanitize_text_field( $_POST['mode'] ) ), $url );
                 }
 
                 wp_safe_redirect( $url );

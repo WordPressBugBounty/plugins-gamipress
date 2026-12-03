@@ -55,21 +55,21 @@ function gamipress_user_earnings_query_where( $where, $ct_query ) {
     $qv = $ct_query->query_vars;
     
     // User ID
-    $where .= gamipress_custom_table_where( $qv, 'user_id', 'user_id', 'integer' );
+    $where .= ct_build_where( $qv, 'user_id', 'user_id', 'integer' );
     
     // Post ID
-    $where .= gamipress_custom_table_where( $qv, 'post_id', 'post_id', 'integer' );
+    $where .= ct_build_where( $qv, 'post_id', 'post_id', 'integer' );
     
     // Post Type
-    $post_type_where = gamipress_custom_table_where( $qv, 'post_type', 'post_type', 'string' );
+    $post_type_where = ct_build_where( $qv, 'post_type', 'post_type', 'string' );
     
     // Post Type (using the 'type' key)
     if( isset( $qv['type'] ) && ! empty( $qv['type'] ) ) {
-        $post_type_where = gamipress_custom_table_where( $qv, 'type', 'post_type', 'string' );
+        $post_type_where = ct_build_where( $qv, 'type', 'post_type', 'string' );
     }
 
     // Points Type
-    $points_type_where = gamipress_custom_table_where( $qv, 'points_type', 'points_type', 'string' );
+    $points_type_where = ct_build_where( $qv, 'points_type', 'points_type', 'string' );
     
     $post_type_where = str_replace( ' AND ', '', $post_type_where );
     $points_type_where = str_replace( ' AND ', '', $points_type_where );
@@ -96,13 +96,13 @@ function gamipress_user_earnings_query_where( $where, $ct_query ) {
     }
 
     // Post type NOT IN
-    $where .= gamipress_custom_table_where( $qv, 'post_type__not_in', 'post_type', 'string', '!=', 'NOT IN' );
+    $where .= ct_build_where( $qv, 'post_type__not_in', 'post_type', 'string', '!=', 'NOT IN' );
 
     // Include
-    $where .= gamipress_custom_table_where( $qv, 'user_earning__in', 'user_earning_id', 'integer' );
+    $where .= ct_build_where( $qv, 'user_earning__in', 'user_earning_id', 'integer' );
 
     // Exclude
-    $where .= gamipress_custom_table_where( $qv, 'user_earning__not_in', 'user_earning_id', 'integer', '!=', 'NOT IN' );
+    $where .= ct_build_where( $qv, 'user_earning__not_in', 'user_earning_id', 'integer', '!=', 'NOT IN' );
 
     // Since
     if( isset( $qv['since'] ) ) {

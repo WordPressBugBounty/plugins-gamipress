@@ -65,22 +65,28 @@ if ( ! class_exists( 'CT_DataBase_Schema' ) ) :
         public function __toString() {
 
             $fields_def = array();
+            $this->keys = array();
 
             foreach( $this->fields as $field_id => $field_args ) {
                 // Turn field array to schema
                 $fields_def[] = $this->field_array_to_schema( $field_id, $field_args );
             }
 
-            // Setup PRIMARY KEY definition
-            $sql = implode( ', ', $fields_def ) . ', '
-                . 'PRIMARY KEY  (`' . $this->primary_key . '`)'; // Add two spaces to avoid issues
+            // Setup keys definition (separated in lines for dbDelta())
+            $lines   = $fields_def;
 
-            // Setup KEY definitions
+            // PRIMARY KEY definition
+            if ( ! empty( $this->primary_key ) )
+                $lines[] = 'PRIMARY KEY  (' . $this->primary_key . ')'; // Add two spaces to avoid issues
+
+            // KEY definitions
             if( ! empty( $this->keys ) ) {
-                $sql .= ', ' . implode( ', ', $this->keys );
+                foreach ( $this->keys as $key_def ) {
+                    $lines[] = $key_def;
+                }
             }
 
-            return $sql;
+            return implode( ",\n", $lines );
         }
 
         /**
@@ -96,13 +102,25 @@ if ( ! class_exists( 'CT_DataBase_Schema' ) ) :
             $schema = '';
 
             // Field name
-            $schema .= '`' . $field_id . '` ';
+            $schema .= $field_id . ' ';
 
             // Type definition
             $schema .= $field_args['type'];
+            $allow_default = true;
 
             // Type definition args
             switch( strtoupper( $field_args['type'] ) ) {
+                case 'TINYTEXT':
+                case 'TEXT':
+                case 'MEDIUMTEXT':
+                case 'LONGTEXT':
+                case 'TINYBLOB':
+                case 'BLOB':
+                case 'MEDIUMBLOB':
+                case 'LONGBLOB':
+                    // Prevent to add length to those types
+                    $allow_default = false;
+                    break;
                 case 'ENUM':
                 case 'SET':
                     if( is_array( $field_args['options'] ) ) {
@@ -197,7 +215,7 @@ if ( ! class_exists( 'CT_DataBase_Schema' ) ) :
             }
 
             // DEFAULT definition
-            if( $field_args['default'] !== false ) {
+            if( $field_args['default'] !== false && $allow_default ) {
 
                 if( gettype( $field_args['default'] ) === 'string' ) {
                     $field_args['default'] = "'" . $field_args['default'] . "'";
@@ -241,13 +259,13 @@ if ( ! class_exists( 'CT_DataBase_Schema' ) ) :
                 }
 
                 if( $this->is_numeric( $field_args['type'] ) || strtoupper( $field_args['type'] ) === 'DATETIME' ) {
-                    $this->keys[] = 'KEY `' . $field_id . '`(`' . $field_id . '`)';
+                    $this->keys[] = 'KEY ' . $field_id . ' (' . $field_id . ')';
                 } else {
-                    $this->keys[] = 'KEY `' . $field_id . '`(`' . $field_id . '`(' . $length . '))';
+                    $this->keys[] = 'KEY ' . $field_id . ' (' . $field_id . '(' . $length . '))';
                 }
             }
 
-            return $schema;
+            return trim( $schema );
 
         }
 
