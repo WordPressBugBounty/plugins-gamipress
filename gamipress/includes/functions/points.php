@@ -509,6 +509,147 @@ function gamipress_deduct_points_to_user( $user_id = 0, $points = 0, $points_typ
 }
 
 /**
+ * Atomically expend points from a user if their balance is sufficient
+ *
+ * @since 8.2.3
+ *
+ * @param integer 			$user_id 		The given user's ID
+ * @param integer 			$points 		The points the user is expending
+ * @param string|WP_Post 	$points_type 	The points type
+ * @param array 			$args			Array of extra arguments
+ *
+ * @return integer|false                 The user's updated points total, or false if insufficient/disallowed
+ */
+function gamipress_expend_points_to_user( $user_id = 0, $points = 0, $points_type = '', $args = array() ) {
+
+	global $wpdb;
+
+	// Initialize args
+	$args = wp_parse_args( $args, array(
+		'admin_id'       => 0,
+		'achievement_id' => null,
+		'reason'         => '',
+		'log_type'       => 'points_expend',
+	) );
+
+	// Use current user's ID if none specified
+	if ( ! $user_id ) {
+		$user_id = get_current_user_id();
+	}
+
+	if ( ! $user_id ) {
+		return false;
+	}
+
+	// If the points type is a WP_Post, then get the slug
+	if ( is_object( $points_type ) ) {
+		$points_type = $points_type->post_name;
+	}
+
+	$points_to_expend = absint( $points );
+
+	if ( $points_to_expend <= 0 ) {
+		return false;
+	}
+
+	$deduct_points = -1 * $points_to_expend;
+
+	/**
+	 * Filter to allow deduct points to user
+	 *
+	 * @since 7.0.5
+	 *
+	 * @param bool
+	 * @param integer 			$user_id 		The given user's ID
+	 * @param integer 			$points 		The points the user is being deducted
+	 * @param string|WP_Post 	$points_type 	The points type
+	 * @param array 			$args			Array of extra arguments
+	 *
+	 * @return bool
+	 */
+	$allow = apply_filters( 'gamipress_allow_deduct_points_to_user', true, $user_id, $deduct_points, $points_type, $args );
+
+	if ( ! $allow ) {
+		return false;
+	}
+
+	/**
+	 * Filter to allow expend points to user
+	 *
+	 * @since 8.2.3
+	 *
+	 * @param bool
+	 * @param integer 			$user_id 		The given user's ID
+	 * @param integer 			$points 		The points the user is expending
+	 * @param string|WP_Post 	$points_type 	The points type
+	 * @param array 			$args			Array of extra arguments
+	 *
+	 * @return bool
+	 */
+	$allow = apply_filters( 'gamipress_allow_expend_points_to_user', true, $user_id, $deduct_points, $points_type, $args );
+
+	if ( ! $allow ) {
+		return false;
+	}
+
+	// Default points meta
+	$points_meta     = '_gamipress_points';
+	$new_points_meta = '_gamipress_new_points';
+
+	// Points meta by type
+	if ( ! empty( $points_type ) ) {
+		$points_meta     = "_gamipress_{$points_type}_points";
+		$new_points_meta = "_gamipress_{$points_type}_new_points";
+	}
+
+	$db_meta_key = $points_meta;
+
+	if ( is_multisite() && ! gamipress_is_network_wide_active() ) {
+		$db_meta_key = $wpdb->get_blog_prefix() . $db_meta_key;
+	}
+
+	$updated = $wpdb->query( $wpdb->prepare(
+		"UPDATE {$wpdb->usermeta}
+		SET meta_value = CAST( meta_value AS SIGNED ) - %d
+		WHERE user_id = %d
+		  AND meta_key = %s
+		  AND meta_value REGEXP '^[0-9]+$'
+		  AND CAST( meta_value AS UNSIGNED ) >= %d
+		ORDER BY umeta_id ASC
+		LIMIT 1",
+		$points_to_expend,
+		$user_id,
+		$db_meta_key,
+		$points_to_expend
+	) );
+
+	if ( ! $updated ) {
+		return false;
+	}
+
+	wp_cache_delete( $user_id, 'user_meta' );
+
+	$total_points = gamipress_get_user_points( $user_id, $points_type );
+
+	// Update a meta as flag to meet how many points has been deducted
+	gamipress_update_user_meta( $user_id, $new_points_meta, $deduct_points );
+
+	// Available action for triggering other processes
+	do_action( 'gamipress_deduct_points_to_user', $user_id, $deduct_points, $points_type, $args );
+
+	// Available action for triggering other processes
+	do_action( 'gamipress_update_user_points', $user_id, $deduct_points, $total_points, $args['admin_id'], $args['achievement_id'], $points_type, $args['reason'], $args['log_type'] );
+
+	// Maybe award some points-based achievements
+	foreach ( gamipress_get_points_based_achievements( $points_type ) as $achievement ) {
+		gamipress_maybe_award_achievement_to_user( $achievement->ID, $user_id );
+	}
+
+	return $total_points;
+
+}
+
+/**
  * Posts a log entry when a user earns points
  *
  * @since  1.0.0

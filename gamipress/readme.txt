@@ -2,8 +2,8 @@
 Contributors: gamipress, rubengc, eneribs, dioni00, tinocalvo, pacogon, flabernardez
 Tags: gamification, points, achievements, ranks, badges
 Requires at least: 4.4
-Tested up to: 7.1
-Stable tag: 8.2.2
+Tested up to: 7.2
+Stable tag: 8.2.3
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -43,12 +43,12 @@ GamiPress combines three of the most powerful award systems you could add to you
 * ⭐ **Automatic points rules:** Setup automatic ways to award or deduct points to your users.
 * ✅ **Custom requirements:** Define requirements that users must meet to unlock anything.
 * ⏳ **Time limit requirements:** Set time-based limits that define how often users can complete a requirement (minutely, hourly, daily, weekly, monthly or yearly).
-* 🏆 **Leaderboards:** Boost engagement with points leaderboards ([pro version](https://gamipress.com/add-ons/gamipress-leaderboards/) for advanced setups).
+* 🏆 **Leaderboards:** Boost engagement with leaderboards ([pro version](https://gamipress.com/add-ons/gamipress-leaderboards/) for advanced setups).
 * 🎨 **Badge Builder:** Create custom badge images effortlessly with the built-in Badge Builder.
 * 📢 **Social sharing:** Users can share their earnings on the social network of their choice.
 * 🔓 **Unlock using points:** Let users to optionally unlock any achievement or rank by expending an amount of points without meet the requirements.
 * ✉️ **Emails:** Your users will get notified automatically about new awards.
-* ✨ **AI Assistant:** An assistant made to help you design, create and manage your site gamification!
+* ✨ **AI Assistant:** Made to help you design, create and manage your site gamification!
 * 🏅 **Open Badges:** Built-in support to Open Badges 2.0 (pro version for [Open Badges 3.0](https://gamipress.com/add-ons/gamipress-openbadges3/)).
 * 🧩 **Blocks & Widgets:** Show points wallets, earned achievements or leaderboards anywhere.
 * 🛡️ **GDPR Support:** Support for WordPress personal data export and deletion tools.
@@ -56,7 +56,7 @@ GamiPress combines three of the most powerful award systems you could add to you
 = 🛠️ Advanced Features =
 
 * 🖌️ **Theme Agnostic:** GamiPress works with just about any standard WordPress theme.
-* 📄 **Templates System:** Overwritable templates to customize everything you want from GamiPress.
+* 📄 **Templates System:** Overwritable templates to customize everything you want.
 * 🌐 **Data centralization on Multisite:** Centralize all the GamiPress data on multisite.
 * 🛜 **Rest API:** Full support to WP Rest API to connect GamiPress with external applications.
 * 🛠️ **Developer-friendly:** Extremely flexible with plenty of hooks to add custom functionalities.
@@ -66,8 +66,6 @@ GamiPress combines three of the most powerful award systems you could add to you
 Built-in AI Assistant designed to design, create, and manage your gamification strategy using natural language. Its features include:
 
 🕹️ **Design and create your site gamification:** Describe your goal(s) and the Assistant will create the entire configuration required, ready for you to review and activate!
-
-Plus, the assistant can suggest configurations and create them based on your site setup.
 
 Example Prompts:
 ```
@@ -400,6 +398,11 @@ Absolutely! GamiPress can import data from MyCred, WPAchievements, BadgeOS and L
 We are open to new requests, so feel free to [contact us](https://gamipress.com/contact-us/) in case your plugin is not listed!
 
 == Changelog ==
+
+= 8.2.3 =
+
+* **Bug Fixes**
+* Fixed vulnerability.
 
 = 8.2.2 =
 

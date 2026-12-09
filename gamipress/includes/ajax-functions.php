@@ -1008,11 +1008,18 @@ function gamipress_ajax_unlock_achievement_with_points() {
 		wp_send_json_error( $message );
     }
 
-	// Deduct points to user
-	gamipress_deduct_points_to_user( $user_id, $points, $points_type, array(
+	// Deduct points to user atomically
+	$updated_points = gamipress_expend_points_to_user( $user_id, $points, $points_type, array(
 		'log_type' => 'points_expend',
 		'reason' => apply_filters( 'gamipress_points_expended_log_pattern', __( '{user} expended {points} {points_type} for a new total of {total_points} {points_type}', 'gamipress' ) )
 	) );
+
+	if ( $updated_points === false ) {
+		$message = sprintf( __( 'Insufficient %s.', 'gamipress' ), $points_label );
+		$message = apply_filters( 'gamipress_unlock_achievement_with_points_insufficient_points_message', $message, $achievement_id, $user_id, $points, $points_type );
+
+		wp_send_json_error( $message );
+	}
 
 	// Award the achievement to the user
 	gamipress_award_achievement_to_user( $achievement_id, $user_id );
@@ -1141,11 +1148,18 @@ function gamipress_ajax_unlock_rank_with_points() {
         wp_send_json_error( $message );
     }
 
-	// Deduct points to user
-	gamipress_deduct_points_to_user( $user_id, $points, $points_type, array(
+	// Deduct points to user atomically
+	$updated_points = gamipress_expend_points_to_user( $user_id, $points, $points_type, array(
 		'log_type' => 'points_expend',
 		'reason' => apply_filters( 'gamipress_points_expended_log_pattern', __( '{user} expended {points} {points_type} for a new total of {total_points} {points_type}', 'gamipress' ) )
 	) );
+
+	if ( $updated_points === false ) {
+		$message = sprintf( __( 'Insufficient %s.', 'gamipress' ), $points_label );
+		$message = apply_filters( 'gamipress_unlock_rank_with_points_insufficient_points_message', $message, $rank_id, $user_id, $points, $points_type );
+
+		wp_send_json_error( $message );
+	}
 
 	// Award the rank to the user
 	gamipress_update_user_rank( $user_id, $rank_id );
