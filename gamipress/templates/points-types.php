@@ -108,7 +108,7 @@ $classes = apply_filters( 'gamipress_points_types_classes', $classes, $a['points
 
             <div class="gamipress-points-type-description">
 
-                <<?php echo $a['title_size']; ?> class="gamipress-points-type-title"><?php echo $points_types[$points_type]['plural_name']; ?></<?php echo $a['title_size']; ?>>
+                <<?php echo $a['title_size']; ?> class="gamipress-points-type-title"><?php echo esc_html( $points_types[$points_type]['plural_name'] ); ?></<?php echo $a['title_size']; ?>>
 
                 <?php
                 /**
@@ -131,7 +131,7 @@ $classes = apply_filters( 'gamipress_points_types_classes', $classes, $a['points
                         <?php if ( $a['toggle'] === 'yes' ) : ?>
 
                             <div id="show-more-<?php echo esc_attr( $points_type ); ?>" class="gamipress-open-close-switch">
-                                <a class="show-hide-open" data-action="open" data-open-text="<?php _e( 'Show Details', 'gamipress' ); ?>" data-close-text="<?php _e( 'Hide Details', 'gamipress' ); ?>" href="#"><?php _e( 'Show Details', 'gamipress' ); ?></a>
+                                <a class="show-hide-open" data-action="open" data-open-text="<?php esc_attr_e( 'Show Details', 'gamipress' ); ?>" data-close-text="<?php esc_attr_e( 'Hide Details', 'gamipress' ); ?>" href="#"><?php esc_html_e( 'Show Details', 'gamipress' ); ?></a>
                             </div>
 
                             <div id="gamipress-toggle-more-window-<?php echo esc_attr( $points_type ); ?>" class="gamipress-extras-window">
@@ -169,7 +169,7 @@ $classes = apply_filters( 'gamipress_points_types_classes', $classes, $a['points
                         <?php if ( $a['toggle'] === 'yes' ) : ?>
 
                             <div id="show-more-<?php echo esc_attr( $points_type ); ?>" class="gamipress-open-close-switch">
-                                <a class="show-hide-open" data-action="open" data-open-text="<?php _e( 'Show Details', 'gamipress' ); ?>" data-close-text="<?php _e( 'Hide Details', 'gamipress' ); ?>" href="#"><?php _e( 'Show Details', 'gamipress' ); ?></a>
+                                <a class="show-hide-open" data-action="open" data-open-text="<?php esc_attr_e( 'Show Details', 'gamipress' ); ?>" data-close-text="<?php esc_attr_e( 'Hide Details', 'gamipress' ); ?>" href="#"><?php esc_html_e( 'Show Details', 'gamipress' ); ?></a>
                             </div>
 
                             <div id="gamipress-toggle-more-window-<?php echo esc_attr( $points_type ); ?>" class="gamipress-extras-window">

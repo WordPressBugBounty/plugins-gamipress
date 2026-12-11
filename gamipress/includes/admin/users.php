@@ -263,7 +263,7 @@ function gamipress_profile_user_rank( $user = null ) {
 
                                             <select name="user_<?php echo $rank_type; ?>_rank" id="user_<?php echo $rank_type; ?>_rank" style="min-width: 15em;">
                                                 <?php foreach( $ranks as $rank ) : ?>
-                                                    <option value="<?php echo $rank->ID; ?>" <?php selected( $user_rank->ID, $rank->ID ); ?>><?php echo $rank->post_title; ?></option>
+                                                    <option value="<?php echo esc_attr( $rank->ID ); ?>" <?php selected( $user_rank->ID, $rank->ID ); ?>><?php echo esc_html( $rank->post_title ); ?></option>
                                                 <?php endforeach; ?>
                                             </select>
 

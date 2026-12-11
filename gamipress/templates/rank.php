@@ -155,7 +155,7 @@ $classes = apply_filters( 'gamipress_rank_classes', $classes, get_the_ID(), $a )
                 <?php if ( $a['toggle'] === 'yes' ) : ?>
 
                     <div id="show-more-<?php the_ID(); ?>" class="gamipress-open-close-switch">
-                        <a class="show-hide-open" data-rank-id="<?php the_ID(); ?>" data-action="open" data-open-text="<?php _e( 'Show Details', 'gamipress' ); ?>" data-close-text="<?php _e( 'Hide Details', 'gamipress' ); ?>" href="#"><?php _e( 'Show Details', 'gamipress' ); ?></a>
+                        <a class="show-hide-open" data-rank-id="<?php the_ID(); ?>" data-action="open" data-open-text="<?php esc_attr_e( 'Show Details', 'gamipress' ); ?>" data-close-text="<?php esc_attr_e( 'Hide Details', 'gamipress' ); ?>" href="#"><?php esc_html_e( 'Show Details', 'gamipress' ); ?></a>
                     </div>
 
                     <div id="gamipress-toggle-more-window-<?php the_ID(); ?>" class="gamipress-extras-window">

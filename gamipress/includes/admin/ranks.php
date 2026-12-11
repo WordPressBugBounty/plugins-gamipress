@@ -207,7 +207,7 @@ function gamipress_next_rank_content_cb( $field, $object_id, $object_type ) {
             <label><?php echo sprintf( __( 'Next %s', 'gamipress' ), gamipress_get_rank_type_singular( $rank_type, true ) ); ?></label>
         </div>
         <p>
-            <?php echo $rank->post_title; ?>
+            <?php echo esc_html( $rank->post_title ); ?>
             <a href="<?php echo get_edit_post_link( $rank->ID ); ?>"><?php _e( 'Edit' ); ?></a>
         </p>
     <?php endif;
@@ -230,7 +230,7 @@ function gamipress_prev_rank_content_cb( $field, $object_id, $object_type ) {
             <label><?php echo sprintf( __( 'Previous %s', 'gamipress' ), gamipress_get_rank_type_singular( $rank_type, true ) ); ?></label>
         </div>
         <p>
-            <?php echo $rank->post_title; ?>
+            <?php echo esc_html( $rank->post_title ); ?>
             <a href="<?php echo get_edit_post_link( $rank->ID ); ?>"><?php _e( 'Edit' ); ?></a>
         </p>
     <?php endif;

@@ -28,7 +28,7 @@ $user_settings = gamipress_get_user_email_settings( $a['user_id'] ); ?>
         <table class="gamipress-email-settings-table gamipress-email-settings-table-<?php echo esc_attr( $section ); ?>">
             <thead>
             <tr>
-                <th class="gamipress-email-settings-header-setting"><?php echo $section_args['label']; ?></th>
+                <th class="gamipress-email-settings-header-setting"><?php echo esc_html( $section_args['label'] ); ?></th>
                 <th class="gamipress-email-settings-header-yes"><?php _e( 'Yes', 'gamipress' ); ?></th>
                 <th class="gamipress-email-settings-header-no"><?php _e( 'No', 'gamipress' ); ?></th>
             </tr>
@@ -43,7 +43,7 @@ $user_settings = gamipress_get_user_email_settings( $a['user_id'] ); ?>
                                 <div class="gamipress-email-settings-saving"><?php _e( 'Saving...', 'gamipress' ); ?></div>
                                 <div class="gamipress-email-settings-saved"><?php _e( 'Saved!', 'gamipress' ); ?></div>
                             </div>
-                            <?php echo $label; ?>
+                            <?php echo esc_html( $label ); ?>
                         </td>
                         <td class="gamipress-email-settings-column-yes">
                             <div class="gamipress-email-settings-radio">

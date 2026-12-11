@@ -43,7 +43,7 @@ add_filter( 'ct_gamipress_user_earnings_labels', 'gamipress_user_earnings_labels
  */
 function gamipress_user_earnings_query_where( $where, $ct_query ) {
 
-    global $ct_table;
+    global $ct_table, $wpdb;
 
     if( $ct_table->name !== 'gamipress_user_earnings' ) {
         return $where;
@@ -159,14 +159,19 @@ function gamipress_user_earnings_query_where( $where, $ct_query ) {
 
         if( is_array( $qv['parent_post_type'] ) ) {
             // Sanitize
-            $parent_post_type = array_map( 'sanitize_text_field', $qv['parent_post_type'] );
-            $parent_post_type = "'" . implode( "', '", $parent_post_type ) . "'";
+            $parent_post_types = array_values( array_filter( array_map( 'sanitize_text_field', $qv['parent_post_type'] ) ) );
 
-            $where .= " OR ppt.meta_value IN ( {$parent_post_type} )";
+            if( ! empty( $parent_post_types ) ) {
+                $placeholders = implode( ', ', array_fill( 0, count( $parent_post_types ), '%s' ) );
+                $where .= $wpdb->prepare( " OR ppt.meta_value IN ( {$placeholders} )", $parent_post_types );
+            }
         } else {
             // Sanitize
             $parent_post_type = sanitize_text_field( $qv['parent_post_type'] );
-            $where .= " OR ppt.meta_value = '{$parent_post_type}'";
+
+            if( ! empty( $parent_post_type ) ) {
+                $where .= $wpdb->prepare( " OR ppt.meta_value = %s", $parent_post_type );
+            }
         }
     }
 
@@ -200,7 +205,7 @@ function gamipress_user_earnings_query_join( $join, $ct_query ) {
     $qv = $ct_query->query_vars;
 
     // Parent post type
-    if( isset( $qv['parent_post_type'] ) ) {
+    if( isset( $qv['parent_post_type'] ) && ! empty( $qv['parent_post_type'] ) ) {
         $join .= " LEFT JOIN {$meta_table_name} ppt ON ( ppt.user_earning_id = {$table_name}.user_earning_id AND ppt.meta_key = '_gamipress_parent_post_type' )";
     }
 

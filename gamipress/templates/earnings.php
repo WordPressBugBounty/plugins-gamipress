@@ -73,7 +73,7 @@ $user_earnings = $a['query']->get_results();
                 <tr>
 
                     <?php foreach( $columns as $column_name => $column_label ) : ?>
-                        <th class="gamipress-earnings-col gamipress-earnings-col-<?php echo esc_attr( $column_name ); ?>"><?php echo $column_label; ?></th>
+                        <th class="gamipress-earnings-col gamipress-earnings-col-<?php echo esc_attr( $column_name ); ?>"><?php echo esc_html( $column_label ); ?></th>
                     <?php endforeach ?>
 
                 </tr>

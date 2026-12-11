@@ -611,6 +611,11 @@ function gamipress_user_earnings_query_vars_rules() {
         'parent_post_type' => array(
             'type' => 'array',
             'sanitize' => 'text',
+            'allowed_values' => array_merge(
+                gamipress_get_points_types_slugs(),
+                gamipress_get_achievement_types_slugs(),
+                gamipress_get_rank_types_slugs(),
+            ),
         ),
         'points_type' => array(
             'type' => 'array',

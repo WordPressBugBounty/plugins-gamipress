@@ -410,7 +410,10 @@ function gamipress_achievements_shortcode_query( $args = array() ) {
     // Sanitization
     $limit = absint( $limit );
     $offset = absint( $offset );
-    $order = gamipress_validate_from_array( strtoupper( $order ), array( 'ASC', 'DESC' ), 'DESC' );
+    $orderby = gamipress_validate_from_array( $orderby, array( 'menu_order', 'ID', 'title', 'date', 'modified', 'author', 'rand', 'points_awarded', 'points_to_unlock' ), 'menu_order' );
+    $order = gamipress_validate_from_array( strtoupper( (string) $order ), array( 'ASC', 'DESC' ), 'DESC' );
+    $search = is_string( $search ) ? sanitize_text_field( $search ) : '';
+    $filter = is_string( $filter ) ? sanitize_text_field( $filter ) : '';
 
     // Turn no attributes to false
     if( $current_user === 'no' )
@@ -443,32 +446,53 @@ function gamipress_achievements_shortcode_query( $args = array() ) {
 			$template_args[$field_id] = $args[$field_id];
 	}
 
-	// Convert $type to properly support multiple achievement types
-	if ( $type === 'all') {
+	// Convert $type to properly support multiple achievement types and enforce allowlist
+	if ( $type === 'all' ) {
 		$type = gamipress_get_achievement_types_slugs();
-    } else {
-		$type = explode( ',', $type );
-    }
+	} else if ( is_array( $type ) ) {
+		$type = array_map( 'trim', array_map( 'sanitize_text_field', array_filter( $type, 'is_scalar' ) ) );
+		$type = gamipress_sanitize_achievement_types_slugs_array( $type );
+	} else if ( is_string( $type ) && $type !== '' ) {
+		$type = array_map( 'trim', explode( ',', sanitize_text_field( $type ) ) );
+		$type = gamipress_sanitize_achievement_types_slugs_array( $type );
+	} else {
+		$type = array();
+	}
 
-	// Prevent empty strings to be turned an array by explode()
-	if ( ! is_array( $include ) && empty( $include ) ) {
-		$include = array();
-    }
+	$type = array_values( array_unique( $type ) );
 
-	// Build $exclude array
-	if ( ! is_array( $exclude ) && empty( $exclude ) ) {
-		$exclude = array();
-    }
+	if ( empty( $type ) ) {
+		if ( $blog_id !== get_current_blog_id() && is_multisite() ) {
+			restore_current_blog();
+		}
+
+		$query = array(
+			'achievements'      => '',
+			'offset'            => $offset + $limit,
+			'query_count'       => 0,
+			'achievement_count' => 0,
+		);
+
+		return apply_filters( 'gamipress_achievements_shortcode_query', $query, $args );
+	}
 
 	// Build $include array
 	if ( ! is_array( $include ) ) {
-		$include = explode( ',', $include );
-    }
+		$include = empty( $include ) ? array() : explode( ',', (string) $include );
+	}
+	$include = array_values( array_filter( array_map( 'absint', $include ) ) );
 
 	// Build $exclude array
 	if ( ! is_array( $exclude ) ) {
-		$exclude = explode( ',', $exclude );
-    }
+		$exclude = empty( $exclude ) ? array() : explode( ',', (string) $exclude );
+	}
+	$exclude = array_values( array_filter( array_map( 'absint', $exclude ) ) );
+
+	// Build $showed_ids array
+	if ( ! is_array( $showed_ids ) ) {
+		$showed_ids = empty( $showed_ids ) ? array() : explode( ',', (string) $showed_ids );
+	}
+	$showed_ids = array_values( array_filter( array_map( 'absint', $showed_ids ) ) );
 
 	// Initialize our output and counters
 	$achievements = '';

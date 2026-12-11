@@ -293,11 +293,11 @@ function gamipress_bbp_author_details( $user_id ) {
                 $rank_type = $rank_types[$rank_type_to_show];
                 $user_rank = gamipress_get_user_rank( $user_id, $rank_type_to_show ); ?>
 
-                <div class="gamipress-bbpress-rank gamipress-bbpress-<?php echo $rank_type_to_show; ?>">
+                <div class="gamipress-bbpress-rank gamipress-bbpress-<?php echo esc_attr( $rank_type_to_show ); ?>">
 
                     <?php // The rank type label
                     if( $rank_types_label ) : ?>
-                        <span class="gamipress-bbpress-rank-label gamipress-bbpress-<?php echo $rank_type_to_show; ?>-label">
+                        <span class="gamipress-bbpress-rank-label gamipress-bbpress-<?php echo esc_attr( $rank_type_to_show ); ?>-label">
                             <?php echo $rank_type['singular_name']; ?>:
                         </span>
                     <?php endif; ?>
@@ -310,13 +310,13 @@ function gamipress_bbp_author_details( $user_id ) {
                             <?php // The rank link ?>
                             <?php if( $rank_types_link ) : ?>
 
-                                <a href="<?php echo get_permalink( $user_rank->ID ); ?>" title="<?php echo $user_rank->post_title; ?>" class="gamipress-bbpress-rank-thumbnail gamipress-bbpress-<?php echo $rank_type_to_show; ?>-thumbnail">
+                                <a href="<?php echo get_permalink( $user_rank->ID ); ?>" title="<?php echo esc_attr( $user_rank->post_title ); ?>" class="gamipress-bbpress-rank-thumbnail gamipress-bbpress-<?php echo esc_attr( $rank_type_to_show ); ?>-thumbnail">
                                     <?php echo $rank_thumbnail; ?>
                                 </a>
 
                             <?php else : ?>
 
-                                <span title="<?php echo $user_rank->post_title; ?>" class="gamipress-bbpress-rank-thumbnail gamipress-bbpress-<?php echo $rank_type_to_show; ?>-thumbnail">
+                                <span title="<?php echo esc_attr( $user_rank->post_title ); ?>" class="gamipress-bbpress-rank-thumbnail gamipress-bbpress-<?php echo esc_attr( $rank_type_to_show ); ?>-thumbnail">
                                     <?php echo $rank_thumbnail; ?>
                                 </span>
 
@@ -331,13 +331,13 @@ function gamipress_bbp_author_details( $user_id ) {
                         <?php // The rank link ?>
                         <?php if( $rank_types_link ) : ?>
 
-                            <a href="<?php echo get_permalink( $user_rank->ID ); ?>" title="<?php echo $user_rank->post_title; ?>" class="gamipress-bbpress-rank-title gamipress-bbpress-<?php echo $rank_type_to_show; ?>-title">
+                            <a href="<?php echo get_permalink( $user_rank->ID ); ?>" title="<?php echo esc_attr( $user_rank->post_title ); ?>" class="gamipress-bbpress-rank-title gamipress-bbpress-<?php echo esc_attr( $rank_type_to_show ); ?>-title">
                                 <?php echo $user_rank->post_title; ?>
                             </a>
 
                         <?php else : ?>
 
-                            <span class="gamipress-bbpress-rank-title gamipress-bbpress-<?php echo $rank_type_to_show; ?>-title">
+                            <span class="gamipress-bbpress-rank-title gamipress-bbpress-<?php echo esc_attr( $rank_type_to_show ); ?>-title">
                                 <?php echo $user_rank->post_title; ?>
                             </span>
 

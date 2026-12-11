@@ -72,7 +72,7 @@ $a = $gamipress_template_args; ?>
 
                     <?php // Loop all filter options
                     foreach( $filter_options as $value => $label ) :?>
-                        <option value="<?php echo esc_attr( $value ); ?>" <?php selected( $a['filter_value'], $value ); ?>><?php echo $label; ?></option>
+                        <option value="<?php echo esc_attr( $value ); ?>" <?php selected( $a['filter_value'], $value ); ?>><?php echo esc_html( $label ); ?></option>
                     <?php endforeach; ?>
 
                 </select>
@@ -146,7 +146,7 @@ $a = $gamipress_template_args; ?>
          */
         $load_more_button_text = apply_filters( 'gamipress_achievements_load_more_button_text', __( 'Load More', 'gamipress' ), $a ); ?>
 
-        <button type="button" id="gamipress-achievements-load-more" class="gamipress-load-more-button" <?php if( $hide_load_more ) : ?>style="display:none;"<?php endif; ?>><?php echo $load_more_button_text; ?></button>
+        <button type="button" id="gamipress-achievements-load-more" class="gamipress-load-more-button" <?php if( $hide_load_more ) : ?>style="display:none;"<?php endif; ?>><?php echo esc_html( $load_more_button_text ); ?></button>
 
     <?php endif; ?>
 

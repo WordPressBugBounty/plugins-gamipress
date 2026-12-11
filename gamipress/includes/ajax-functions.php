@@ -20,9 +20,30 @@ if( !defined( 'ABSPATH' ) ) exit;
 function gamipress_ajax_get_achievements() {
     // Security check, forces to die if not security passed
     check_ajax_referer( 'gamipress', 'nonce' );
-    
+
+    $args = map_deep( wp_unslash( $_REQUEST ), 'sanitize_text_field' );
+
+    // Validate requested achievement type(s) against registered achievement types
+    $raw_type = isset( $args['type'] ) ? $args['type'] : '';
+
+    if ( $raw_type === 'all' ) {
+        $valid_types = gamipress_get_achievement_types_slugs();
+    } else if ( is_array( $raw_type ) ) {
+        $valid_types = gamipress_sanitize_achievement_types_slugs_array( array_map( 'trim', array_filter( $raw_type, 'is_string' ) ) );
+    } else if ( is_string( $raw_type ) && $raw_type !== '' ) {
+        $valid_types = gamipress_sanitize_achievement_types_slugs_array( array_map( 'trim', explode( ',', $raw_type ) ) );
+    } else {
+        $valid_types = array();
+    }
+
+    if ( empty( $valid_types ) ) {
+        wp_send_json_error( __( 'The type provided isn\'t a valid registered achievement type.', 'gamipress' ), 403 );
+    }
+
+    $args['type'] = ( $raw_type === 'all' ) ? 'all' : implode( ',', array_unique( $valid_types ) );
+
 	// Send back our successful response
-	wp_send_json_success( gamipress_achievements_shortcode_query( $_REQUEST ) );
+	wp_send_json_success( gamipress_achievements_shortcode_query( $args ) );
 
 }
 add_action( 'wp_ajax_gamipress_get_achievements', 'gamipress_ajax_get_achievements' );

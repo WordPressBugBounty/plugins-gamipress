@@ -1332,10 +1332,10 @@ function gamipress_achievement_share_markup( $achievement_id = 0, $template_args
 
         <?php foreach( $social_networks as $social_network ) : ?>
             <a href="#"
-               title="<?php echo ( isset( $titles[$social_network] ) ? $titles[$social_network] : '' ); ?>"
-               class="gamipress-share-button gamipress-share-button-<?php echo $button_style; ?> gamipress-share-button-<?php echo $social_network; ?>"
-               data-network="<?php echo $social_network; ?>">
-                <span><?php echo ( isset( $names[$social_network] ) ? $names[$social_network] : '' ); ?></span>
+               title="<?php echo esc_attr( ( isset( $titles[$social_network] ) ? $titles[$social_network] : '' ) ); ?>"
+               class="gamipress-share-button gamipress-share-button-<?php echo esc_attr( $button_style ); ?> gamipress-share-button-<?php echo esc_attr( $social_network ); ?>"
+               data-network="<?php echo esc_attr( $social_network ); ?>">
+                <span><?php echo esc_attr( ( isset( $names[$social_network] ) ? $names[$social_network] : '' ) ); ?></span>
             </a>
         <?php endforeach; ?>
 

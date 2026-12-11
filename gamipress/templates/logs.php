@@ -83,7 +83,7 @@ $logs = $a['query']->get_results();
                  */
                 $log_title = apply_filters( 'gamipress_render_log_title', $log->title, $log->log_id, $a ); ?>
 
-                <div id="gamipress-log-<?php echo esc_attr( $log->log_id ); ?>" class="gamipress-log"><?php echo $log_title; ?></div>
+                <div id="gamipress-log-<?php echo esc_attr( $log->log_id ); ?>" class="gamipress-log"><?php echo wp_kses_post( $log_title ); ?></div>
 
                 <?php
                 /**

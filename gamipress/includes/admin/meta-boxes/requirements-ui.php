@@ -272,7 +272,7 @@ function gamipress_requirement_ui_html( $requirement_id = 0, $post_id = 0 ) {
 
                 foreach( $requirement_actions as $requirement_action => $requirement_action_args ) : ?>
 
-                    <div class="requirement-action requirement-action-<?php echo $requirement_action; ?>" title="<?php echo $requirement_action_args['label']; ?>">
+                    <div class="requirement-action requirement-action-<?php echo $requirement_action; ?>" title="<?php echo esc_attr( $requirement_action_args['label'] ); ?>">
                         <span class="dashicons <?php echo $requirement_action_args['icon']; ?>"></span>
                     </div>
 

@@ -238,11 +238,11 @@ function gamipress_wpforo_author_details( $member ) {
                 $rank_type = $rank_types[$rank_type_to_show];
                 $user_rank = gamipress_get_user_rank( $user_id, $rank_type_to_show ); ?>
 
-                <div class="gamipress-wpforo-rank gamipress-wpforo-<?php echo $rank_type_to_show; ?>">
+                <div class="gamipress-wpforo-rank gamipress-wpforo-<?php echo esc_attr( $rank_type_to_show ); ?>">
 
                     <?php // The rank type label
                     if( $rank_types_label ) : ?>
-                        <span class="gamipress-wpforo-rank-label gamipress-wpforo-<?php echo $rank_type_to_show; ?>-label">
+                        <span class="gamipress-wpforo-rank-label gamipress-wpforo-<?php echo esc_attr( $rank_type_to_show ); ?>-label">
                             <?php echo $rank_type['singular_name']; ?>:
                         </span>
                     <?php endif; ?>
@@ -253,13 +253,13 @@ function gamipress_wpforo_author_details( $member ) {
                         <?php // The rank link ?>
                         <?php if( $rank_types_link ) : ?>
 
-                            <a href="<?php echo get_permalink( $user_rank->ID ); ?>" title="<?php echo $user_rank->post_title; ?>" class="gamipress-wpforo-rank-thumbnail gamipress-wpforo-<?php echo $rank_type_to_show; ?>-thumbnail">
+                            <a href="<?php echo get_permalink( $user_rank->ID ); ?>" title="<?php echo esc_attr( $user_rank->post_title ); ?>" class="gamipress-wpforo-rank-thumbnail gamipress-wpforo-<?php echo esc_attr( $rank_type_to_show ); ?>-thumbnail">
                                 <?php echo gamipress_get_rank_post_thumbnail( $user_rank->ID, $rank_types_thumbnail_size ); ?>
                             </a>
 
                         <?php else : ?>
 
-                            <span title="<?php echo $user_rank->post_title; ?>" class="gamipress-wpforo-rank-thumbnail gamipress-wpforo-<?php echo $rank_type_to_show; ?>-thumbnail">
+                            <span title="<?php echo esc_attr( $user_rank->post_title ); ?>" class="gamipress-wpforo-rank-thumbnail gamipress-wpforo-<?php echo esc_attr( $rank_type_to_show ); ?>-thumbnail">
                                 <?php echo gamipress_get_rank_post_thumbnail( $user_rank->ID, $rank_types_thumbnail_size ); ?>
                             </span>
 
@@ -273,13 +273,13 @@ function gamipress_wpforo_author_details( $member ) {
                         <?php // The rank link ?>
                         <?php if( $rank_types_link ) : ?>
 
-                            <a href="<?php echo get_permalink( $user_rank->ID ); ?>" title="<?php echo $user_rank->post_title; ?>" class="gamipress-wpforo-rank-title gamipress-wpforo-<?php echo $rank_type_to_show; ?>-title">
+                            <a href="<?php echo get_permalink( $user_rank->ID ); ?>" title="<?php echo esc_attr( $user_rank->post_title ); ?>" class="gamipress-wpforo-rank-title gamipress-wpforo-<?php echo esc_attr( $rank_type_to_show ); ?>-title">
                                 <?php echo $user_rank->post_title; ?>
                             </a>
 
                         <?php else : ?>
 
-                            <span class="gamipress-wpforo-rank-title gamipress-wpforo-<?php echo $rank_type_to_show; ?>-title">
+                            <span class="gamipress-wpforo-rank-title gamipress-wpforo-<?php echo esc_attr( $rank_type_to_show ); ?>-title">
                                 <?php echo $user_rank->post_title; ?>
                             </span>
 

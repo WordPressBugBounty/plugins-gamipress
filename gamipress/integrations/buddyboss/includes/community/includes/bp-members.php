@@ -809,11 +809,11 @@ function gamipress_bp_user_ranks_display( $user_id, $display_options ) {
             $user_rank_is_lowest = gamipress_is_lowest_priority_rank( $user_rank->ID ); ?>
             
             <?php if ( ! $rank_types_hide || ! $user_rank_is_lowest ) : ?>
-            <div class="gamipress-buddypress-rank gamipress-buddypress-<?php echo $rank_type_to_show; ?>">
+            <div class="gamipress-buddypress-rank gamipress-buddypress-<?php echo esc_attr( $rank_type_to_show ); ?>">
             
                 <?php // The rank type label ?>
                 <?php if( $show_label ) : ?>
-                    <span class="activity gamipress-buddypress-rank-label gamipress-buddypress-<?php echo $rank_type_to_show; ?>-label">
+                    <span class="activity gamipress-buddypress-rank-label gamipress-buddypress-<?php echo esc_attr( $rank_type_to_show ); ?>-label">
                         <?php echo $rank_type['singular_name']; ?>:
                     </span>
                 <?php endif; ?>
@@ -826,11 +826,11 @@ function gamipress_bp_user_ranks_display( $user_id, $display_options ) {
 
                     <?php // The rank link ?>
                     <?php if( $show_link ) : ?>
-                        <a href="<?php echo get_permalink( $user_rank->ID ); ?>" title="<?php echo $user_rank->post_title; ?>" class="activity gamipress-buddypress-rank-thumbnail gamipress-buddypress-<?php echo $rank_type_to_show; ?>-thumbnail">
+                        <a href="<?php echo get_permalink( $user_rank->ID ); ?>" title="<?php echo esc_attr( $user_rank->post_title ); ?>" class="activity gamipress-buddypress-rank-thumbnail gamipress-buddypress-<?php echo esc_attr( $rank_type_to_show ); ?>-thumbnail">
                             <?php echo gamipress_get_rank_post_thumbnail( $user_rank->ID, $thumbnail_size ); ?>
                         </a>
                     <?php else : ?>
-                        <span title="<?php echo $user_rank->post_title; ?>" class="activity gamipress-buddypress-rank-thumbnail gamipress-buddypress-<?php echo $rank_type_to_show; ?>-thumbnail">
+                        <span title="<?php echo esc_attr( $user_rank->post_title ); ?>" class="activity gamipress-buddypress-rank-thumbnail gamipress-buddypress-<?php echo esc_attr( $rank_type_to_show ); ?>-thumbnail">
                                 <?php echo gamipress_get_rank_post_thumbnail( $user_rank->ID, $thumbnail_size ); ?>
                             </span>
                     <?php endif; ?>
@@ -844,11 +844,11 @@ function gamipress_bp_user_ranks_display( $user_id, $display_options ) {
 
                     <?php // The rank link ?>
                     <?php if( $show_link ) : ?>
-                        <a href="<?php echo get_permalink( $user_rank->ID ); ?>" title="<?php echo $user_rank->post_title; ?>" class="activity gamipress-buddypress-rank-title gamipress-buddypress-<?php echo $rank_type_to_show; ?>-title">
+                        <a href="<?php echo get_permalink( $user_rank->ID ); ?>" title="<?php echo esc_attr( $user_rank->post_title ); ?>" class="activity gamipress-buddypress-rank-title gamipress-buddypress-<?php echo esc_attr( $rank_type_to_show ); ?>-title">
                             <?php echo $user_rank->post_title; ?>
                         </a>
                     <?php else : ?>
-                        <span class="activity gamipress-buddypress-rank-title gamipress-buddypress-<?php echo $rank_type_to_show; ?>-title">
+                        <span class="activity gamipress-buddypress-rank-title gamipress-buddypress-<?php echo esc_attr( $rank_type_to_show ); ?>-title">
                             <?php echo $user_rank->post_title; ?>
                         </span>
                     <?php endif; ?>

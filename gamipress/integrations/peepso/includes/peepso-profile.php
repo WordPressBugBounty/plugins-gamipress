@@ -583,11 +583,11 @@ function gamipress_peepso_after_render_user_name( $user_id ) {
                     $rank_type = $rank_types[$rank_type_to_show];
                     $user_rank = gamipress_get_user_rank( $user_id, $rank_type_to_show ); ?>
 
-                    <div class="gamipress-peepso-rank gamipress-peepso-<?php echo $rank_type_to_show; ?>">
+                    <div class="gamipress-peepso-rank gamipress-peepso-<?php echo esc_attr( $rank_type_to_show ); ?>">
 
                         <?php // The rank type label ?>
                         <?php if( $rank_types_label ) : ?>
-                        <span class="gamipress-peepso-rank-label gamipress-peepso-<?php echo $rank_type_to_show; ?>-label">
+                        <span class="gamipress-peepso-rank-label gamipress-peepso-<?php echo esc_attr( $rank_type_to_show ); ?>-label">
                             <?php echo $rank_type['singular_name']; ?>:
                         </span>
                         <?php endif; ?>
@@ -598,13 +598,13 @@ function gamipress_peepso_after_render_user_name( $user_id ) {
                             <?php // The rank link ?>
                             <?php if( $rank_types_link ) : ?>
 
-                                <a href="<?php echo get_permalink( $user_rank->ID ); ?>" title="<?php echo $user_rank->post_title; ?>" class="gamipress-peepso-rank-thumbnail gamipress-peepso-<?php echo $rank_type_to_show; ?>-thumbnail">
+                                <a href="<?php echo get_permalink( $user_rank->ID ); ?>" title="<?php echo esc_attr( $user_rank->post_title ); ?>" class="gamipress-peepso-rank-thumbnail gamipress-peepso-<?php echo esc_attr( $rank_type_to_show ); ?>-thumbnail">
                                     <?php echo gamipress_get_rank_post_thumbnail( $user_rank->ID, $rank_types_thumbnail_size ); ?>
                                 </a>
 
                             <?php else : ?>
 
-                                <span title="<?php echo $user_rank->post_title; ?>" class="gamipress-peepso-rank-thumbnail gamipress-peepso-<?php echo $rank_type_to_show; ?>-thumbnail">
+                                <span title="<?php echo esc_attr( $user_rank->post_title ); ?>" class="gamipress-peepso-rank-thumbnail gamipress-peepso-<?php echo esc_attr( $rank_type_to_show ); ?>-thumbnail">
                                 <?php echo gamipress_get_rank_post_thumbnail( $user_rank->ID, $rank_types_thumbnail_size ); ?>
                             </span>
 
@@ -618,13 +618,13 @@ function gamipress_peepso_after_render_user_name( $user_id ) {
                             <?php // The rank link ?>
                             <?php if( $rank_types_link ) : ?>
 
-                                <a href="<?php echo get_permalink( $user_rank->ID ); ?>" title="<?php echo $user_rank->post_title; ?>" class="gamipress-peepso-rank-title gamipress-peepso-<?php echo $rank_type_to_show; ?>-title">
+                                <a href="<?php echo get_permalink( $user_rank->ID ); ?>" title="<?php echo esc_attr( $user_rank->post_title ); ?>" class="gamipress-peepso-rank-title gamipress-peepso-<?php echo esc_attr( $rank_type_to_show ); ?>-title">
                                     <?php echo $user_rank->post_title; ?>
                                 </a>
 
                             <?php else : ?>
 
-                                <span class="gamipress-peepso-rank-title gamipress-peepso-<?php echo $rank_type_to_show; ?>-title">
+                                <span class="gamipress-peepso-rank-title gamipress-peepso-<?php echo esc_attr( $rank_type_to_show ); ?>-title">
                                 <?php echo $user_rank->post_title; ?>
                             </span>
 

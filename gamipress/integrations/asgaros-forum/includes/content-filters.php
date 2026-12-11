@@ -231,11 +231,11 @@ function gamipress_asgaros_forum_author_details( $member ) {
                 $rank_type = $rank_types[$rank_type_to_show];
                 $user_rank = gamipress_get_user_rank( $user_id, $rank_type_to_show ); ?>
 
-                <div class="gamipress-asgaros-forum-rank gamipress-asgaros-forum-<?php echo $rank_type_to_show; ?>">
+                <div class="gamipress-asgaros-forum-rank gamipress-asgaros-forum-<?php echo esc_attr( $rank_type_to_show ); ?>">
 
                     <?php // The rank type label
                     if( $rank_types_label ) : ?>
-                        <span class="gamipress-asgaros-forum-rank-label gamipress-asgaros-forum-<?php echo $rank_type_to_show; ?>-label">
+                        <span class="gamipress-asgaros-forum-rank-label gamipress-asgaros-forum-<?php echo esc_attr( $rank_type_to_show ); ?>-label">
                             <?php echo $rank_type['singular_name']; ?>:
                         </span>
                     <?php endif; ?>
@@ -246,13 +246,13 @@ function gamipress_asgaros_forum_author_details( $member ) {
                         <?php // The rank link ?>
                         <?php if( $rank_types_link ) : ?>
 
-                            <a href="<?php echo get_permalink( $user_rank->ID ); ?>" title="<?php echo $user_rank->post_title; ?>" class="gamipress-asgaros-forum-rank-thumbnail gamipress-asgaros-forum-<?php echo $rank_type_to_show; ?>-thumbnail">
+                            <a href="<?php echo get_permalink( $user_rank->ID ); ?>" title="<?php echo esc_attr( $user_rank->post_title ); ?>" class="gamipress-asgaros-forum-rank-thumbnail gamipress-asgaros-forum-<?php echo esc_attr( $rank_type_to_show ); ?>-thumbnail">
                                 <?php echo gamipress_get_rank_post_thumbnail( $user_rank->ID, $rank_types_thumbnail_size ); ?>
                             </a>
 
                         <?php else : ?>
 
-                            <span title="<?php echo $user_rank->post_title; ?>" class="gamipress-asgaros-forum-rank-thumbnail gamipress-asgaros-forum-<?php echo $rank_type_to_show; ?>-thumbnail">
+                            <span title="<?php echo esc_attr( $user_rank->post_title ); ?>" class="gamipress-asgaros-forum-rank-thumbnail gamipress-asgaros-forum-<?php echo esc_attr( $rank_type_to_show ); ?>-thumbnail">
                                 <?php echo gamipress_get_rank_post_thumbnail( $user_rank->ID, $rank_types_thumbnail_size ); ?>
                             </span>
 
@@ -266,13 +266,13 @@ function gamipress_asgaros_forum_author_details( $member ) {
                         <?php // The rank link ?>
                         <?php if( $rank_types_link ) : ?>
 
-                            <a href="<?php echo get_permalink( $user_rank->ID ); ?>" title="<?php echo $user_rank->post_title; ?>" class="gamipress-asgaros-forum-rank-title gamipress-asgaros-forum-<?php echo $rank_type_to_show; ?>-title">
+                            <a href="<?php echo get_permalink( $user_rank->ID ); ?>" title="<?php echo esc_attr( $user_rank->post_title ); ?>" class="gamipress-asgaros-forum-rank-title gamipress-asgaros-forum-<?php echo esc_attr( $rank_type_to_show ); ?>-title">
                                 <?php echo $user_rank->post_title; ?>
                             </a>
 
                         <?php else : ?>
 
-                            <span class="gamipress-asgaros-forum-rank-title gamipress-asgaros-forum-<?php echo $rank_type_to_show; ?>-title">
+                            <span class="gamipress-asgaros-forum-rank-title gamipress-asgaros-forum-<?php echo esc_attr( $rank_type_to_show ); ?>-title">
                                 <?php echo $user_rank->post_title; ?>
                             </span>
 
