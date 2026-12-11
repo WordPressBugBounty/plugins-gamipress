@@ -206,13 +206,13 @@ function gamipress_bbp_author_details( $user_id ) {
                                 <?php // The achievement link ?>
                                 <?php if( $achievement_types_link ) : ?>
 
-                                    <a href="<?php echo get_permalink( $user_achievement->ID ); ?>" title="<?php echo get_the_title( $user_achievement->ID ); ?>" class="gamipress-bbpress-achievement-thumbnail gamipress-bbpress-<?php echo $achievement_type_to_show; ?>-thumbnail">
+                                    <a href="<?php echo get_permalink( $user_achievement->ID ); ?>" title="<?php echo esc_attr( get_the_title( $user_achievement->ID ) ); ?>" class="gamipress-bbpress-achievement-thumbnail gamipress-bbpress-<?php echo $achievement_type_to_show; ?>-thumbnail">
                                         <?php echo $achievement_thumbnail; ?>
                                     </a>
 
                                 <?php else : ?>
 
-                                    <span title="<?php echo get_the_title( $user_achievement->ID ); ?>" class="gamipress-bbpress-achievement-thumbnail gamipress-bbpress-<?php echo $achievement_type_to_show; ?>-thumbnail">
+                                    <span title="<?php echo esc_attr( get_the_title( $user_achievement->ID ) ); ?>" class="gamipress-bbpress-achievement-thumbnail gamipress-bbpress-<?php echo $achievement_type_to_show; ?>-thumbnail">
                                         <?php echo $achievement_thumbnail; ?>
                                     </span>
 
@@ -231,7 +231,7 @@ function gamipress_bbp_author_details( $user_id ) {
                                 <?php // The achievement link ?>
                                 <?php if( $achievement_types_link ) : ?>
 
-                                    <a href="<?php echo get_permalink( $user_achievement->ID ); ?>" title="<?php echo get_the_title( $user_achievement->ID ); ?>" class="gamipress-bbpress-achievement-title gamipress-bbpress-<?php echo $achievement_type_to_show; ?>-title">
+                                    <a href="<?php echo get_permalink( $user_achievement->ID ); ?>" title="<?php echo esc_attr( get_the_title( $user_achievement->ID ) ); ?>" class="gamipress-bbpress-achievement-title gamipress-bbpress-<?php echo $achievement_type_to_show; ?>-title">
                                         <?php echo $achievement_title; ?>
                                     </a>
 

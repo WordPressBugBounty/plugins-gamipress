@@ -100,6 +100,7 @@ class WP_REST_GamiPress_Posts_Controller extends WP_REST_Controller {
         // Sanitize and normalize post types.
         $post_types = array_filter( $post_types, 'is_scalar' );
         $post_types = array_map( 'sanitize_key', $post_types );
+        $post_types = array_filter( $post_types );
 
         return array_values( array_unique( $post_types ) );
 
@@ -125,42 +126,11 @@ class WP_REST_GamiPress_Posts_Controller extends WP_REST_Controller {
         $args['post__not_in']        = $request['exclude'];
         $args['posts_per_page']      = $request['per_page'];
         $args['name']                = $request['slug'];
-        $args['post_type']           = $request['type'];
+        $args['post_type']           = $this->get_requested_post_types( $request );
         $args['post_parent__in']     = $request['parent'];
         $args['post_parent__not_in'] = $request['parent_exclude'];
         $args['post_status']         = $request['status'];
         $args['s']                   = $request['search'];
-
-        $args['date_query'] = array();
-        // Set before into date query. Date query must be specified as an array
-        // of an array.
-        if (isset($request['before'])) {
-            $args['date_query'][0]['before'] = $request['before'];
-        }
-
-        // Set after into date query. Date query must be specified as an array
-        // of an array.
-        if (isset($request['after'])) {
-            $args['date_query'][0]['after'] = $request['after'];
-        }
-
-        if (is_array($request['filter'])) {
-            $args = array_merge($args, $request['filter']);
-            unset($args['filter']);
-        }
-
-        if( $args['post_type'] === null ) {
-            $args['post_type'] = array_merge(
-                gamipress_get_points_types_slugs(),
-                gamipress_get_achievement_types_slugs(),
-                gamipress_get_rank_types_slugs(),
-            );
-        }
-
-        // Ensure array of post_types
-        if ( ! is_array( $args['post_type'] ) ) {
-            $args['post_type'] = explode( ',', $args['post_type'] );
-        }
 
         /**
          * Filter the query arguments for a request.
@@ -177,6 +147,21 @@ class WP_REST_GamiPress_Posts_Controller extends WP_REST_Controller {
          */
         $args       = apply_filters("rest_gamipress_posts_query", $args, $request);
         $query_args = $this->prepare_items_query($args, $request);
+
+        // Build date_query strictly server-side from validated before/after parameters.
+        $date_query = array();
+
+        if ( isset( $request['before'] ) && is_string( $request['before'] ) ) {
+            $date_query['before'] = $request['before'];
+        }
+
+        if ( isset( $request['after'] ) && is_string( $request['after'] ) ) {
+            $date_query['after'] = $request['after'];
+        }
+
+        if ( ! empty( $date_query ) ) {
+            $query_args['date_query'] = array( $date_query );
+        }
 
         // Get taxonomies for each of the requested post_types
         $taxonomies = wp_list_filter(get_object_taxonomies($query_args['post_type'], 'objects'), array('show_in_rest' => true));
@@ -235,11 +220,7 @@ class WP_REST_GamiPress_Posts_Controller extends WP_REST_Controller {
 
         // Construct base url for pagination links
         $request_params = $request->get_query_params();
-        if (!empty($request_params['filter'])) {
-            // Normalize the pagination params.
-            unset($request_params['filter']['posts_per_page']);
-            unset($request_params['filter']['paged']);
-        }
+        unset( $request_params['filter'] );
         $base = add_query_arg($request_params, rest_url(sprintf('/%s/%s', $this->namespace, $this->rest_base)));
 
         // Create link for previous page, if needed
@@ -274,7 +255,8 @@ class WP_REST_GamiPress_Posts_Controller extends WP_REST_Controller {
      */
     protected function prepare_items_query($prepared_args = array(), $request = null) {
 
-        $valid_vars = array_flip($this->get_allowed_query_vars($request['type']));
+        $post_types = ( $request instanceof WP_REST_Request ) ? $this->get_requested_post_types( $request ) : array();
+        $valid_vars = array_flip( $this->get_allowed_query_vars( $post_types ) );
         $query_args = array();
 
         foreach ($valid_vars as $var => $index) {
@@ -293,11 +275,11 @@ class WP_REST_GamiPress_Posts_Controller extends WP_REST_Controller {
         }
 
         // Only allow sticky psts if 'post' is one of the requested post types.
-        if ( in_array('post', $query_args['post_type'] ) || !isset( $query_args['ignore_sticky_posts'] ) ) {
+        if ( ( isset( $query_args['post_type'] ) && in_array( 'post', (array) $query_args['post_type'], true ) ) || ! isset( $query_args['ignore_sticky_posts'] ) ) {
             $query_args['ignore_sticky_posts'] = true;
         }
 
-        if ('include' === $query_args['orderby']) {
+        if ( isset( $query_args['orderby'] ) && 'include' === $query_args['orderby'] ) {
             $query_args['orderby'] = 'post__in';
         }
 
@@ -313,8 +295,6 @@ class WP_REST_GamiPress_Posts_Controller extends WP_REST_Controller {
     protected function get_allowed_query_vars($post_types) {
 
         global $wp;
-
-        $editPosts = true;
 
         /**
          * Filter the publicly allowed query vars.
@@ -342,15 +322,17 @@ class WP_REST_GamiPress_Posts_Controller extends WP_REST_Controller {
          *
          * @var boolean
          */
-        $edit_posts = true;
+        $edit_posts = ! empty( $post_types ) && is_array( $post_types );
 
-        foreach ($post_types as $post_type) {
+        if ( $edit_posts ) {
+            foreach ( $post_types as $post_type ) {
 
-            $post_type_obj = get_post_type_object($post_type);
+                $post_type_obj = get_post_type_object( $post_type );
 
-            if ( ! current_user_can( $post_type_obj->cap->edit_posts ) ) {
-                $edit_posts = false;
-                break;
+                if ( ! $post_type_obj || empty( $post_type_obj->cap->edit_posts ) || ! current_user_can( $post_type_obj->cap->edit_posts ) ) {
+                    $edit_posts = false;
+                    break;
+                }
             }
         }
 
@@ -372,7 +354,6 @@ class WP_REST_GamiPress_Posts_Controller extends WP_REST_Controller {
             'post_parent__in',
             'post_parent__not_in',
             'posts_per_page',
-            'date_query',
         );
 
         $valid_vars = array_merge( $valid_vars, $rest_valid );
@@ -509,9 +490,6 @@ class WP_REST_GamiPress_Posts_Controller extends WP_REST_Controller {
             'type'              => 'string',
             'validate_callback' => array($this, 'validate_user_can_query_private_statuses'),
         );
-        $params['filter'] = array(
-            'description' => __('Use WP Query arguments to modify the response; private query vars require appropriate authorization.'),
-        );
 
         $taxonomies = wp_list_filter(get_object_taxonomies(get_post_types(array(), 'names'), 'objects'), array('show_in_rest' => true));
         foreach ($taxonomies as $taxonomy) {
@@ -541,14 +519,22 @@ class WP_REST_GamiPress_Posts_Controller extends WP_REST_Controller {
             return true;
         }
 
-        foreach ( $request["type"] as $post_type ) {
+        $post_types = $this->get_requested_post_types( $request );
+
+        if ( empty( $post_types ) ) {
+            return new WP_Error('rest_forbidden_status', __('Status is forbidden'), array(
+                'status' => rest_authorization_required_code(),
+            ));
+        }
+
+        foreach ( $post_types as $post_type ) {
 
             $post_type_obj = get_post_type_object( $post_type );
 
-            if ( ! current_user_can( $post_type_obj->cap->edit_posts ) ) {
+            if ( ! $post_type_obj || empty( $post_type_obj->cap->edit_posts ) || ! current_user_can( $post_type_obj->cap->edit_posts ) ) {
                 return new WP_Error('rest_forbidden_status', __('Status is forbidden'), array(
                     'status'    => rest_authorization_required_code(),
-                    'post_type' => $post_type_obj->name,
+                    'post_type' => $post_type_obj ? $post_type_obj->name : $post_type,
                 ));
             }
         }

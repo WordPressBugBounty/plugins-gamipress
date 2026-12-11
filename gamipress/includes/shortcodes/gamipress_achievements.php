@@ -282,6 +282,7 @@ function gamipress_achievements_shortcode( $atts = array(), $content = '' ) {
 	// Single type check to use dynamic template
 	$is_single_type = false;
 	$types = explode( ',', $atts['type'] );
+	$achievement_types_slugs = gamipress_get_achievement_types_slugs();
 
 	if ( $atts['type'] !== 'all' && count( $types ) === 1 ) {
 		$is_single_type = true;
@@ -294,22 +295,28 @@ function gamipress_achievements_shortcode( $atts = array(), $content = '' ) {
     if( $is_single_type ) {
 
         // Check if achievement type is valid
-        if ( ! in_array( $atts['type'], gamipress_get_achievement_types_slugs() ) )
+        if ( ! in_array( $atts['type'], $achievement_types_slugs, true ) )
             return gamipress_shortcode_error( __( 'The type provided isn\'t a valid registered achievement type.', 'gamipress' ), $shortcode );
 
     } else if( $atts['type'] !== 'all' ) {
 
-        // Let's check if all types provided are wrong
-        $all_types_wrong = true;
+        // Filter out invalid achievement types
+        $valid_types = array();
 
         foreach( $types as $type ) {
-            if ( in_array( $type, gamipress_get_achievement_types_slugs() ) )
-                $all_types_wrong = false;
+            $type = trim( $type );
+
+            if ( in_array( $type, $achievement_types_slugs, true ) && ! in_array( $type, $valid_types, true ) ) {
+                $valid_types[] = $type;
+            }
         }
 
-        // just notify error if all types are wrong
-        if( $all_types_wrong )
+        // Just notify error if all types are wrong
+        if( empty( $valid_types ) )
             return gamipress_shortcode_error( __( 'All types provided aren\'t valid registered achievement types.', 'gamipress' ), $shortcode );
+
+        $types = $valid_types;
+        $atts['type'] = implode( ',', $types );
 
     }
 

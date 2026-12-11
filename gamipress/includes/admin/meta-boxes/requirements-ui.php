@@ -229,7 +229,7 @@ function gamipress_requirement_ui_html( $requirement_id = 0, $post_id = 0 ) {
         <div class="requirement-header">
 
             <div class="requirement-header-title">
-                <strong><?php echo get_the_title( $requirement_id ); ?></strong>
+                <strong><?php echo wp_kses_post( get_the_title( $requirement_id ) ); ?></strong>
             </div>
 
             <div class="requirement-actions">

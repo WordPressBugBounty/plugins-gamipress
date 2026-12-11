@@ -65,7 +65,7 @@ $classes = apply_filters( 'gamipress_achievement_classes', $classes, get_the_ID(
 
             <?php // Link to the achievement page
             if( $a['link'] === 'yes' ) : ?>
-                <a href="<?php the_permalink(); ?>" title="<?php the_title(); ?>"><?php echo gamipress_get_achievement_post_thumbnail( get_the_ID(), $thumbnail_size ); ?></a>
+                <a href="<?php the_permalink(); ?>" title="<?php echo esc_attr( get_the_title() ); ?>"><?php echo gamipress_get_achievement_post_thumbnail( get_the_ID(), $thumbnail_size ); ?></a>
             <?php else : ?>
                 <?php echo gamipress_get_achievement_post_thumbnail( get_the_ID(), $thumbnail_size ); ?>
             <?php endif; ?>
@@ -97,9 +97,9 @@ $classes = apply_filters( 'gamipress_achievement_classes', $classes, get_the_ID(
 
                 <?php // Link to the achievement page
                 if( $a['link'] === 'yes' ) : ?>
-                    <a href="<?php the_permalink(); ?>" title="<?php the_title(); ?>"><?php the_title(); ?></a>
+                    <a href="<?php the_permalink(); ?>" title="<?php echo esc_attr( get_the_title() ); ?>"><?php echo esc_html( get_the_title() ); ?></a>
                 <?php else : ?>
-                    <?php the_title(); ?>
+                    <?php echo esc_html( get_the_title() ); ?>
                 <?php endif; ?>
 
             </<?php echo $a['title_size']; ?>>

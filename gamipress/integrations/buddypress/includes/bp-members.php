@@ -692,11 +692,11 @@ function gamipress_bp_user_achievements_display( $user_id, $display_options ) {
 
                                 <?php // The achievement link ?>
                                 <?php if( $show_link ) : ?>
-                                    <a href="<?php echo get_permalink( $user_achievement->ID ); ?>" title="<?php echo get_the_title( $user_achievement->ID ); ?>" class="activity gamipress-buddypress-achievement-thumbnail gamipress-buddypress-<?php echo $achievement_type_to_show; ?>-thumbnail">
+                                    <a href="<?php echo get_permalink( $user_achievement->ID ); ?>" title="<?php echo esc_attr( get_the_title( $user_achievement->ID ) ); ?>" class="activity gamipress-buddypress-achievement-thumbnail gamipress-buddypress-<?php echo $achievement_type_to_show; ?>-thumbnail">
                                         <?php echo $achievement_thumbnail; ?>
                                     </a>
                                 <?php else : ?>
-                                    <span title="<?php echo get_the_title( $user_achievement->ID ); ?>" class="activity gamipress-buddypress-achievement-thumbnail gamipress-buddypress-<?php echo $achievement_type_to_show; ?>-thumbnail">
+                                    <span title="<?php echo esc_attr( get_the_title( $user_achievement->ID ) ); ?>" class="activity gamipress-buddypress-achievement-thumbnail gamipress-buddypress-<?php echo $achievement_type_to_show; ?>-thumbnail">
                                         <?php echo $achievement_thumbnail; ?>
                                     </span>
                                 <?php endif; ?>
@@ -713,12 +713,12 @@ function gamipress_bp_user_achievements_display( $user_id, $display_options ) {
 
                                 <?php // The achievement link ?>
                                 <?php if( $show_link ) : ?>
-                                    <a href="<?php echo get_permalink( $user_achievement->ID ); ?>" title="<?php echo get_the_title( $user_achievement->ID ); ?>" class="gamipress-buddypress-achievement-title gamipress-buddypress-<?php echo $achievement_type_to_show; ?>-title">
-                                        <?php echo get_the_title( $user_achievement->ID ); ?>
+                                    <a href="<?php echo get_permalink( $user_achievement->ID ); ?>" title="<?php echo esc_attr( get_the_title( $user_achievement->ID ) ); ?>" class="gamipress-buddypress-achievement-title gamipress-buddypress-<?php echo $achievement_type_to_show; ?>-title">
+                                        <?php echo esc_html( get_the_title( $user_achievement->ID ) ); ?>
                                     </a>
                                 <?php else : ?>
                                     <span class="activity gamipress-buddypress-achievement-title gamipress-buddypress-<?php echo $achievement_type_to_show; ?>-title">
-                                        <?php echo get_the_title( $user_achievement->ID ); ?>
+                                        <?php echo esc_html( get_the_title( $user_achievement->ID ) ); ?>
                                     </span>
                                 <?php endif; ?>
 

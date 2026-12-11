@@ -417,13 +417,13 @@ function gamipress_ultimate_member_after_header_meta( $user_id, $args ) {
                                 <?php // The achievement link ?>
                                 <?php if( $achievement_types_link ) : ?>
 
-                                    <a href="<?php echo get_permalink( $user_achievement->ID ); ?>" title="<?php echo get_the_title( $user_achievement->ID ); ?>" class="gamipress-ultimate-member-achievement-thumbnail gamipress-ultimate-member-<?php echo $achievement_type_to_show; ?>-thumbnail">
+                                    <a href="<?php echo get_permalink( $user_achievement->ID ); ?>" title="<?php echo esc_attr( get_the_title( $user_achievement->ID ) ); ?>" class="gamipress-ultimate-member-achievement-thumbnail gamipress-ultimate-member-<?php echo $achievement_type_to_show; ?>-thumbnail">
                                         <?php echo gamipress_get_achievement_post_thumbnail( $user_achievement->ID, $achievement_types_thumbnail_size ); ?>
                                     </a>
 
                                 <?php else : ?>
 
-                                    <span title="<?php echo get_the_title( $user_achievement->ID ); ?>" class="gamipress-ultimate-member-achievement-thumbnail gamipress-ultimate-member-<?php echo $achievement_type_to_show; ?>-thumbnail">
+                                    <span title="<?php echo esc_attr( get_the_title( $user_achievement->ID ) ); ?>" class="gamipress-ultimate-member-achievement-thumbnail gamipress-ultimate-member-<?php echo $achievement_type_to_show; ?>-thumbnail">
                                         <?php echo gamipress_get_achievement_post_thumbnail( $user_achievement->ID, $achievement_types_thumbnail_size ); ?>
                                     </span>
 
@@ -437,14 +437,14 @@ function gamipress_ultimate_member_after_header_meta( $user_id, $args ) {
                                 <?php // The achievement link ?>
                                 <?php if( $achievement_types_link ) : ?>
 
-                                    <a href="<?php echo get_permalink( $user_achievement->ID ); ?>" title="<?php echo get_the_title( $user_achievement->ID ); ?>" class="gamipress-ultimate-member-achievement-title gamipress-ultimate-member-<?php echo $achievement_type_to_show; ?>-title">
-                                        <?php echo get_the_title( $user_achievement->ID ); ?>
+                                    <a href="<?php echo get_permalink( $user_achievement->ID ); ?>" title="<?php echo esc_attr( get_the_title( $user_achievement->ID ) ); ?>" class="gamipress-ultimate-member-achievement-title gamipress-ultimate-member-<?php echo $achievement_type_to_show; ?>-title">
+                                        <?php echo esc_html( get_the_title( $user_achievement->ID ) ); ?>
                                     </a>
 
                                 <?php else : ?>
 
                                     <span class="gamipress-ultimate-member-achievement-title gamipress-ultimate-member-<?php echo $achievement_type_to_show; ?>-title">
-                                        <?php echo get_the_title( $user_achievement->ID ); ?>
+                                        <?php echo esc_html( get_the_title( $user_achievement->ID ) ); ?>
                                     </span>
 
                                 <?php endif; ?>

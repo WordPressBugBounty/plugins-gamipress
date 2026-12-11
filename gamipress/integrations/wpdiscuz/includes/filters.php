@@ -176,13 +176,13 @@ function gamipress_wpdiscuz_author_details( $user_id ) {
                             <?php // The achievement link ?>
                             <?php if( $achievement_types_link ) : ?>
 
-                                <a href="<?php echo get_permalink( $user_achievement->ID ); ?>" title="<?php echo get_the_title( $user_achievement->ID ); ?>" class="gamipress-wpdiscuz-achievement-thumbnail gamipress-wpdiscuz-<?php echo $achievement_type_to_show; ?>-thumbnail">
+                                <a href="<?php echo get_permalink( $user_achievement->ID ); ?>" title="<?php echo esc_attr( get_the_title( $user_achievement->ID ) ); ?>" class="gamipress-wpdiscuz-achievement-thumbnail gamipress-wpdiscuz-<?php echo $achievement_type_to_show; ?>-thumbnail">
                                     <?php echo gamipress_get_achievement_post_thumbnail( $user_achievement->ID, $achievement_types_thumbnail_size ); ?>
                                 </a>
 
                             <?php else : ?>
 
-                                <span title="<?php echo get_the_title( $user_achievement->ID ); ?>" class="gamipress-wpdiscuz-achievement-thumbnail gamipress-wpdiscuz-<?php echo $achievement_type_to_show; ?>-thumbnail">
+                                <span title="<?php echo esc_attr( get_the_title( $user_achievement->ID ) ); ?>" class="gamipress-wpdiscuz-achievement-thumbnail gamipress-wpdiscuz-<?php echo $achievement_type_to_show; ?>-thumbnail">
                                     <?php echo gamipress_get_achievement_post_thumbnail( $user_achievement->ID, $achievement_types_thumbnail_size ); ?>
                                 </span>
 
@@ -196,14 +196,14 @@ function gamipress_wpdiscuz_author_details( $user_id ) {
                             <?php // The achievement link ?>
                             <?php if( $achievement_types_link ) : ?>
 
-                                <a href="<?php echo get_permalink( $user_achievement->ID ); ?>" title="<?php echo get_the_title( $user_achievement->ID ); ?>" class="gamipress-wpdiscuz-achievement-title gamipress-wpdiscuz-<?php echo $achievement_type_to_show; ?>-title">
-                                    <?php echo get_the_title( $user_achievement->ID ); ?>
+                                <a href="<?php echo get_permalink( $user_achievement->ID ); ?>" title="<?php echo esc_attr( get_the_title( $user_achievement->ID ) ); ?>" class="gamipress-wpdiscuz-achievement-title gamipress-wpdiscuz-<?php echo $achievement_type_to_show; ?>-title">
+                                    <?php echo esc_html( get_the_title( $user_achievement->ID ) ); ?>
                                 </a>
 
                             <?php else : ?>
 
                                 <span class="gamipress-wpdiscuz-achievement-title gamipress-wpdiscuz-<?php echo $achievement_type_to_show; ?>-title">
-                                    <?php echo get_the_title( $user_achievement->ID ); ?>
+                                    <?php echo esc_html( get_the_title( $user_achievement->ID ) ); ?>
                                 </span>
 
                             <?php endif; ?>

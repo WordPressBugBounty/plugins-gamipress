@@ -31,10 +31,10 @@ if( $thumbnail_size === 0 ) {
         
         <?php // Link to the rank page
         if( $a['link'] === 'yes' ) : ?>
-            <a href="<?php the_permalink(); ?>" title="<?php the_title(); ?>" class="gamipress-inline-rank-link"><?php the_title(); ?></a>
+            <a href="<?php the_permalink(); ?>" title="<?php echo esc_attr( get_the_title() ); ?>" class="gamipress-inline-rank-link"><?php echo esc_html( get_the_title() ); ?></a>
         <?php else : ?>
            <?php // Rank title ?>
-        <span class="gamipress-inline-rank-title"><?php the_title(); ?></span>
+        <span class="gamipress-inline-rank-title"><?php echo esc_html( get_the_title() ); ?></span>
         <?php endif; ?>       
 
     <?php endif; ?>
