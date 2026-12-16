@@ -3,7 +3,7 @@ Contributors: gamipress, rubengc, eneribs, dioni00, tinocalvo, pacogon, flaberna
 Tags: gamification, points, achievements, ranks, badges
 Requires at least: 4.4
 Tested up to: 7.2
-Stable tag: 8.2.6
+Stable tag: 8.2.7
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -398,6 +398,11 @@ Absolutely! GamiPress can import data from MyCred, WPAchievements, BadgeOS and L
 We are open to new requests, so feel free to [contact us](https://gamipress.com/contact-us/) in case your plugin is not listed!
 
 == Changelog ==
+
+= 8.2.7 =
+
+* **Improvements**
+* Improved content display sanitization on integrations.
 
 = 8.2.6 =
 

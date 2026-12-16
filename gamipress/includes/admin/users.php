@@ -231,7 +231,7 @@ function gamipress_profile_user_rank( $user = null ) {
 
                                         <div class="profile-rank-thumbnail"><?php echo gamipress_get_rank_post_thumbnail( $user_rank->ID, array( 32, 32 ) ); ?></div>
 
-                                        <span class="profile-rank-title"><?php echo $user_rank->post_title; ?></span>
+                                        <span class="profile-rank-title"><?php echo esc_html( $user_rank->post_title ); ?></span>
 
                                     <?php endif; ?>
 

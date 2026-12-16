@@ -839,11 +839,11 @@ function gamipress_bp_user_ranks_display( $user_id, $display_options ) {
                     <?php // The rank link ?>
                     <?php if( $show_link ) : ?>
                         <a href="<?php echo get_permalink( $user_rank->ID ); ?>" title="<?php echo esc_attr( $user_rank->post_title ); ?>" class="activity gamipress-buddypress-rank-title gamipress-buddypress-<?php echo esc_attr( $rank_type_to_show ); ?>-title">
-                            <?php echo $user_rank->post_title; ?>
+                            <?php echo esc_html( $user_rank->post_title ); ?>
                         </a>
                     <?php else : ?>
                         <span class="activity gamipress-buddypress-rank-title gamipress-buddypress-<?php echo esc_attr( $rank_type_to_show ); ?>-title">
-                            <?php echo $user_rank->post_title; ?>
+                            <?php echo esc_html( $user_rank->post_title ); ?>
                         </span>
                     <?php endif; ?>
 

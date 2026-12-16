@@ -267,13 +267,13 @@ function gamipress_asgaros_forum_author_details( $member ) {
                         <?php if( $rank_types_link ) : ?>
 
                             <a href="<?php echo get_permalink( $user_rank->ID ); ?>" title="<?php echo esc_attr( $user_rank->post_title ); ?>" class="gamipress-asgaros-forum-rank-title gamipress-asgaros-forum-<?php echo esc_attr( $rank_type_to_show ); ?>-title">
-                                <?php echo $user_rank->post_title; ?>
+                                <?php echo esc_html( $user_rank->post_title ); ?>
                             </a>
 
                         <?php else : ?>
 
                             <span class="gamipress-asgaros-forum-rank-title gamipress-asgaros-forum-<?php echo esc_attr( $rank_type_to_show ); ?>-title">
-                                <?php echo $user_rank->post_title; ?>
+                                <?php echo esc_html( $user_rank->post_title ); ?>
                             </span>
 
                         <?php endif; ?>
