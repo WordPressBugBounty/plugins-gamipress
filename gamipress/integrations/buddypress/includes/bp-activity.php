@@ -497,3 +497,332 @@ function gamipress_bp_activity_get_post_excerpt( $post_id ) {
     return wpautop( do_blocks( apply_filters( 'get_the_excerpt', $excerpt, get_post( $post_id ) ) ) );
 
 }
+
+/**
+ * Resolve the translated post ID for the current language (WPML compatible)
+ *
+ * @since 8.2.8
+ *
+ * @param int    $post_id
+ * @param string $post_type
+ *
+ * @return int
+ */
+function gamipress_bp_activity_get_translated_post_id( $post_id, $post_type = '' ) {
+
+    $post_id = absint( $post_id );
+
+    if ( $post_id === 0 ) return 0;
+
+    if ( empty( $post_type ) )
+        $post_type = get_post_type( $post_id );
+
+    if ( empty( $post_type ) ) return $post_id;
+
+    $translated_id = apply_filters( 'wpml_object_id', $post_id, $post_type, true );
+
+    return ! empty( $translated_id ) ? absint( $translated_id ) : $post_id;
+
+}
+
+/**
+ * Build dynamic BuddyPress activity action and content in the current language
+ *
+ * @since 8.2.8
+ *
+ * @param object $activity
+ *
+ * @return array|false Array with 'action' and 'content' keys, or false to keep stored text
+ */
+function gamipress_bp_activity_get_dynamic_details( $activity ) {
+
+    static $cache = array();
+
+    if ( ! is_object( $activity )
+        || ! isset( $activity->component ) || $activity->component !== 'gamipress'
+        || ! isset( $activity->type ) || $activity->type !== 'activity_update'
+        || empty( $activity->item_id ) ) {
+        return false;
+    }
+
+    $activity_id      = isset( $activity->id ) ? absint( $activity->id ) : 0;
+    $original_post_id = absint( $activity->item_id );
+    $user_id          = isset( $activity->user_id ) ? absint( $activity->user_id ) : 0;
+    $locale           = function_exists( 'determine_locale' ) ? determine_locale() : get_locale();
+    $current_lang     = (string) apply_filters( 'wpml_current_language', $locale );
+    $cache_key        = $activity_id . ':' . $original_post_id . ':' . $user_id . ':' . $current_lang;
+
+    if ( array_key_exists( $cache_key, $cache ) )
+        return $cache[ $cache_key ];
+
+    // On network wide active installs, switch to main site for GamiPress posts and thumbnails
+    $blog_id = gamipress_switch_to_main_site_if_network_wide_active();
+
+    $post = gamipress_get_post( $original_post_id );
+
+    if ( ! $post || empty( $post->post_type ) ) {
+        if ( $blog_id !== get_current_blog_id() && is_multisite() )
+            restore_current_blog();
+
+        $cache[ $cache_key ] = false;
+        return false;
+    }
+
+    $post_id = gamipress_bp_activity_get_translated_post_id( $original_post_id, $post->post_type );
+
+    if ( $post_id !== $original_post_id ) {
+        $translated_post = gamipress_get_post( $post_id );
+
+        if ( $translated_post && ! empty( $translated_post->post_type ) ) {
+            $post = $translated_post;
+        } else {
+            $post_id = $original_post_id;
+        }
+    }
+
+    $post_type = $post->post_type;
+    $details   = false;
+
+    if ( in_array( $post_type, array( 'points-award', 'points-deduct' ), true ) ) {
+
+        $points_type = gamipress_get_points_award_points_type( $original_post_id );
+
+        if ( ! $points_type && $post_id !== $original_post_id ) {
+            $points_type = gamipress_get_points_award_points_type( $post_id );
+        }
+
+        if ( $points_type ) {
+            $translated_points_type_id = gamipress_bp_activity_get_translated_post_id( $points_type->ID, 'points-type' );
+
+            if ( $translated_points_type_id !== absint( $points_type->ID ) ) {
+                $translated_points_type = gamipress_get_post( $translated_points_type_id );
+
+                if ( $translated_points_type ) {
+                    $points_type = $translated_points_type;
+                }
+            }
+
+            $points = absint( gamipress_get_post_meta( $original_post_id, '_gamipress_points' ) );
+
+            if ( $points === 0 && $post_id !== $original_post_id ) {
+                $points = absint( gamipress_get_post_meta( $post_id, '_gamipress_points' ) );
+            }
+
+            $formatted_points = gamipress_format_points( $points, $points_type->post_name );
+            $action_pattern   = ( $post_type === 'points-deduct' ) ? __( '%1$s lost %2$s', 'gamipress' ) : __( '%1$s earned %2$s', 'gamipress' );
+
+            $content  = '<div id="gamipress-' . esc_attr( $post_type ) . '-' . absint( $post_id ) . '" class="gamipress-' . esc_attr( $post_type ) . ' user-has-earned">';
+            $content .= '<div class="gamipress-points-type-image">' . gamipress_get_points_type_thumbnail( $points_type->post_name ) . '</div>';
+            $content .= '<div class="gamipress-points-type-description">' . esc_html( get_the_title( $post_id ) ) . '</div>';
+            $content .= '</div>';
+
+            $details = array(
+                'action'  => sprintf( $action_pattern, bp_core_get_userlink( $user_id ), $formatted_points ),
+                'content' => $content,
+            );
+        }
+
+    } else if ( in_array( $post_type, gamipress_get_achievement_types_slugs(), true ) ) {
+
+        $achievement_types = gamipress_get_achievement_types();
+
+        if ( isset( $achievement_types[ $post_type ] ) ) {
+            $singular_name = strtolower( $achievement_types[ $post_type ]['singular_name'] );
+            $permalink     = get_permalink( $post_id );
+            $title         = get_the_title( $post_id );
+
+            $content  = '<div id="gamipress-achievement-' . absint( $post_id ) . '" class="gamipress-achievement user-has-earned">';
+            $content .= '<div class="gamipress-achievement-image"><a href="' . esc_url( $permalink ) . '">' . gamipress_get_achievement_post_thumbnail( $post_id ) . '</a></div>';
+            $content .= '<div class="gamipress-achievement-description">' . gamipress_bp_activity_get_post_excerpt( $post_id ) . '</div>';
+            $content .= '</div>';
+
+            $details = array(
+                'action'  => sprintf( __( '%1$s earned the %2$s %3$s', 'gamipress' ), bp_core_get_userlink( $user_id ), esc_html( $singular_name ), '<a href="' . esc_url( $permalink ) . '">' . esc_html( $title ) . '</a>' ),
+                'content' => $content,
+            );
+        }
+
+    } else if ( $post_type === 'step' ) {
+
+        $achievement = gamipress_get_step_achievement( $original_post_id );
+
+        if ( ! $achievement && $post_id !== $original_post_id ) {
+            $achievement = gamipress_get_step_achievement( $post_id );
+        }
+
+        if ( $achievement ) {
+            $translated_achievement_id = gamipress_bp_activity_get_translated_post_id( $achievement->ID, $achievement->post_type );
+
+            if ( $translated_achievement_id !== absint( $achievement->ID ) ) {
+                $translated_achievement = gamipress_get_post( $translated_achievement_id );
+
+                if ( $translated_achievement ) {
+                    $achievement = $translated_achievement;
+                }
+            }
+
+            $achievement_types = gamipress_get_achievement_types();
+
+            if ( isset( $achievement_types[ $achievement->post_type ] ) ) {
+                $singular_name         = strtolower( $achievement_types[ $achievement->post_type ]['singular_name'] );
+                $achievement_permalink = get_permalink( $achievement->ID );
+                $achievement_title     = get_the_title( $achievement->ID );
+                $step_title            = get_the_title( $post_id );
+
+                $content  = '<div id="gamipress-achievement-' . absint( $achievement->ID ) . '" class="gamipress-achievement user-has-earned">';
+                $content .= '<div class="gamipress-achievement-image"><a href="' . esc_url( $achievement_permalink ) . '">' . gamipress_get_achievement_post_thumbnail( $achievement->ID ) . '</a></div>';
+                $content .= '<div class="gamipress-achievement-description">' . gamipress_bp_activity_get_post_excerpt( $achievement->ID ) . '</div>';
+                $content .= '</div>';
+
+                $details = array(
+                    'action'  => sprintf( __( '%1$s completed the step "%2$s" of the %3$s %4$s', 'gamipress' ), bp_core_get_userlink( $user_id ), esc_html( $step_title ), esc_html( $singular_name ), '<a href="' . esc_url( $achievement_permalink ) . '">' . esc_html( $achievement_title ) . '</a>' ),
+                    'content' => $content,
+                );
+            }
+        }
+
+    } else if ( in_array( $post_type, gamipress_get_rank_types_slugs(), true ) ) {
+
+        $rank_types = gamipress_get_rank_types();
+
+        if ( isset( $rank_types[ $post_type ] ) ) {
+            $singular_name = strtolower( $rank_types[ $post_type ]['singular_name'] );
+            $permalink     = get_permalink( $post_id );
+            $title         = get_the_title( $post_id );
+
+            $content  = '<div id="gamipress-rank-' . absint( $post_id ) . '" class="gamipress-rank user-has-earned">';
+            $content .= '<div class="gamipress-rank-image"><a href="' . esc_url( $permalink ) . '">' . gamipress_get_rank_post_thumbnail( $post_id ) . '</a></div>';
+            $content .= '<div class="gamipress-rank-description">' . gamipress_bp_activity_get_post_excerpt( $post_id ) . '</div>';
+            $content .= '</div>';
+
+            $details = array(
+                'action'  => sprintf( __( '%1$s reached the %2$s %3$s', 'gamipress' ), bp_core_get_userlink( $user_id ), esc_html( $singular_name ), '<a href="' . esc_url( $permalink ) . '">' . esc_html( $title ) . '</a>' ),
+                'content' => $content,
+            );
+        }
+
+    } else if ( $post_type === 'rank-requirement' ) {
+
+        $rank = gamipress_get_rank_requirement_rank( $original_post_id );
+
+        if ( ! $rank && $post_id !== $original_post_id ) {
+            $rank = gamipress_get_rank_requirement_rank( $post_id );
+        }
+
+        if ( $rank ) {
+            $translated_rank_id = gamipress_bp_activity_get_translated_post_id( $rank->ID, $rank->post_type );
+
+            if ( $translated_rank_id !== absint( $rank->ID ) ) {
+                $translated_rank = gamipress_get_post( $translated_rank_id );
+
+                if ( $translated_rank ) {
+                    $rank = $translated_rank;
+                }
+            }
+
+            $rank_types = gamipress_get_rank_types();
+
+            if ( isset( $rank_types[ $rank->post_type ] ) ) {
+                $singular_name     = strtolower( $rank_types[ $rank->post_type ]['singular_name'] );
+                $rank_permalink    = get_permalink( $rank->ID );
+                $rank_title        = get_the_title( $rank->ID );
+                $requirement_title = get_the_title( $post_id );
+
+                $content  = '<div id="gamipress-rank-' . absint( $rank->ID ) . '" class="gamipress-rank user-has-earned">';
+                $content .= '<div class="gamipress-rank-image"><a href="' . esc_url( $rank_permalink ) . '">' . gamipress_get_rank_post_thumbnail( $rank->ID ) . '</a></div>';
+                $content .= '<div class="gamipress-rank-description">' . gamipress_bp_activity_get_post_excerpt( $rank->ID ) . '</div>';
+                $content .= '</div>';
+
+                $details = array(
+                    'action'  => sprintf( __( '%1$s completed the requirement "%2$s" of the %3$s %4$s', 'gamipress' ), bp_core_get_userlink( $user_id ), esc_html( $requirement_title ), esc_html( $singular_name ), '<a href="' . esc_url( $rank_permalink ) . '">' . esc_html( $rank_title ) . '</a>' ),
+                    'content' => $content,
+                );
+            }
+        }
+
+    }
+
+    if ( $blog_id !== get_current_blog_id() && is_multisite() )
+        restore_current_blog();
+
+    $cache[ $cache_key ] = $details;
+
+    return $details;
+
+}
+
+/**
+ * Register GamiPress BuddyPress activity action with a dynamic format callback
+ *
+ * @since 8.2.8
+ *
+ * @return void
+ */
+function gamipress_bp_register_activity_actions() {
+
+    if ( ! gamipress_bp_is_active( 'activity' ) || ! function_exists( 'bp_activity_set_action' ) )
+        return;
+
+    bp_activity_set_action(
+        'gamipress',
+        'activity_update',
+        __( 'GamiPress activity', 'gamipress' ),
+        'gamipress_bp_format_activity_action',
+        false
+    );
+
+}
+add_action( 'bp_register_activity_actions', 'gamipress_bp_register_activity_actions' );
+
+/**
+ * Format GamiPress activity action at display time in the current language
+ *
+ * @since 8.2.8
+ *
+ * @param string $action
+ * @param object $activity
+ *
+ * @return string
+ */
+function gamipress_bp_format_activity_action( $action, $activity ) {
+
+    $details = gamipress_bp_activity_get_dynamic_details( $activity );
+
+    if ( $details && isset( $details['action'] ) ) {
+        return apply_filters( 'gamipress_bp_format_activity_action', $details['action'], $activity );
+    }
+
+    return $action;
+
+}
+
+/**
+ * Format GamiPress activity content at display time in the current language
+ *
+ * @since 8.2.8
+ *
+ * @param string      $content
+ * @param object|null $activity
+ *
+ * @return string
+ */
+function gamipress_bp_format_activity_content( $content, $activity = null ) {
+
+    if ( ! is_object( $activity ) ) {
+        global $activities_template;
+
+        if ( isset( $activities_template->activity ) && is_object( $activities_template->activity ) ) {
+            $activity = $activities_template->activity;
+        }
+    }
+
+    $details = gamipress_bp_activity_get_dynamic_details( $activity );
+
+    if ( $details && isset( $details['content'] ) ) {
+        return apply_filters( 'gamipress_bp_format_activity_content', $details['content'], $activity );
+    }
+
+    return $content;
+
+}
+add_filter( 'bp_get_activity_content_body', 'gamipress_bp_format_activity_content', 0, 2 );
