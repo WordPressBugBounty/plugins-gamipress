@@ -68,7 +68,7 @@ function gamipress_gf_field_submission_listener( $lead, $form ) {
         if ( $field->type === 'list' ) {
 
             // On list fields is required to unserialize
-            $field_value = maybe_unserialize( $field_value );
+            $field_value = gamipress_maybe_unserialize( $field_value );
 
         } else if ( $field->type === 'name' ) {
 

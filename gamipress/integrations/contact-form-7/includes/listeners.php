@@ -72,6 +72,21 @@ function gamipress_wpcf7_field_submission_listener( $form, $result ) {
         $field_name = $field->name;
         $field_value = ( isset( $posted_data[$field->name] ) ? $posted_data[$field->name] : '' );
 
+        // Flatten arrays (dropping attacker-controlled keys) and cast values to sanitized scalar strings
+        if ( is_array( $field_value ) ) {
+            $flattened = array();
+            array_walk_recursive( $field_value, function( $item ) use ( &$flattened ) {
+                if ( is_scalar( $item ) ) {
+                    $flattened[] = sanitize_textarea_field( (string) $item );
+                }
+            } );
+            $field_value = $flattened;
+        } else if ( is_scalar( $field_value ) ) {
+            $field_value = sanitize_textarea_field( (string) $field_value );
+        } else {
+            $field_value = '';
+        }
+
         /**
          * Excluded fields event by filter
          *

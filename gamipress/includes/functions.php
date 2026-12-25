@@ -1092,3 +1092,22 @@ function gamipress_sanitize_title_size_option( $option ) {
     return $option;
 
 }
+
+/**
+ * Safely unserialize data without allowing PHP object instantiation.
+ *
+ * @since 8.2.9
+ *
+ * @param mixed $data Data that might be serialized.
+ *
+ * @return mixed Unserialized data (with objects disallowed) or the original value.
+ */
+function gamipress_maybe_unserialize( $data ) {
+
+    if ( is_serialized( $data ) ) {
+        return @unserialize( trim( $data ), array( 'allowed_classes' => false ) );
+    }
+
+    return $data;
+
+}

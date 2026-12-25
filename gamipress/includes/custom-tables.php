@@ -628,3 +628,55 @@ function gamipress_split_top_level_commas( $string ) {
 
     return $parts;
 }
+
+/**
+ * Retrieve GamiPress custom table metadata using safe unserialization (allowed_classes => false).
+ *
+ * @since 8.2.9
+ *
+ * @param mixed  $check     Value to short-circuit metadata retrieval.
+ * @param int    $object_id Object ID.
+ * @param string $meta_key  Meta key.
+ * @param bool   $single    Whether to return a single value.
+ *
+ * @return mixed
+ */
+function gamipress_ct_get_safe_metadata( $check, $object_id, $meta_key, $single ) {
+
+    if ( null !== $check || ! $meta_key ) {
+        return $check;
+    }
+
+    global $ct_table;
+
+    if ( ! is_object( $ct_table ) || empty( $ct_table->meta ) ) {
+        return $check;
+    }
+
+    $object_id = absint( $object_id );
+
+    if ( ! $object_id ) {
+        return $check;
+    }
+
+    $meta_cache = wp_cache_get( $object_id, $ct_table->meta->name );
+
+    if ( ! $meta_cache ) {
+        $meta_cache = ct_update_meta_cache( $ct_table->meta->name, array( $object_id ) );
+        $meta_cache = isset( $meta_cache[ $object_id ] ) ? $meta_cache[ $object_id ] : array();
+    }
+
+    if ( isset( $meta_cache[ $meta_key ] ) ) {
+        if ( $single ) {
+            // Wrapped in a 1-element array because ct_get_object_meta() unwraps $check[0] when $single is true.
+            return array( gamipress_maybe_unserialize( $meta_cache[ $meta_key ][0] ) );
+        } else {
+            return array_map( 'gamipress_maybe_unserialize', $meta_cache[ $meta_key ] );
+        }
+    }
+
+    return $check;
+
+}
+add_filter( 'ct_get_gamipress_logs_metadata', 'gamipress_ct_get_safe_metadata', 999, 4 );
+add_filter( 'ct_get_gamipress_user_earnings_metadata', 'gamipress_ct_get_safe_metadata', 999, 4 );

@@ -118,7 +118,7 @@ function gamipress_insert_user_earning( $user_id = 0, $data = array(), $meta = a
     // Store user earning meta data
     if ( $user_earning_id && ! empty( $meta ) ) {
 
-        $metas = array();
+        $user_earnings_meta = GamiPress()->db->user_earnings_meta;
 
         foreach ( (array) $meta as $key => $value ) {
             $original_meta_key = $key; 
@@ -132,7 +132,6 @@ function gamipress_insert_user_earning( $user_id = 0, $data = array(), $meta = a
             $meta_value = gamipress_sanitize_user_earning_meta_value( $value, $meta_key, $original_meta_value, $original_meta_key, $data, $meta );
 
             $meta_value = wp_unslash( $meta_value );
-            $meta_value = esc_sql( $meta_value );
             $meta_value = sanitize_meta( $meta_key, $meta_value, $ct_table->name );
             $meta_value = maybe_serialize( $meta_value );
 
@@ -152,15 +151,17 @@ function gamipress_insert_user_earning( $user_id = 0, $data = array(), $meta = a
              */
             $meta_value = apply_filters( 'gamipress_insert_user_earning_meta_value', $meta_value, $meta_key, $original_meta_value, $original_meta_key, $data, $meta );
 
-            // Setup the insert value
-            $metas[] = $wpdb->prepare( '%d, %s, %s', array( $user_earning_id, $meta_key, $meta_value ) );
+            // Insert meta row safely
+            $wpdb->insert(
+                $user_earnings_meta,
+                array(
+                    'user_earning_id' => $user_earning_id,
+                    'meta_key'        => $meta_key,
+                    'meta_value'      => $meta_value,
+                ),
+                array( '%d', '%s', '%s' )
+            );
         }
-
-        $user_earnings_meta = GamiPress()->db->user_earnings_meta;
-        $metas = implode( '), (', $metas );
-
-        // Since the user earning is recently inserted, is faster to run a single query to insert all metas instead of insert them one-by-one
-        $wpdb->query( "INSERT INTO {$user_earnings_meta} (user_earning_id, meta_key, meta_value) VALUES ({$metas})" );
 
     }
 
@@ -200,6 +201,12 @@ function gamipress_sanitize_user_earning_meta_value( $meta_value, $meta_key, $or
 
     if( is_string( $meta_value ) ) {
         $meta_value = wp_kses_post( $meta_value );
+    } else if( is_array( $meta_value ) ) {
+        array_walk_recursive( $meta_value, function( &$value ) {
+            if( is_string( $value ) ) {
+                $value = wp_kses_post( $value );
+            }
+        } );
     }
 
     $meta_value = apply_filters( 'gamipress_sanitize_user_earning_meta_value', $meta_value, $meta_key, $original_meta_value, $original_meta_key, $data, $meta );

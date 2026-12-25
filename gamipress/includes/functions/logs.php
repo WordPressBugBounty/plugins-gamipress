@@ -547,7 +547,7 @@ function gamipress_insert_log( $type = '', $user_id = 0, $access = 'public', $tr
     // Store log meta data
     if ( $log_id && ! empty( $log_meta ) ) {
 
-        $metas = array();
+        $logs_meta = GamiPress()->db->logs_meta;
 
         foreach ( (array) $log_meta as $key => $value ) {
             $original_meta_key = $key; 
@@ -561,7 +561,6 @@ function gamipress_insert_log( $type = '', $user_id = 0, $access = 'public', $tr
             $meta_value = gamipress_sanitize_log_meta_value( $value, $meta_key, $original_meta_value, $original_meta_key, $log_data, $log_meta );
 
             $meta_value = wp_unslash( $meta_value );
-            $meta_value = esc_sql( $meta_value );
             $meta_value = sanitize_meta( $meta_key, $meta_value, $ct_table->name );
             $meta_value = maybe_serialize( $meta_value );
 
@@ -581,16 +580,17 @@ function gamipress_insert_log( $type = '', $user_id = 0, $access = 'public', $tr
              */
             $meta_value = apply_filters( 'gamipress_insert_log_meta_value', $meta_value, $meta_key, $original_meta_value, $original_meta_key, $log_data, $log_meta );
 
-
-            // Setup the insert value
-            $metas[] = $wpdb->prepare( '%d, %s, %s', array( $log_id, $meta_key, $meta_value ) );
+            // Insert meta row safely
+            $wpdb->insert(
+                $logs_meta,
+                array(
+                    'log_id'     => $log_id,
+                    'meta_key'   => $meta_key,
+                    'meta_value' => $meta_value,
+                ),
+                array( '%d', '%s', '%s' )
+            );
         }
-
-        $logs_meta = GamiPress()->db->logs_meta;
-        $metas = implode( '), (', $metas );
-
-        // Since the log is recently inserted, is faster to run a single query to insert all metas instead of insert them one-by-one
-        $wpdb->query( "INSERT INTO {$logs_meta} (log_id, meta_key, meta_value) VALUES ({$metas})" );
 
     }
 
@@ -621,6 +621,12 @@ function gamipress_sanitize_log_meta_value( $meta_value, $meta_key, $original_me
 
     if( is_string( $meta_value ) ) {
         $meta_value = wp_kses_post( $meta_value );
+    } else if( is_array( $meta_value ) ) {
+        array_walk_recursive( $meta_value, function( &$value ) {
+            if( is_string( $value ) ) {
+                $value = wp_kses_post( $value );
+            }
+        } );
     }
 
     $meta_value = apply_filters( 'gamipress_sanitize_log_meta_value', $meta_value, $meta_key, $original_meta_value, $original_meta_key, $log_data, $log_meta );
