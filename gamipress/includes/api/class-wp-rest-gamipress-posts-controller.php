@@ -36,20 +36,65 @@ class WP_REST_GamiPress_Posts_Controller extends WP_REST_Controller {
      */
     public function get_items_permissions_check( $request ) {
 
-       // Only require edit capabilities for edit context.
+        // Unauthenticated users can never request edit context.
+        if ( 'edit' === $request['context'] && ! is_user_logged_in() ) {
+            return new WP_Error(
+                'rest_forbidden_context',
+                __( 'Sorry, you are not allowed to edit posts of this type.', 'gamipress' ),
+                array( 'status' => rest_authorization_required_code() )
+            );
+        }
+
+        // Get requested post types.
+        $raw_type   = $request['type'];
+        $post_types = $this->get_requested_post_types( $request );
+
+        // Validate explicitly supplied post types in any context.
+        if ( ! empty( $raw_type ) ) {
+
+            if ( empty( $post_types ) ) {
+                return new WP_Error(
+                    'rest_invalid_type',
+                    __( 'Invalid post type.', 'gamipress' ),
+                    array( 'status' => 400 )
+                );
+            }
+
+            foreach ( $post_types as $post_type ) {
+
+                $post_type_obj = get_post_type_object( $post_type );
+
+                if ( ! $post_type_obj || empty( $post_type_obj->show_in_rest ) ) {
+                    return new WP_Error(
+                        'rest_invalid_type',
+                        __( 'Invalid post type.', 'gamipress' ),
+                        array( 'status' => 400 )
+                    );
+                }
+
+            }
+
+        }
+
+        // Only require edit capabilities for edit context.
         if ( 'edit' !== $request['context'] ) {
             return true;
         }
 
-        // Get requested post types.
-        $post_types = $this->get_requested_post_types( $request );
+        if ( empty( $post_types ) ) {
+            return new WP_Error(
+                'rest_invalid_type',
+                __( 'Invalid post type.', 'gamipress' ),
+                array( 'status' => 400 )
+            );
+        }
 
         foreach ( $post_types as $post_type ) {
 
             $post_type_obj = get_post_type_object( $post_type );
 
-            // Ensure the post type exists.
-            if ( ! $post_type_obj ) {
+            // Ensure the post type exists and is exposed in REST.
+            if ( ! $post_type_obj || empty( $post_type_obj->show_in_rest ) ) {
                 return new WP_Error(
                     'rest_invalid_type',
                     __( 'Invalid post type.', 'gamipress' ),
@@ -148,6 +193,14 @@ class WP_REST_GamiPress_Posts_Controller extends WP_REST_Controller {
         $args       = apply_filters("rest_gamipress_posts_query", $args, $request);
         $query_args = $this->prepare_items_query($args, $request);
 
+        // Prevent WP_Query from falling back to 'post' when post_type is empty.
+        if ( empty( $query_args['post_type'] ) ) {
+            $response = rest_ensure_response( array() );
+            $response->header( 'X-WP-Total', 0 );
+            $response->header( 'X-WP-TotalPages', 0 );
+            return $response;
+        }
+
         // Build date_query strictly server-side from validated before/after parameters.
         $date_query = array();
 
@@ -187,6 +240,17 @@ class WP_REST_GamiPress_Posts_Controller extends WP_REST_Controller {
         // Handle query results
         $posts = array();
         foreach ($query_result as $post) {
+            // Skip posts from post types that are not exposed in REST.
+            $post_type_obj = get_post_type_object( $post->post_type );
+            if ( ! $post_type_obj || empty( $post_type_obj->show_in_rest ) ) {
+                continue;
+            }
+
+            // Require per-post edit capability for edit context.
+            if ( 'edit' === $request['context'] && ! current_user_can( 'edit_post', $post->ID ) ) {
+                continue;
+            }
+
             // Get PostController for Post Type
             $controller = new WP_REST_Posts_Controller( $post->post_type );
 
