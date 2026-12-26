@@ -1184,10 +1184,10 @@ function ct_delete_object_meta( $object_id, $meta_key, $meta_value = '' ) {
     $_meta_value = $meta_value;
     $meta_value = maybe_serialize( $meta_value );
 
-    $query = $wpdb->prepare( "SELECT $meta_primary_key FROM $meta_table_name WHERE meta_key = %s", $meta_key );
+    $query = $wpdb->prepare( 'SELECT %i FROM %i WHERE meta_key = %s', $meta_primary_key, $meta_table_name, $meta_key );
 
     if ( !$delete_all )
-        $query .= $wpdb->prepare(" AND $primary_key = %d", $object_id );
+        $query .= $wpdb->prepare( ' AND %i = %d', $primary_key, $object_id );
 
     if ( '' !== $meta_value && null !== $meta_value && false !== $meta_value )
         $query .= $wpdb->prepare(" AND meta_value = %s", $meta_value );
@@ -1197,12 +1197,11 @@ function ct_delete_object_meta( $object_id, $meta_key, $meta_value = '' ) {
         return false;
 
     if ( $delete_all ) {
-        $value_clause = '';
         if ( '' !== $meta_value && null !== $meta_value && false !== $meta_value ) {
-            $value_clause = $wpdb->prepare( " AND meta_value = %s", $meta_value );
+            $object_ids = $wpdb->get_col( $wpdb->prepare( 'SELECT %i FROM %i WHERE meta_key = %s AND meta_value = %s', $meta_primary_key, $meta_table_name, $meta_key, $meta_value ) );
+        } else {
+            $object_ids = $wpdb->get_col( $wpdb->prepare( 'SELECT %i FROM %i WHERE meta_key = %s', $meta_primary_key, $meta_table_name, $meta_key ) );
         }
-
-        $object_ids = $wpdb->get_col( $wpdb->prepare( "SELECT $meta_primary_key FROM $meta_table_name WHERE meta_key = %s $value_clause", $meta_key ) );
     }
 
     /**
@@ -1222,9 +1221,15 @@ function ct_delete_object_meta( $object_id, $meta_key, $meta_value = '' ) {
     // Backward compatibility
     do_action( "delete_{$ct_table->name}_meta", $meta_ids, $object_id, $meta_key, $_meta_value );
 
-    $query = "DELETE FROM $meta_table_name WHERE $meta_primary_key IN( " . implode( ',', $meta_ids ) . " )";
+    $meta_ids     = array_map( 'absint', $meta_ids );
+    $placeholders = implode( ', ', array_fill( 0, count( $meta_ids ), '%d' ) );
 
-    $count = $wpdb->query($query);
+    $count = $wpdb->query(
+        $wpdb->prepare(
+            "DELETE FROM %i WHERE %i IN ( {$placeholders} )",
+            array_merge( array( $meta_table_name, $meta_primary_key ), $meta_ids )
+        )
+    );
 
     if ( !$count )
         return false;
@@ -1530,9 +1535,16 @@ function ct_update_meta_cache( $meta_type, $object_ids) {
         return $cache;
 
     // Get meta info
-    $id_list = join( ',', $ids );
+    $ids          = array_map( 'absint', $ids );
+    $placeholders = implode( ', ', array_fill( 0, count( $ids ), '%d' ) );
 
-    $meta_list = $wpdb->get_results( "SELECT {$primary_key}, meta_key, meta_value FROM {$meta_table_name} WHERE {$primary_key} IN ($id_list) ORDER BY {$meta_primary_key} ASC", ARRAY_A );
+    $meta_list = $wpdb->get_results(
+        $wpdb->prepare(
+            "SELECT %i, meta_key, meta_value FROM %i WHERE %i IN ( {$placeholders} ) ORDER BY %i ASC",
+            array_merge( array( $primary_key, $meta_table_name, $primary_key ), $ids, array( $meta_primary_key ) )
+        ),
+        ARRAY_A
+    );
 
     if ( !empty($meta_list) ) {
         foreach ( $meta_list as $metarow) {

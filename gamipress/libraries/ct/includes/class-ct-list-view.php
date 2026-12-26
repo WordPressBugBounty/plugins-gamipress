@@ -484,7 +484,7 @@ if ( ! class_exists( 'CT_List_View' ) ) :
                 }
 
                 if ( $messages )
-                    echo '<div id="message" class="updated notice is-dismissible"><p>' . join( ' ', $messages ) . '</p></div>';
+                    echo '<div id="message" class="updated notice is-dismissible"><p>' . wp_kses_post( join( ' ', $messages ) ) . '</p></div>';
                 unset( $messages );
 
                 $_SERVER['REQUEST_URI'] = remove_query_arg( array( 'locked', 'skipped', 'updated', 'deleted', 'trashed', 'untrashed' ), sanitize_text_field( $_SERVER['REQUEST_URI'] ) );
@@ -523,7 +523,7 @@ if ( ! class_exists( 'CT_List_View' ) ) :
 
             <div id="form-wrap">
 
-                <h2><?php echo $ct_table->labels->add_new_item; ?></h2>
+                <h2><?php echo esc_html( $ct_table->labels->add_new_item ); ?></h2>
 
                 <form name="ct_add_form" action="" method="post" id="ct_add_form">
 

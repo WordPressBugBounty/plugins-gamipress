@@ -142,6 +142,10 @@ class CT_REST_Controller extends WP_REST_Controller {
             return new WP_Error( 'rest_forbidden_context', ct_get_table_label( $this->table->name, 'edit_items_not_allowed' ), array( 'status' => rest_authorization_required_code() ) );
         }
 
+        if ( ( ! $this->table->map_meta_cap || ! empty( $this->table->capability ) ) && ! current_user_can( $this->table->cap->read_item ) ) {
+            return new WP_Error( 'rest_forbidden', ct_get_table_label( $this->table->name, 'action_not_allowed' ), array( 'status' => rest_authorization_required_code() ) );
+        }
+
         return true;
     }
 
@@ -332,10 +336,14 @@ class CT_REST_Controller extends WP_REST_Controller {
      * @return bool|WP_Error True if the request has read access for the item, WP_Error object otherwise.
      */
     public function get_item_permissions_check( $request ) {
+        $ct_table = $this->table;
+
+        if ( ( ! $ct_table->map_meta_cap || ! empty( $ct_table->capability ) ) && ! current_user_can( $ct_table->cap->read_item ) ) {
+            return new WP_Error( 'rest_forbidden', ct_get_table_label( $ct_table->name, 'action_not_allowed' ), array( 'status' => rest_authorization_required_code() ) );
+        }
+
         $object = $this->get_object( $request['id'] );
         if ( is_wp_error( $object ) ) return $object;
-
-        $ct_table = $this->table;
 
         if ( 'edit' === $request['context'] && $object && ! $this->check_update_permission( $object ) )
             return new WP_Error( 'rest_forbidden_context', ct_get_table_label( $ct_table->name, 'rest_forbidden_context' ), array( 'status' => rest_authorization_required_code() ) );
@@ -481,10 +489,14 @@ class CT_REST_Controller extends WP_REST_Controller {
      * @return true|WP_Error True if the request has access to update the item, WP_Error object otherwise.
      */
     public function update_item_permissions_check( $request ) {
+        $ct_table = $this->table;
+
+        if ( ( ! $ct_table->map_meta_cap || ! empty( $ct_table->capability ) ) && ! current_user_can( $ct_table->cap->edit_item ) ) {
+            return new WP_Error( 'rest_cannot_edit', ct_get_table_label( $ct_table->name, 'rest_cannot_edit' ), array( 'status' => rest_authorization_required_code() ) );
+        }
+
         $object = $this->get_object( $request['id'] );
         if ( is_wp_error( $object ) ) return $object;
-
-        $ct_table = $this->table;
 
         if ( $object && ! $this->check_update_permission( $object ) )
             return new WP_Error( 'rest_cannot_edit', ct_get_table_label( $ct_table->name, 'rest_cannot_edit' ), array( 'status' => rest_authorization_required_code() ) );
@@ -591,10 +603,14 @@ class CT_REST_Controller extends WP_REST_Controller {
      * @return true|WP_Error True if the request has access to delete the item, WP_Error object otherwise.
      */
     public function delete_item_permissions_check( $request ) {
+        $ct_table = $this->table;
+
+        if ( ( ! $ct_table->map_meta_cap || ! empty( $ct_table->capability ) ) && ! current_user_can( $ct_table->cap->delete_item ) ) {
+            return new WP_Error( 'rest_cannot_delete', ct_get_table_label( $ct_table->name, 'rest_cannot_delete' ), array( 'status' => rest_authorization_required_code() ) );
+        }
+
         $object = $this->get_object( $request['id'] );
         if ( is_wp_error( $object ) ) return $object;
-
-        $ct_table = $this->table;
 
         if ( $object && ! $this->check_delete_permission( $object ) )
             return new WP_Error( 'rest_cannot_delete', ct_get_table_label( $ct_table->name, 'rest_cannot_delete' ), array( 'status' => rest_authorization_required_code() ) );

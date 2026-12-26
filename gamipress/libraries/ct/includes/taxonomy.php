@@ -158,7 +158,7 @@ function ct_get_relationship_id( $object_id, $term_id ) {
                 AND {$object_id_field} = %d
                 AND {$term_id_field} = %d",
         absint( $object_id ),
-        absint( $term_id ),
+        absint( $term_id )
     ) ) );
 
     return $found;

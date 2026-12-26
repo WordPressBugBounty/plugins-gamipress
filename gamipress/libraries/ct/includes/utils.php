@@ -97,50 +97,67 @@ function ct_clone_item_metas( $table, $old_id, $new_id, $excluded_meta_keys = ar
 
     global $wpdb;
 
+    $old_id   = absint( $old_id );
+    $new_id   = absint( $new_id );
     $ct_table = ct_setup_table( $table );
-    $metas = array();
 
-    // Get all item metas
-    $item_metas = $wpdb->get_results( "SELECT meta_key, meta_value FROM {$ct_table->meta->db->table_name} WHERE id = {$old_id}", ARRAY_A );
-
-    foreach( $item_metas as $i => $item_meta ) {
-
-        $meta_key = $item_metas[$i]['meta_key'];
-
-        if( in_array( $meta_key, $excluded_meta_keys ) ) {
-            continue;
-        }
-
-        /**
-         * Filter to exclude a meta on clone this item
-         * $table: table name
-         * $meta_key: The meta key
-         *
-         * @since  1.0.0
-         *
-         * @param bool $exclude
-         *
-         * @return bool
-         */
-        $exclude = apply_filters( "ct_clone_{$table}_meta_{$meta_key}_excluded", false );
-
-        // Skip if meta gets excluded on clone
-        if( $exclude ) {
-            continue;
-        }
-
-        // Replace metas with old IDs with the new ones
-        $meta_value = $item_metas[$i]['meta_value'];
-
-        // Prepare for the upcoming insert
-        $metas[] = $wpdb->prepare( '%d, %s, %s', array( $new_id, $meta_key, $meta_value ) );
+    if ( ! $ct_table || ! $ct_table->meta ) {
+        ct_reset_setup_table();
+        return;
     }
 
-    if( count( $metas ) ) {
-        $metas = implode( '), (', $metas );
+    $meta_table_name = $ct_table->meta->db->table_name;
 
-        // Run a single query to insert all metas instead of insert them one-by-one
-        $wpdb->query( "INSERT INTO {$ct_table->meta->db->table_name} (id, meta_key, meta_value) VALUES ({$metas})" );
+    // Get all item metas
+    $item_metas = $wpdb->get_results(
+        $wpdb->prepare(
+            'SELECT meta_key, meta_value FROM %i WHERE id = %d',
+            $meta_table_name,
+            $old_id
+        ),
+        ARRAY_A
+    );
+
+    if ( ! empty( $item_metas ) ) {
+        foreach( $item_metas as $item_meta ) {
+
+            $meta_key = $item_meta['meta_key'];
+
+            if( in_array( $meta_key, $excluded_meta_keys ) ) {
+                continue;
+            }
+
+            /**
+             * Filter to exclude a meta on clone this item
+             * $table: table name
+             * $meta_key: The meta key
+             *
+             * @since  1.0.0
+             *
+             * @param bool $exclude
+             *
+             * @return bool
+             */
+            $exclude = apply_filters( "ct_clone_{$table}_meta_{$meta_key}_excluded", false );
+
+            // Skip if meta gets excluded on clone
+            if( $exclude ) {
+                continue;
+            }
+
+            // Replace metas with old IDs with the new ones
+            $meta_value = $item_meta['meta_value'];
+
+            $wpdb->insert(
+                $meta_table_name,
+                array(
+                    'id'         => $new_id,
+                    'meta_key'   => $meta_key,
+                    'meta_value' => $meta_value,
+                ),
+                array( '%d', '%s', '%s' )
+            );
+        }
     }
 
     ct_reset_setup_table();
