@@ -988,12 +988,6 @@ function gamipress_ajax_unlock_achievement_with_points() {
 	if( $points === 0 )
 		wp_send_json_error( sprintf( __( 'You are not allowed to unlock this %s.', 'gamipress' ), $achievement_type['singular_name'] ) );
 
-	$earned = gamipress_achievement_user_exceeded_max_earnings( $user_id, $achievement_id );
-
-	// Return if user has completely earned this achievement
-	if( $earned )
-		wp_send_json_error( sprintf( __( 'You already unlocked this %s.', 'gamipress' ), $achievement_type['singular_name'] ) );
-
 	// Setup points type
 	$points_types = gamipress_get_points_types();
 	$points_type = gamipress_get_post_meta( $achievement_id, '_gamipress_points_type_to_unlock' );
@@ -1005,45 +999,70 @@ function gamipress_ajax_unlock_achievement_with_points() {
 	if( isset( $points_types[$points_type] ) )
 		$points_label = $points_types[$points_type]['plural_name'];
 
-	// Setup user points
-	$user_points = gamipress_get_user_points( $user_id, $points_type );
+	// Determine lock scope (global cap requires locking per achievement across users)
+	$global_max_earnings = gamipress_get_post_meta( $achievement_id, '_gamipress_global_maximum_earnings' );
+	$has_global_max      = ( ! empty( $global_max_earnings ) && $global_max_earnings !== '-1' && absint( $global_max_earnings ) > 0 );
+	$lock_key            = $has_global_max ? "unlock_achievement:{$achievement_id}" : "unlock_achievement:{$user_id}:{$achievement_id}";
 
-	// Return if insufficient points
-	if( $user_points < $points ) {
-
-        $message = sprintf( __( 'Insufficient %s.', 'gamipress' ), $points_label );
-
-        /**
-         * Available filter to override the insufficient points text when unlocking a rank using points
-         *
-         * @since   1.0.5
-         *
-         * @param string    $message        The insufficient points message
-         * @param int       $achievement_id The achievement ID
-         * @param int       $user_id        The current logged in user ID
-         * @param int       $points         The required amount of points
-         * @param string    $points_type    The required amount points type
-         */
-        $message = apply_filters( 'gamipress_unlock_achievement_with_points_insufficient_points_message', $message, $achievement_id, $user_id, $points, $points_type );
-
-		wp_send_json_error( $message );
-    }
-
-	// Deduct points to user atomically
-	$updated_points = gamipress_expend_points_to_user( $user_id, $points, $points_type, array(
-		'log_type' => 'points_expend',
-		'reason' => apply_filters( 'gamipress_points_expended_log_pattern', __( '{user} expended {points} {points_type} for a new total of {total_points} {points_type}', 'gamipress' ) )
-	) );
-
-	if ( $updated_points === false ) {
-		$message = sprintf( __( 'Insufficient %s.', 'gamipress' ), $points_label );
-		$message = apply_filters( 'gamipress_unlock_achievement_with_points_insufficient_points_message', $message, $achievement_id, $user_id, $points, $points_type );
-
-		wp_send_json_error( $message );
+	if ( ! gamipress_acquire_lock( $lock_key, 5 ) ) {
+		wp_send_json_error( __( 'Another unlock request is already in progress. Please try again.', 'gamipress' ) );
 	}
 
-	// Award the achievement to the user
-	gamipress_award_achievement_to_user( $achievement_id, $user_id );
+	$error_message = null;
+
+	try {
+		wp_cache_delete( $user_id, 'user_meta' );
+
+		$earned = gamipress_achievement_user_exceeded_max_earnings( $user_id, $achievement_id );
+
+		// Return if user has completely earned this achievement
+		if( $earned ) {
+			$error_message = sprintf( __( 'You already unlocked this %s.', 'gamipress' ), $achievement_type['singular_name'] );
+		} else {
+			// Setup user points
+			$user_points = gamipress_get_user_points( $user_id, $points_type );
+
+			// Return if insufficient points
+			if( $user_points < $points ) {
+
+				$message = sprintf( __( 'Insufficient %s.', 'gamipress' ), $points_label );
+
+				/**
+				 * Available filter to override the insufficient points text when unlocking a rank using points
+				 *
+				 * @since   1.0.5
+				 *
+				 * @param string    $message        The insufficient points message
+				 * @param int       $achievement_id The achievement ID
+				 * @param int       $user_id        The current logged in user ID
+				 * @param int       $points         The required amount of points
+				 * @param string    $points_type    The required amount points type
+				 */
+				$error_message = apply_filters( 'gamipress_unlock_achievement_with_points_insufficient_points_message', $message, $achievement_id, $user_id, $points, $points_type );
+
+			} else {
+				// Deduct points to user atomically
+				$updated_points = gamipress_expend_points_to_user( $user_id, $points, $points_type, array(
+					'log_type' => 'points_expend',
+					'reason' => apply_filters( 'gamipress_points_expended_log_pattern', __( '{user} expended {points} {points_type} for a new total of {total_points} {points_type}', 'gamipress' ) )
+				) );
+
+				if ( $updated_points === false ) {
+					$message = sprintf( __( 'Insufficient %s.', 'gamipress' ), $points_label );
+					$error_message = apply_filters( 'gamipress_unlock_achievement_with_points_insufficient_points_message', $message, $achievement_id, $user_id, $points, $points_type );
+				} else {
+					// Award the achievement to the user
+					gamipress_award_achievement_to_user( $achievement_id, $user_id );
+				}
+			}
+		}
+	} finally {
+		gamipress_release_lock( $lock_key );
+	}
+
+	if ( null !== $error_message ) {
+		wp_send_json_error( $error_message );
+	}
 
 	$congratulations = gamipress_get_post_meta( $achievement_id, '_gamipress_congratulations_text' );
 
@@ -1122,18 +1141,6 @@ function gamipress_ajax_unlock_rank_with_points() {
 		wp_send_json_error( sprintf( __( 'You are not allowed to unlock this %s.', 'gamipress' ), $rank_type['singular_name'] ) );
     }
 
-    // Bail if not is the next rank to unlock
-    if( gamipress_get_next_user_rank_id( $user_id, $rank->post_type ) !== $rank_id ) {
-        wp_send_json_error( sprintf( __( 'You are not allowed to unlock this %s.', 'gamipress' ), $rank_type['singular_name'] ) );
-    }
-
-	$user_rank = gamipress_get_user_rank( $user_id, $rank_type );
-
-	// Return if user is in a higher rank
-	if( gamipress_get_rank_priority( $rank_id ) <= gamipress_get_rank_priority( $user_rank ) ) {
-		wp_send_json_error( sprintf( __( 'You are already in a higher %s.', 'gamipress' ), $rank_type['singular_name'] ) );
-    }
-
 	// Setup points type
 	$points_types = gamipress_get_points_types();
 	$points_type = gamipress_get_post_meta( $rank_id, '_gamipress_points_type_to_unlock' );
@@ -1145,45 +1152,72 @@ function gamipress_ajax_unlock_rank_with_points() {
 	if( isset( $points_types[$points_type] ) )
 		$points_label = $points_types[$points_type]['plural_name'];
 
-	// Setup user points
-	$user_points = gamipress_get_user_points( $user_id, $points_type );
+	$lock_key = "unlock_rank:{$user_id}:{$rank->post_type}";
 
-	// Return if insufficient points
-	if( $user_points < $points ) {
-
-        $message = sprintf( __( 'Insufficient %s.', 'gamipress' ), $points_label );
-
-        /**
-         * Available filter to override the insufficient points text when unlocking a rank using points
-         *
-         * @since   1.0.5
-         *
-         * @param string    $message        The insufficient points message
-         * @param int       $rank_id        The rank ID
-         * @param int       $user_id        The current logged in user ID
-         * @param int       $points         The required amount of points
-         * @param string    $points_type    The required amount points type
-         */
-        $message = apply_filters( 'gamipress_unlock_rank_with_points_insufficient_points_message', $message, $rank_id, $user_id, $points, $points_type );
-
-        wp_send_json_error( $message );
-    }
-
-	// Deduct points to user atomically
-	$updated_points = gamipress_expend_points_to_user( $user_id, $points, $points_type, array(
-		'log_type' => 'points_expend',
-		'reason' => apply_filters( 'gamipress_points_expended_log_pattern', __( '{user} expended {points} {points_type} for a new total of {total_points} {points_type}', 'gamipress' ) )
-	) );
-
-	if ( $updated_points === false ) {
-		$message = sprintf( __( 'Insufficient %s.', 'gamipress' ), $points_label );
-		$message = apply_filters( 'gamipress_unlock_rank_with_points_insufficient_points_message', $message, $rank_id, $user_id, $points, $points_type );
-
-		wp_send_json_error( $message );
+	if ( ! gamipress_acquire_lock( $lock_key, 5 ) ) {
+		wp_send_json_error( __( 'Another unlock request is already in progress. Please try again.', 'gamipress' ) );
 	}
 
-	// Award the rank to the user
-	gamipress_update_user_rank( $user_id, $rank_id );
+	$error_message = null;
+
+	try {
+		wp_cache_delete( $user_id, 'user_meta' );
+
+		// Bail if not is the next rank to unlock
+		if( gamipress_get_next_user_rank_id( $user_id, $rank->post_type ) !== $rank_id ) {
+			$error_message = sprintf( __( 'You are not allowed to unlock this %s.', 'gamipress' ), $rank_type['singular_name'] );
+		} else {
+			$user_rank = gamipress_get_user_rank( $user_id, $rank_type );
+
+			// Return if user is in a higher rank
+			if( gamipress_get_rank_priority( $rank_id ) <= gamipress_get_rank_priority( $user_rank ) ) {
+				$error_message = sprintf( __( 'You are already in a higher %s.', 'gamipress' ), $rank_type['singular_name'] );
+			} else {
+				// Setup user points
+				$user_points = gamipress_get_user_points( $user_id, $points_type );
+
+				// Return if insufficient points
+				if( $user_points < $points ) {
+
+					$message = sprintf( __( 'Insufficient %s.', 'gamipress' ), $points_label );
+
+					/**
+					 * Available filter to override the insufficient points text when unlocking a rank using points
+					 *
+					 * @since   1.0.5
+					 *
+					 * @param string    $message        The insufficient points message
+					 * @param int       $rank_id        The rank ID
+					 * @param int       $user_id        The current logged in user ID
+					 * @param int       $points         The required amount of points
+					 * @param string    $points_type    The required amount points type
+					 */
+					$error_message = apply_filters( 'gamipress_unlock_rank_with_points_insufficient_points_message', $message, $rank_id, $user_id, $points, $points_type );
+
+				} else {
+					// Deduct points to user atomically
+					$updated_points = gamipress_expend_points_to_user( $user_id, $points, $points_type, array(
+						'log_type' => 'points_expend',
+						'reason' => apply_filters( 'gamipress_points_expended_log_pattern', __( '{user} expended {points} {points_type} for a new total of {total_points} {points_type}', 'gamipress' ) )
+					) );
+
+					if ( $updated_points === false ) {
+						$message = sprintf( __( 'Insufficient %s.', 'gamipress' ), $points_label );
+						$error_message = apply_filters( 'gamipress_unlock_rank_with_points_insufficient_points_message', $message, $rank_id, $user_id, $points, $points_type );
+					} else {
+						// Award the rank to the user
+						gamipress_update_user_rank( $user_id, $rank_id );
+					}
+				}
+			}
+		}
+	} finally {
+		gamipress_release_lock( $lock_key );
+	}
+
+	if ( null !== $error_message ) {
+		wp_send_json_error( $error_message );
+	}
 
 	$congratulations = gamipress_get_post_meta( $rank_id, '_gamipress_congratulations_text' );
 

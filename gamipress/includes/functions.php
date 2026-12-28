@@ -1111,3 +1111,66 @@ function gamipress_maybe_unserialize( $data ) {
     return $data;
 
 }
+
+/**
+ * Build a scoped MySQL advisory lock name within the 64-character limit.
+ *
+ * @since 8.3.2
+ *
+ * @param string $key Lock identifier key.
+ *
+ * @return string
+ */
+function gamipress_get_lock_name( $key ) {
+
+    global $wpdb;
+
+    return 'gp_' . md5( $wpdb->prefix . ':' . (string) $key );
+
+}
+
+/**
+ * Acquire a MySQL advisory lock.
+ *
+ * @since 8.3.2
+ *
+ * @param string $key     Lock identifier key.
+ * @param int    $timeout Seconds to wait for the lock.
+ *
+ * @return bool True if the lock was acquired, false otherwise.
+ */
+function gamipress_acquire_lock( $key, $timeout = 5 ) {
+
+    global $wpdb;
+
+    $locked = $wpdb->get_var( $wpdb->prepare(
+        'SELECT GET_LOCK( %s, %d )',
+        gamipress_get_lock_name( $key ),
+        absint( $timeout )
+    ) );
+
+    return ( null !== $locked && (int) $locked === 1 );
+
+}
+
+/**
+ * Release a MySQL advisory lock.
+ *
+ * @since 8.3.2
+ *
+ * @param string $key Lock identifier key.
+ *
+ * @return bool True if the lock was released, false otherwise.
+ */
+function gamipress_release_lock( $key ) {
+
+    global $wpdb;
+
+    $released = $wpdb->get_var( $wpdb->prepare(
+        'SELECT RELEASE_LOCK( %s )',
+        gamipress_get_lock_name( $key )
+    ) );
+
+    return ( null !== $released && (int) $released === 1 );
+
+}
